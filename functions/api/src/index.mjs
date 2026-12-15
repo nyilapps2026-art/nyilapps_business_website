@@ -238,7 +238,16 @@ export default {
       }
       return response({error:'Not found'},404,origin)
     } catch (error) {
-      console.error('NYIL CMS API error', error)
+      console.error('NYIL CMS API error', {
+        method: request.method,
+        path: url.pathname,
+        name: error?.name || 'UnknownError',
+        code: error?.code || error?.Code || null,
+        message: typeof error?.message === 'string' ? error.message.slice(0, 500) : 'No error message',
+        httpStatusCode: error?.$metadata?.httpStatusCode || error?.statusCode || null,
+        requestId: error?.$metadata?.requestId || error?.RequestId || null,
+        stack: typeof error?.stack === 'string' ? error.stack.slice(0, 2500) : null
+      })
       if (error?.code === '23505') return response({error:'A product with this URL slug already exists.'},409,origin)
       return response({error:'The server could not complete this request.'},500,origin)
     }
