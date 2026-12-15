@@ -1299,3 +1299,6 @@ html[data-content-direction="rtl"] .detail-thumbs{direction:rtl}
 .page-section{display:none!important;min-height:calc(100vh - 114px)}
 .page-section.active-page{display:block!important}
 .site-header nav a[aria-current="page"]{color:var(--gold)}
+
+/* Keep the catalogue available as a safe default before JavaScript initializes. */
+.page-section[hidden]{display:none!important}
