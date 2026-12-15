@@ -8,8 +8,8 @@ const ALLOWED_ORIGINS = new Set(['https://nyil-admin.pages.dev', 'https://nyil-b
 const sql = neon(process.env.DATABASE_URL)
 const jwks = createRemoteJWKSet(new URL(process.env.NEON_AUTH_JWKS_URL))
 const R2_ACCOUNT_ID = process.env.R2_ACCOUNT_ID
-const R2_ENDPOINT = process.env.R2_ENDPOINT || (R2_ACCOUNT_ID ? `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com` : '')
-const R2_PUBLIC_BASE_URL = (process.env.R2_PUBLIC_BASE_URL || '').replace(/\\/$/, '')
+const R2_ENDPOINT = process.env.R2_ENDPOINT || (R2_ACCOUNT_ID ? 'https://' + R2_ACCOUNT_ID + '.r2.cloudflarestorage.com' : '')
+const R2_PUBLIC_BASE_URL = (process.env.R2_PUBLIC_BASE_URL || '').replace(/\/+$/, '')
 const MEDIA_BUCKET = process.env.R2_BUCKET || 'nyil-business-media'
 const storage = new S3Client({
   region: 'auto',
