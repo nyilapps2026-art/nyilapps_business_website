@@ -248,8 +248,31 @@ async function sendInquiry(event) {
     button.querySelector('[data-i18n]').textContent = t('sendMessage');
   }
 }
+function setActivePage(page,scroll=true){
+  const allowed=['about','products','contact'];
+  const next=allowed.includes(page)?page:'products';
+  document.querySelectorAll('main > .page-section').forEach(section=>{
+    const active=section.id===next;
+    section.hidden=!active;
+    section.classList.toggle('active-page',active);
+    section.setAttribute('aria-hidden',String(!active));
+  });
+  document.querySelectorAll('#mainNav a[href^="#"]').forEach(link=>{
+    if(link.getAttribute('href')==='#'+next)link.setAttribute('aria-current','page');
+    else link.removeAttribute('aria-current');
+  });
+  if(scroll)window.scrollTo({top:0,behavior:'instant'});
+  const titles={about:'About NYIL',products:'Products | NYIL',contact:'Contact NYIL'};
+  if(!productSlugFromPath())document.title=titles[next]+' — Naseebullah Yaqini Invention Lab';
+}
+function syncPublicPage(){
+  const slug=productSlugFromPath();
+  setActivePage(slug?'products':(location.hash||'').replace(/^#/,'')||'products',false);
+}
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('year').textContent = new Date().getFullYear();
+  syncPublicPage();
+  window.addEventListener('hashchange',syncPublicPage);
   setupAppearance();
   setupLanguageDialog();
   const contactForm = document.getElementById('contactForm');
@@ -268,7 +291,7 @@ document.addEventListener('DOMContentLoaded', () => {
     
   });
   nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
-  window.addEventListener('popstate',()=>{const slug=productSlugFromPath();if(slug){const product=(window.__nyilProducts||[]).find(item=>item.slug===slug);if(product)openProductDetail(product,false)}else{const modal=document.getElementById('productDetailModal');if(modal)modal.hidden=true;document.body.classList.remove('modal-open');document.title='NYIL — Naseebullah Yaqini Invention Lab'}});
+  window.addEventListener('popstate',()=>{const slug=productSlugFromPath();if(slug){setActivePage('products',false);const product=(window.__nyilProducts||[]).find(item=>item.slug===slug);if(product)openProductDetail(product,false)}else{const modal=document.getElementById('productDetailModal');if(modal)modal.hidden=true;document.body.classList.remove('modal-open');syncPublicPage()}});
   void loadProducts();
   void loadCmsContent();
 });
