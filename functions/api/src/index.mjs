@@ -7,8 +7,19 @@ const ADMIN_EMAIL = 'nyilapps2026@gmail.com'
 const ALLOWED_ORIGINS = new Set(['https://nyil-admin.pages.dev', 'https://nyil-business-website.pages.dev'])
 const sql = neon(process.env.DATABASE_URL)
 const jwks = createRemoteJWKSet(new URL(process.env.NEON_AUTH_JWKS_URL))
-const storage = new S3Client({ forcePathStyle: true })
-const MEDIA_BUCKET = 'nyil-public-product-media'
+const R2_ACCOUNT_ID = process.env.R2_ACCOUNT_ID
+const R2_ENDPOINT = process.env.R2_ENDPOINT || (R2_ACCOUNT_ID ? `https://${R2_ACCOUNT_ID}.r2.cloudflarestorage.com` : '')
+const R2_PUBLIC_BASE_URL = (process.env.R2_PUBLIC_BASE_URL || '').replace(/\\/$/, '')
+const MEDIA_BUCKET = process.env.R2_BUCKET || 'nyil-business-media'
+const storage = new S3Client({
+  region: 'auto',
+  endpoint: R2_ENDPOINT,
+  forcePathStyle: true,
+  credentials: {
+    accessKeyId: process.env.R2_ACCESS_KEY_ID || '',
+    secretAccessKey: process.env.R2_SECRET_ACCESS_KEY || ''
+  }
+})
 const MAX_IMAGE_BYTES = 8 * 1024 * 1024
 const MAX_VIDEO_BYTES = 100 * 1024 * 1024
 
@@ -140,9 +151,13 @@ export default {
             extension = ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'})[contentType]
             body = bytes
           }
+          if (!R2_ENDPOINT || !process.env.R2_ACCESS_KEY_ID || !process.env.R2_SECRET_ACCESS_KEY || !R2_PUBLIC_BASE_URL) {
+            return response({error:'Media storage is not fully configured. Please contact the site administrator.'},503,origin)
+          }
           const key = `products/${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.${extension}`
           await storage.send(new PutObjectCommand({Bucket:MEDIA_BUCKET,Key:key,Body:body,ContentType:contentType,...(isVideo ? {ContentLength:declaredLength} : {}),CacheControl:'public, max-age=31536000, immutable'}))
-          return response({key,url:`${endpoint}/${MEDIA_BUCKET}/${key}`},201,origin)
+          const publicUrl = `${R2_PUBLIC_BASE_URL}/${key.split('/').map(encodeURIComponent).join('/')}`
+          return response({key,url:publicUrl},201,origin)
         }
         if (request.method === 'GET' && url.pathname === '/admin/products') {
           const rows = await sql`SELECT * FROM public.products ORDER BY sort_order ASC, updated_at DESC`
