@@ -26,9 +26,13 @@
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
     <nav id="mainNav" aria-label="Main navigation"><a href="#about" data-i18n="navAbout">About</a><a href="#products" data-i18n="navProducts">Products</a><a href="#contact" data-i18n="navContact">Contact</a></nav>
     <div class="header-actions">
-      <button class="utility-button" id="languageButton" type="button" aria-haspopup="dialog" aria-controls="languageDialog"><span class="utility-icon">文</span><span id="languageButtonLabel">English</span><span class="chevron">⌄</span></button>
-      <button class="utility-button theme-button" id="themeToggle" type="button" aria-label="Switch to light mode"><span id="themeIcon">☼</span></button>
-      
+      <button class="utility-button language-utility" id="languageButton" type="button" aria-haspopup="dialog" aria-controls="languageDialog" aria-expanded="false">
+        <span class="utility-icon language-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></span>
+        <span id="languageButtonLabel">English</span><span class="chevron" aria-hidden="true">⌄</span>
+      </button>
+      <button class="utility-button theme-button" id="themeToggle" type="button" aria-label="Switch to light mode">
+        <span class="theme-icon-wrap"><span id="themeIcon">☼</span></span>
+      </button>
     </div>
   </header>
 
