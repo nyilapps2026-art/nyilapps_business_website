@@ -86,7 +86,7 @@ export default {
         if (request.method === 'POST' && url.pathname === '/admin/uploads') {
           const contentType = (request.headers.get('content-type') || '').toLowerCase().split(';')[0].trim()
           const imageTypes = new Set(['image/jpeg','image/png','image/webp','image/avif'])
-          const videoTypes = new Set(['video/mp4','video/webm','video/quicktime'])
+          const videoTypes = new Set(['video/mp4','video/webm','video/quicktime','video/x-m4v'])
           const isVideo = videoTypes.has(contentType)
           if (!imageTypes.has(contentType) && !isVideo) return response({error:'Upload a supported image or video file.'},415,origin)
           const maxBytes = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES
