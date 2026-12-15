@@ -1504,3 +1504,55 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
  .brand-showcase-name{font-size:42px;letter-spacing:.24em;padding-left:.24em}
 }
 @media(prefers-reduced-motion:reduce){.brand-showcase-name{animation:none}}
+
+
+/* Full-card NYIL logo presentation with cinematic entrance and lower shadow */
+.brand-showcase{
+  position:relative;isolation:isolate;display:flex;flex-direction:column;
+  align-items:center;justify-content:flex-end;gap:0;
+  aspect-ratio:16/9;min-height:280px;max-height:620px;
+  padding:0 0 clamp(20px,3vw,34px);overflow:hidden;
+  background:#07162f;
+  border:1px solid rgba(224,189,103,.42);
+  border-radius:clamp(12px,2vw,24px);
+  box-shadow:0 28px 58px -18px rgba(0,0,0,.62),0 12px 24px -12px rgba(224,189,103,.24);
+}
+.brand-showcase::before{
+  content:"";position:absolute;inset:0;z-index:1;pointer-events:none;
+  background:linear-gradient(180deg,transparent 55%,rgba(3,10,25,.15) 70%,rgba(3,10,25,.82) 100%);
+}
+.brand-showcase::after{
+  content:"";position:absolute;z-index:2;left:12%;right:12%;bottom:0;height:2px;
+  background:linear-gradient(90deg,transparent,#e0bd67 24%,#fff0b5 50%,#e0bd67 76%,transparent);
+  box-shadow:0 0 22px 5px rgba(224,189,103,.22);
+}
+.brand-showcase-logo{
+  position:absolute;inset:0;width:100%;height:100%;max-width:none;
+  flex:none;object-fit:cover;object-position:center;
+  filter:drop-shadow(0 22px 24px rgba(0,0,0,.56));
+  animation:nyil-logo-reveal 1.35s cubic-bezier(.18,.72,.24,1) both,nyil-logo-float 7s ease-in-out 1.35s infinite;
+  transform-origin:center;
+}
+.brand-showcase-name{
+  position:relative;z-index:3;margin:0;
+  color:#f6d98e;font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(34px,5vw,58px);font-weight:700;letter-spacing:.3em;
+  line-height:1;padding-left:.3em;
+  text-shadow:0 4px 8px rgba(0,0,0,.9),0 0 22px rgba(224,189,103,.55);
+  animation:nyil-name-glow 2.8s ease-in-out infinite alternate;
+}
+@keyframes nyil-logo-reveal{
+  0%{opacity:0;transform:scale(1.12);filter:brightness(.55) drop-shadow(0 22px 24px rgba(0,0,0,.6))}
+  65%{opacity:1;filter:brightness(1.12) drop-shadow(0 22px 24px rgba(0,0,0,.6))}
+  100%{opacity:1;transform:scale(1);filter:brightness(1) drop-shadow(0 22px 24px rgba(0,0,0,.56))}
+}
+@keyframes nyil-logo-float{0%,100%{transform:scale(1)}50%{transform:scale(1.025)}}
+@keyframes nyil-name-glow{from{text-shadow:0 4px 8px rgba(0,0,0,.9),0 0 12px rgba(224,189,103,.25)}to{text-shadow:0 4px 10px rgba(0,0,0,.95),0 0 25px rgba(224,189,103,.75)}}
+@media(max-width:700px){
+ .brand-showcase{aspect-ratio:4/3;min-height:220px;max-height:420px;margin:0 -4vw 52px;padding-bottom:22px;border-radius:14px}
+ .brand-showcase-logo{object-fit:cover}
+ .brand-showcase-name{font-size:clamp(30px,8vw,42px);letter-spacing:.24em;padding-left:.24em}
+}
+@media(prefers-reduced-motion:reduce){
+ .brand-showcase-logo,.brand-showcase-name{animation:none}
+}
