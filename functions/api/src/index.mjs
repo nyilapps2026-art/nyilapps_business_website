@@ -47,7 +47,7 @@ export default {
         return response({content:row || null}, 200, origin)
       }
       if (request.method === 'GET' && url.pathname === '/products') {
-        const rows = await sql`SELECT id, slug, name, category, summary, description, image_url, image_urls, video_urls, external_url, status, is_featured, sort_order, updated_at FROM public.products WHERE status = 'published' ORDER BY sort_order ASC, updated_at DESC`
+        const rows = await sql`SELECT id, slug, name, category, summary, description, image_url, image_urls, video_urls, external_url, status, COALESCE((to_jsonb(p)->>'is_featured')::boolean,false) AS is_featured, sort_order, updated_at FROM public.products p WHERE status = 'published' ORDER BY sort_order ASC, updated_at DESC`
         return response({products:rows}, 200, origin)
       }
       if (request.method === 'POST' && url.pathname === '/inquiries') {
@@ -140,8 +140,13 @@ export default {
           const status = ['draft','published'].includes(body.status) ? body.status : 'draft'
           const videoUrls = Array.isArray(body.video_urls) ? body.video_urls.filter(value => typeof value === 'string' && (value.startsWith('https://') || value.startsWith('http://'))).slice(0,8) : []
           const imageUrls = Array.isArray(body.image_urls) ? body.image_urls.filter(value => typeof value === 'string' && (value.startsWith('https://') || value.startsWith('http://'))).slice(0,12) : []
-          if (body.is_featured === true) await sql`UPDATE public.products SET is_featured=false WHERE is_featured=true`
-          const [row] = await sql`INSERT INTO public.products (id, slug, name, category, summary, description, image_url, image_urls, video_urls, external_url, status, is_featured, published_at) VALUES (${crypto.randomUUID()}, ${slug}, ${JSON.stringify(jsonObject(body.name))}::jsonb, ${safeText(body.category,100) || 'General'}, ${JSON.stringify(jsonObject(body.summary))}::jsonb, ${JSON.stringify(jsonObject(body.description))}::jsonb, ${safeText(body.image_url,2000) || null}, ${JSON.stringify(imageUrls)}::jsonb, ${JSON.stringify(videoUrls)}::jsonb, ${safeText(body.external_url,2000) || null}, ${status}, ${body.is_featured === true}, CASE WHEN ${status}='published' THEN now() ELSE NULL END) RETURNING *`
+          let row
+          if (body.is_featured === true) {
+            await sql`UPDATE public.products SET is_featured=false WHERE is_featured=true`
+            ;[row] = await sql`INSERT INTO public.products (id, slug, name, category, summary, description, image_url, image_urls, video_urls, external_url, status, is_featured, published_at) VALUES (${crypto.randomUUID()}, ${slug}, ${JSON.stringify(jsonObject(body.name))}::jsonb, ${safeText(body.category,100) || 'General'}, ${JSON.stringify(jsonObject(body.summary))}::jsonb, ${JSON.stringify(jsonObject(body.description))}::jsonb, ${safeText(body.image_url,2000) || null}, ${JSON.stringify(videoUrls)}::jsonb, ${JSON.stringify(videoUrls)}::jsonb, ${safeText(body.external_url,2000) || null}, ${status}, true, CASE WHEN ${status}='published' THEN now() ELSE NULL END) RETURNING *`
+          } else {
+            ;[row] = await sql`INSERT INTO public.products (id, slug, name, category, summary, description, image_url, image_urls, video_urls, external_url, status, published_at) VALUES (${crypto.randomUUID()}, ${slug}, ${JSON.stringify(jsonObject(body.name))}::jsonb, ${safeText(body.category,100) || 'General'}, ${JSON.stringify(jsonObject(body.summary))}::jsonb, ${JSON.stringify(jsonObject(body.description))}::jsonb, ${safeText(body.image_url,2000) || null}, ${JSON.stringify(imageUrls)}::jsonb, ${JSON.stringify(videoUrls)}::jsonb, ${safeText(body.external_url,2000) || null}, ${status}, CASE WHEN ${status}='published' THEN now() ELSE NULL END) RETURNING *`
+          }
           await sql`INSERT INTO public.admin_audit_log (admin_email, action, product_id) VALUES (${email}, 'product.create', ${row.id})`
           return response({product:row}, 201, origin)
         }
@@ -155,8 +160,18 @@ export default {
             const status = ['draft','published'].includes(body.status) ? body.status : 'draft'
             const videoUrls = Array.isArray(body.video_urls) ? body.video_urls.filter(value => typeof value === 'string' && (value.startsWith('https://') || value.startsWith('http://'))).slice(0,8) : []
           const imageUrls = Array.isArray(body.image_urls) ? body.image_urls.filter(value => typeof value === 'string' && (value.startsWith('https://') || value.startsWith('http://'))).slice(0,12) : []
-            if (body.is_featured === true) await sql`UPDATE public.products SET is_featured=false WHERE is_featured=true AND id<>${id}`
-            const [row] = await sql`UPDATE public.products SET slug=${slug}, name=${JSON.stringify(jsonObject(body.name))}::jsonb, category=${safeText(body.category,100)||'General'}, summary=${JSON.stringify(jsonObject(body.summary))}::jsonb, description=${JSON.stringify(jsonObject(body.description))}::jsonb, image_url=${safeText(body.image_url,2000)||null}, image_urls=${JSON.stringify(imageUrls)}::jsonb, video_urls=${JSON.stringify(videoUrls)}::jsonb, external_url=${safeText(body.external_url,2000)||null}, status=${status}, is_featured=${body.is_featured === true}, published_at=CASE WHEN ${status}='published' THEN COALESCE(published_at,now()) ELSE NULL END, updated_at=now() WHERE id=${id} RETURNING *`
+            let row
+            if (body.is_featured === true) {
+              await sql`UPDATE public.products SET is_featured=false WHERE is_featured=true AND id<>${id}`
+              ;[row] = await sql`UPDATE public.products SET slug=${slug}, name=${JSON.stringify(jsonObject(body.name))}::jsonb, category=${safeText(body.category,100)||'General'}, summary=${JSON.stringify(jsonObject(body.summary))}::jsonb, description=${JSON.stringify(jsonObject(body.description))}::jsonb, image_url=${safeText(body.image_url,2000)||null}, image_urls=${JSON.stringify(imageUrls)}::jsonb, video_urls=${JSON.stringify(videoUrls)}::jsonb, external_url=${safeText(body.external_url,2000)||null}, status=${status}, is_featured=true, published_at=CASE WHEN ${status}='published' THEN COALESCE(published_at,now()) ELSE NULL END, updated_at=now() WHERE id=${id} RETURNING *`
+            } else {
+              try {
+                ;[row] = await sql`UPDATE public.products SET slug=${slug}, name=${JSON.stringify(jsonObject(body.name))}::jsonb, category=${safeText(body.category,100)||'General'}, summary=${JSON.stringify(jsonObject(body.summary))}::jsonb, description=${JSON.stringify(jsonObject(body.description))}::jsonb, image_url=${safeText(body.image_url,2000)||null}, image_urls=${JSON.stringify(imageUrls)}::jsonb, video_urls=${JSON.stringify(videoUrls)}::jsonb, external_url=${safeText(body.external_url,2000)||null}, status=${status}, is_featured=false, published_at=CASE WHEN ${status}='published' THEN COALESCE(published_at,now()) ELSE NULL END, updated_at=now() WHERE id=${id} RETURNING *`
+              } catch (error) {
+                if (error?.code !== '42703') throw error
+                ;[row] = await sql`UPDATE public.products SET slug=${slug}, name=${JSON.stringify(jsonObject(body.name))}::jsonb, category=${safeText(body.category,100)||'General'}, summary=${JSON.stringify(jsonObject(body.summary))}::jsonb, description=${JSON.stringify(jsonObject(body.description))}::jsonb, image_url=${safeText(body.image_url,2000)||null}, image_urls=${JSON.stringify(imageUrls)}::jsonb, video_urls=${JSON.stringify(videoUrls)}::jsonb, external_url=${safeText(body.external_url,2000)||null}, status=${status}, published_at=CASE WHEN ${status}='published' THEN COALESCE(published_at,now()) ELSE NULL END, updated_at=now() WHERE id=${id} RETURNING *`
+              }
+            }
             if (!row) return response({error:'Product not found'},404,origin)
             await sql`INSERT INTO public.admin_audit_log (admin_email, action, product_id) VALUES (${email}, 'product.update', ${id})`
             return response({product:row},200,origin)
