@@ -1478,3 +1478,29 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
  .brand-showcase-tagline{font-size:11px}
 }
 @media(prefers-reduced-motion:reduce){.brand-showcase-logo,.brand-showcase-copy{animation:none}}
+
+
+/* Minimal NYIL identity: supplied logo with NYIL lettering beneath */
+.brand-showcase{
+  flex-direction:column;align-items:center;justify-content:center;gap:5px;
+  min-height:0;margin:0 calc(-1 * max(8vw,26px)) 76px;
+  padding:clamp(28px,4vw,48px) 22px 34px;text-align:center;
+  background:radial-gradient(ellipse at 50% 48%,rgba(32,72,130,.38),transparent 62%),#07162f;
+}
+.brand-showcase-logo{
+  width:clamp(260px,48vw,540px);max-width:90%;height:auto;flex:0 1 auto;
+  filter:drop-shadow(0 12px 30px rgba(0,0,0,.3));
+}
+.brand-showcase-name{
+  margin:0;color:#f0d58d;font-family:Georgia,"Times New Roman",serif;
+  font-size:clamp(38px,5.2vw,62px);font-weight:700;letter-spacing:.28em;
+  line-height:1.15;padding-left:.28em;
+  text-shadow:0 3px 18px rgba(224,189,103,.28);
+  animation:nyil-brand-arrive .8s .12s both;
+}
+@media(max-width:700px){
+ .brand-showcase{gap:3px;margin:0 -6vw 52px;padding:26px 16px 28px}
+ .brand-showcase-logo{width:min(90vw,420px)}
+ .brand-showcase-name{font-size:42px;letter-spacing:.24em;padding-left:.24em}
+}
+@media(prefers-reduced-motion:reduce){.brand-showcase-name{animation:none}}
