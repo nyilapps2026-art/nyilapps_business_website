@@ -55,10 +55,6 @@ export default function App(){
   window.history.pushState({nyilAdmin:true,section:sectionRef.current,editor:true},'',window.location.href)
   setEditor(true)
  }
- const closeEditor=()=>{
-  if(editorRef.current&&window.history.state?.nyilAdmin&&window.history.state?.editor)window.history.back()
-  else setEditor(false)
- }
  const goBack=()=>{if(window.history.state?.nyilAdmin&&(window.history.state.editor||window.history.state.section!=='overview'))window.history.back()}
 
  useEffect(()=>{let active=true;auth?.getSession().then(({data}:any)=>{if(active)setSession(data??null)}).catch(()=>{}).finally(()=>{if(active)setLoading(false)});if(!auth)setLoading(false);return()=>{active=false}},[])
