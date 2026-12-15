@@ -93,27 +93,55 @@ export default {
           const label = isVideo ? 'Video' : 'Image'
           const declaredLength = Number(request.headers.get('content-length') || 0)
           if (declaredLength > maxBytes) return response({error:`${label} must be ${isVideo?'100 MB':'8 MB'} or smaller.`},413,origin)
-          const bytes = new Uint8Array(await request.arrayBuffer())
-          if (!bytes.length || bytes.length > maxBytes) return response({error:`${label} file size is invalid or exceeds the limit.`},413,origin)
           let extension
+          let body
           if (isVideo) {
-            const isMp4 = contentType === 'video/mp4' && bytes.length > 12 && String.fromCharCode(...bytes.slice(4,8)) === 'ftyp'
-            const isWebm = contentType === 'video/webm' && bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3
-            const isMov = contentType === 'video/quicktime' && bytes.length > 12 && String.fromCharCode(...bytes.slice(4,8)) === 'ftyp'
-            if (!isMp4 && !isWebm && !isMov) return response({error:'The uploaded file content does not match its video type.'},415,origin)
-            extension = ({'video/mp4':'mp4','video/webm':'webm','video/quicktime':'mov'})[contentType]
+            // Stream video bytes directly to object storage instead of buffering a
+            // potentially 100 MB file in the Worker memory.
+            if (!declaredLength) return response({error:'The video request did not include a content length. Please retry the upload.'},411,origin)
+            if (!request.body) return response({error:'The video upload body is empty.'},400,origin)
+            const reader = request.body.getReader()
+            let prefix = new Uint8Array(0)
+            while (prefix.length < 16) {
+              const part = await reader.read()
+              if (part.done) break
+              const merged = new Uint8Array(prefix.length + part.value.length)
+              merged.set(prefix)
+              merged.set(part.value, prefix.length)
+              prefix = merged
+            }
+            const isMp4 = (contentType === 'video/mp4' || contentType === 'video/x-m4v') && prefix.length > 12 && String.fromCharCode(...prefix.slice(4,8)) === 'ftyp'
+            const isWebm = contentType === 'video/webm' && prefix[0] === 0x1a && prefix[1] === 0x45 && prefix[2] === 0xdf && prefix[3] === 0xa3
+            const isMov = contentType === 'video/quicktime' && prefix.length > 12 && String.fromCharCode(...prefix.slice(4,8)) === 'ftyp'
+            if (!isMp4 && !isWebm && !isMov) {
+              await reader.cancel()
+              return response({error:'The uploaded file content does not match its video type.'},415,origin)
+            }
+            extension = (contentType === 'video/webm' ? 'webm' : contentType === 'video/quicktime' ? 'mov' : 'mp4')
+            body = new ReadableStream({
+              start(controller) { if (prefix.length) controller.enqueue(prefix) },
+              async pull(controller) {
+                try {
+                  const part = await reader.read()
+                  if (part.done) controller.close()
+                  else controller.enqueue(part.value)
+                } catch (error) { controller.error(error) }
+              },
+              cancel(reason) { return reader.cancel(reason) }
+            })
           } else {
+            const bytes = new Uint8Array(await request.arrayBuffer())
+            if (!bytes.length || bytes.length > maxBytes) return response({error:'Image file size is invalid or exceeds the limit.'},413,origin)
             const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
             const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47
             const isWebp = String.fromCharCode(...bytes.slice(0,4)) === 'RIFF' && String.fromCharCode(...bytes.slice(8,12)) === 'WEBP'
             const isAvif = String.fromCharCode(...bytes.slice(4,12)).includes('ftypavif') || String.fromCharCode(...bytes.slice(4,16)).includes('ftypavis')
             if (!(contentType === 'image/jpeg' && isJpeg) && !(contentType === 'image/png' && isPng) && !(contentType === 'image/webp' && isWebp) && !(contentType === 'image/avif' && isAvif)) return response({error:'The uploaded file content does not match its image type.'},415,origin)
             extension = ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'})[contentType]
+            body = bytes
           }
           const key = `products/${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.${extension}`
-          await storage.send(new PutObjectCommand({Bucket:MEDIA_BUCKET,Key:key,Body:bytes,ContentType:contentType,CacheControl:'public, max-age=31536000, immutable'}))
-          const endpoint = (process.env.AWS_ENDPOINT_URL_S3 || '').replace(/\/$/,'')
-          if (!endpoint) throw new Error('Object storage endpoint is not configured.')
+          await storage.send(new PutObjectCommand({Bucket:MEDIA_BUCKET,Key:key,Body:body,ContentType:contentType,...(isVideo ? {ContentLength:declaredLength} : {}),CacheControl:'public, max-age=31536000, immutable'}))
           return response({key,url:`${endpoint}/${MEDIA_BUCKET}/${key}`},201,origin)
         }
         if (request.method === 'GET' && url.pathname === '/admin/products') {
