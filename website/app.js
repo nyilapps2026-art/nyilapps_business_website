@@ -381,6 +381,6 @@ function applyTheme(theme) {
   if (icon) icon.textContent = next === 'dark' ? '☼' : '☾';
   if (button) button.setAttribute('aria-label', next === 'dark' ? 'Switch to light mode' : 'Switch to dark mode');
   const meta = document.querySelector('meta[name="theme-color"]');
-  if (meta) meta.content = next === 'dark' ? '#071c16' : '#f5f7f3';
+  if (meta) meta.content = next === 'dark' ? '#07162f' : '#f5f7fc';
   try { localStorage.setItem('nyil-theme', next); } catch {}
 }
