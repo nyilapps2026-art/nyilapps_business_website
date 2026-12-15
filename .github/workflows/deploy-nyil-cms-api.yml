@@ -36,6 +36,14 @@ jobs:
         working-directory: functions/api
         env:
           NEON_API_KEY: ${{ secrets.NEON_API_KEY }}
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_ENDPOINT: ${{ secrets.R2_ENDPOINT }}
+          R2_BUCKET: nyil-business-media
+          R2_PUBLIC_BASE_URL: ${{ secrets.R2_PUBLIC_BASE_URL }}
         run: |
-          test -n "$NEON_API_KEY" || (echo "Missing GitHub Actions secret NEON_API_KEY" && exit 1)
-          npx --yes neon@latest functions deploy nyilcms --src src/index.mjs --api-key "$NEON_API_KEY"
+          for name in NEON_API_KEY R2_ACCOUNT_ID R2_ACCESS_KEY_ID R2_SECRET_ACCESS_KEY R2_ENDPOINT R2_PUBLIC_BASE_URL; do
+            if [ -z "${!name}" ]; then echo "::error::Missing GitHub Actions secret $name"; exit 1; fi
+          done
+          npx --yes neon@latest functions deploy nyilcms --src src/index.mjs --api-key "$NEON_API_KEY" --env "R2_ACCOUNT_ID=$R2_ACCOUNT_ID" --env "R2_ACCESS_KEY_ID=$R2_ACCESS_KEY_ID" --env "R2_SECRET_ACCESS_KEY=$R2_SECRET_ACCESS_KEY" --env "R2_ENDPOINT=$R2_ENDPOINT" --env "R2_BUCKET=$R2_BUCKET" --env "R2_PUBLIC_BASE_URL=$R2_PUBLIC_BASE_URL" --wait
