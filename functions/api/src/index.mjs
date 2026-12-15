@@ -16,7 +16,7 @@ function response(data, status = 200, origin = '') {
   return new Response(status === 204 ? null : JSON.stringify(data), { status, headers: {
     'Content-Type':'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': ALLOWED_ORIGINS.has(origin) ? origin : 'https://nyil-business-website.pages.dev',
-    'Access-Control-Allow-Headers':'Authorization, Content-Type',
+    'Access-Control-Allow-Headers':'Authorization, Content-Type, X-Upload-Size',
     'Access-Control-Allow-Methods':'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'Vary':'Origin', 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'
   }})
@@ -91,7 +91,7 @@ export default {
           if (!imageTypes.has(contentType) && !isVideo) return response({error:'Upload a supported image or video file.'},415,origin)
           const maxBytes = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES
           const label = isVideo ? 'Video' : 'Image'
-          const declaredLength = Number(request.headers.get('content-length') || 0)
+          const declaredLength = Number(request.headers.get('x-upload-size') || request.headers.get('content-length') || 0)
           if (declaredLength > maxBytes) return response({error:`${label} must be ${isVideo?'100 MB':'8 MB'} or smaller.`},413,origin)
           let extension
           let body
