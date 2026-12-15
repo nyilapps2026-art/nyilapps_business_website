@@ -36,7 +36,7 @@ export default function App(){
     setSection(state.section||'overview')
     setEditor(Boolean(state.editor))
    }else{
-    closeEditor()
+    setEditor(false)
     setSection('overview')
    }
   }
