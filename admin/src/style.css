@@ -56,3 +56,5 @@ body{background:radial-gradient(ellipse at 70% -15%,#173d70 0,transparent 42%),v
 :root[dir="rtl"] table{text-align:right}
 :root[dir="rtl"] .modal-actions{justify-content:flex-start}
 @media(max-width:760px){.admin-brand-lockup{grid-template-columns:46px 1fr;gap:8px}.brand{width:44px;height:44px}.admin-language{padding:4px 7px}.top-actions{flex-wrap:wrap}}
+
+.admin-brand-lockup .brand{width:64px;height:64px;max-height:none;object-fit:contain;object-position:center}
