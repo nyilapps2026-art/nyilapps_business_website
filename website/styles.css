@@ -1395,3 +1395,21 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
 @media(max-width:1000px){.about-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:700px){.about-duo,.about-proposal{grid-template-columns:1fr}.about-statement{min-height:0}.about-card-grid{grid-template-columns:1fr}.about-card{min-height:0;padding:22px}.about-card-icon{margin-bottom:18px}.about-closing{align-items:flex-start;flex-direction:column}.about-closing .button{width:100%}.about-roadmap{border-left:0;border-top:1px solid #e0bd6777;border-radius:0;padding:20px 0 0}html[data-content-direction="rtl"] .about-roadmap{border-right:0;border-top:1px solid #e0bd6777}}
 @media(prefers-reduced-motion:reduce){.about-reveal,body.about-motion-ready .about-reveal:not(.is-visible){opacity:1;transform:none;transition:none}.about-card:hover{transform:none}}
+
+
+/* Carry the blue-and-gold identity through dialogs, product details and media controls. */
+.language-dialog-panel,.detail-panel{background:var(--panel)!important;color:var(--cream)!important;border-color:var(--line)!important}
+.language-options button,.dialog-close,.detail-close,.detail-thumbs button{background:var(--surface)!important;color:var(--cream)!important;border-color:var(--line)!important}
+.detail-gallery,.detail-videos{border-color:var(--line)!important}
+.detail-main-image{background:linear-gradient(145deg,var(--surface2),var(--bg2))!important;border-color:var(--line)!important}
+.detail-copy h2,.detail-videos h3{color:var(--cream)!important}
+.detail-summary,.detail-description{color:var(--muted)!important}
+.detail-video-item,.detail-video-grid video{background:var(--surface)!important;border-color:var(--line)!important}
+.product-inquiry-form{background:var(--surface)!important;border-color:var(--line)!important}
+.product-inquiry-form label{color:var(--muted)!important}
+.image-lightbox{background:rgba(4,13,31,.97)!important}
+:root[data-theme="light"] .detail-panel{background:linear-gradient(145deg,#fff,#edf2fa)!important;color:#172844!important}
+:root[data-theme="light"] .detail-main-image,:root[data-theme="light"] .product-inquiry-form input,:root[data-theme="light"] .product-inquiry-form textarea{background:#f0f4fb!important;color:#172844!important}
+:root[data-theme="light"] .detail-copy h2,:root[data-theme="light"] .detail-videos h3{color:#172844!important}
+:root[data-theme="light"] .detail-summary,:root[data-theme="light"] .detail-description{color:#60718b!important}
+:root[data-theme="light"] .detail-thumbs button{background:#edf2fa!important}
