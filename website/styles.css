@@ -1635,3 +1635,18 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
   background:#fff!important;
   box-shadow:0 0 0 2px #fff,0 0 15px 4px rgba(211,164,58,.48),0 5px 16px rgba(180,133,34,.25)!important;
 }
+
+/* Clean, readable official logo: white backing, no glow or decorative shadow */
+.site-header .brand-logo{
+  background:#fff!important;
+  padding:4px!important;
+  border:1px solid #e7e7e7!important;
+  border-radius:10px!important;
+  box-shadow:none!important;
+  filter:none!important;
+}
+:root[data-theme="light"] .site-header .brand-logo{
+  background:#fff!important;
+  border:1px solid #e7e7e7!important;
+  box-shadow:none!important;
+}
