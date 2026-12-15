@@ -1608,3 +1608,13 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
  .theme-icon-wrap{width:24px;height:24px;font-size:19px}
 }
 @media(prefers-reduced-motion:reduce){.utility-button,.language-utility .chevron{transition:none}}
+
+/* Official compact NYIL emblem in the navigation header */
+.site-header .brand-logo{
+  width:48px;height:48px;flex:0 0 48px;object-fit:contain;
+  border-radius:13px;background:#07162f;
+  border:1px solid rgba(224,189,103,.38);
+  box-shadow:0 5px 16px rgba(0,0,0,.25),0 0 15px rgba(224,189,103,.12);
+  padding:3px;
+}
+@media(max-width:700px){.site-header .brand-logo{width:40px;height:40px;flex-basis:40px}}
