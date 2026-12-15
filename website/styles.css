@@ -1618,3 +1618,20 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
   padding:3px;
 }
 @media(max-width:700px){.site-header .brand-logo{width:40px;height:40px;flex-basis:40px}}
+
+/* Bright white backing and warm gold glow for the official NYIL header mark */
+.site-header .brand-logo{
+  background:#fff!important;
+  padding:5px!important;
+  border:1.5px solid #e0bd67!important;
+  border-radius:14px!important;
+  box-shadow:
+    0 0 0 2px rgba(255,255,255,.9),
+    0 0 13px 3px rgba(224,189,103,.58),
+    0 5px 18px rgba(180,133,34,.38)!important;
+  filter:drop-shadow(0 0 7px rgba(238,199,99,.58))!important;
+}
+:root[data-theme="light"] .site-header .brand-logo{
+  background:#fff!important;
+  box-shadow:0 0 0 2px #fff,0 0 15px 4px rgba(211,164,58,.48),0 5px 16px rgba(180,133,34,.25)!important;
+}
