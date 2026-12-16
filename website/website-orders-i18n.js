@@ -2116,6 +2116,30 @@
     "✦ Ingen betaling i forespørgselsfasen"
   ]
 });
+  const finalRows = {
+    'Email': ['E-Mail','E-mail','Correo electrónico','Email','E-mail','E-mail','E-post','E-post','E-mail'],
+    'WhatsApp': ['WhatsApp','WhatsApp','WhatsApp','WhatsApp','WhatsApp','WhatsApp','WhatsApp','WhatsApp','WhatsApp'],
+    'Phone call': ['Anruf','Appel téléphonique','Llamada telefónica','Telefonata','Chamada telefónica','Telefoongesprek','Telefonsamtal','Telefonsamtale','Telefonopkald'],
+    'Under $500': ['Unter 500 $','Moins de 500 $','Menos de 500 $','Meno di 500 $','Menos de 500 $','Minder dan $500','Under 500 $','Under 500 $','Under 500 $'],
+    '$500–$1,500': ['$500–$1.500','$500–$1 500','$500–$1.500','$500–$1.500','$500–$1.500','$500–$1.500','$500–$1 500','$500–$1 500','$500–$1.500'],
+    '$1,500–$5,000': ['$1.500–$5.000','$1 500–$5 000','$1.500–$5.000','$1.500–$5.000','$1.500–$5.000','$1.500–$5.000','$1 500–$5 000','$1 500–$5 000','$1.500–$5.000'],
+    '$5,000+': ['$5.000+','$5 000+','$5.000+','$5.000+','$5.000+','$5.000+','$5 000+','$5 000+','$5.000+'],
+    'Thank you. Your project request was received. Reference:': ['Vielen Dank. Ihre Projektanfrage wurde empfangen. Referenz:','Merci. Votre demande de projet a été reçue. Référence :','Gracias. Hemos recibido su solicitud. Referencia:','Grazie. La richiesta di progetto è stata ricevuta. Riferimento:','Obrigado. O seu pedido de projeto foi recebido. Referência:','Bedankt. Uw projectaanvraag is ontvangen. Referentie:','Tack. Din projektförfrågan har tagits emot. Referens:','Takk. Prosjektforespørselen er mottatt. Referanse:','Tak. Din projektanmodning er modtaget. Reference:']
+  };
+  Object.assign(extraRows, finalRows);
+  const rtlFinalRows = {
+    'Thank you. Your project request was received. Reference:': ['مننه. ستاسو د پروژې غوښتنه ترلاسه شوه. د تعقیب شمېره:','تشکر. درخواست پروژه شما دریافت شد. شماره پیگیری:','شكراً لك. تم استلام طلب مشروعك. الرقم المرجعي:'],
+    'Email': ['برېښنالیک','ایمیل','البريد الإلكتروني'],
+    'WhatsApp': ['واټساپ','واتساپ','واتساب'],
+    'Phone call': ['ټیلیفوني اړیکه','تماس تلفنی','مكالمة هاتفية'],
+    'Under $500': ['له ۵۰۰ ډالرو کم','کمتر از ۵۰۰ دلار','أقل من ٥٠٠ دولار'],
+    '$500–$1,500': ['۵۰۰ تر ۱٬۵۰۰ ډالر','۵۰۰ تا ۱٬۵۰۰ دلار','٥٠٠ إلى ١٬٥٠٠ دولار'],
+    '$1,500–$5,000': ['۱٬۵۰۰ تر ۵٬۰۰۰ ډالر','۱٬۵۰۰ تا ۵٬۰۰۰ دلار','١٬٥٠٠ إلى ٥٬٠٠٠ دولار'],
+    '$5,000+': ['له ۵٬۰۰۰ ډالرو پورته','بیش از ۵٬۰۰۰ دلار','أكثر من ٥٬٠٠٠ دولار']
+  };
+  for (const [key, values] of Object.entries(rtlFinalRows)) {
+    ['ps','fa','ar'].forEach((language,index) => { copy[language][key] = values[index]; });
+  }
   const extraLanguages = ["de","fr","es","it","pt","nl","sv","no","da"];
   for (const [key, values] of Object.entries(extraRows)) {
     extraLanguages.forEach((language, index) => {
