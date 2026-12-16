@@ -306,7 +306,7 @@ function setActivePage(page,scroll=true){
     if(link.getAttribute('href')==='#'+next)link.setAttribute('aria-current','page');
     else link.removeAttribute('aria-current');
   });
-  if(scroll)window.scrollTo({top:0,behavior:'instant'});
+  if(scroll){try{window.scrollTo({top:0,behavior:'auto'});}catch(error){console.warn('NYIL page scroll fallback:',error);}}
   const titles={about:'About NYIL',products:'Products | NYIL','website-development':'Website Development | NYIL',contact:'Contact NYIL'};
   if(!productSlugFromPath())document.title=titles[next]+' — Naseebullah Yaqini Invention Lab';
 }
@@ -332,7 +332,8 @@ function syncPublicPage(){
   }
 }
 document.addEventListener('DOMContentLoaded', () => {
-  document.getElementById('year').textContent = new Date().getFullYear();
+  const yearNode = document.getElementById('year');
+  if (yearNode) yearNode.textContent = new Date().getFullYear();
   syncPublicPage();
   window.addEventListener('hashchange',syncPublicPage);
   setupAppearance();
@@ -345,15 +346,29 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('nyil:languagechange', () => { void loadProducts(); });
   const languageSelect = document.getElementById('languageSelect');
   if (languageSelect) languageSelect.addEventListener('change', event => applyLanguage(event.target.value));
-  const closeDetail=closeProductDetail;document.getElementById('detailClose').addEventListener('click',closeDetail);document.getElementById('productDetailModal').addEventListener('click',e=>{if(e.target.id==='productDetailModal')closeDetail()});document.getElementById('lightboxClose').addEventListener('click',closeLightbox);document.getElementById('imageLightbox').addEventListener('click',e=>{if(e.target.id==='imageLightbox')closeLightbox()});document.getElementById('lightboxPrev').addEventListener('click',()=>{setDetailImage((activeImageIndex+activeProductImages.length-1)%activeProductImages.length);document.getElementById('lightboxImage').src=activeProductImages[activeImageIndex]});document.getElementById('lightboxNext').addEventListener('click',()=>{setDetailImage((activeImageIndex+1)%activeProductImages.length);document.getElementById('lightboxImage').src=activeProductImages[activeImageIndex]});document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();closeDetail()}});
+  const closeDetail=closeProductDetail;
+  const detailClose=document.getElementById('detailClose');
+  const detailModal=document.getElementById('productDetailModal');
+  const lightboxClose=document.getElementById('lightboxClose');
+  const imageLightbox=document.getElementById('imageLightbox');
+  const lightboxPrev=document.getElementById('lightboxPrev');
+  const lightboxNext=document.getElementById('lightboxNext');
+  const lightboxImage=document.getElementById('lightboxImage');
+  if(detailClose) detailClose.addEventListener('click',closeDetail);
+  if(detailModal) detailModal.addEventListener('click',e=>{if(e.target.id==='productDetailModal')closeDetail()});
+  if(lightboxClose) lightboxClose.addEventListener('click',closeLightbox);
+  if(imageLightbox) imageLightbox.addEventListener('click',e=>{if(e.target.id==='imageLightbox')closeLightbox()});
+  if(lightboxPrev) lightboxPrev.addEventListener('click',()=>{setDetailImage((activeImageIndex+activeProductImages.length-1)%activeProductImages.length);if(lightboxImage)lightboxImage.src=activeProductImages[activeImageIndex]});
+  if(lightboxNext) lightboxNext.addEventListener('click',()=>{setDetailImage((activeImageIndex+1)%activeProductImages.length);if(lightboxImage)lightboxImage.src=activeProductImages[activeImageIndex]});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();closeDetail()}});
   const toggle = document.getElementById('menuToggle');
   const nav = document.getElementById('mainNav');
-  toggle.addEventListener('click', () => {
+  if (toggle && nav) toggle.addEventListener('click', () => {
     const open = nav.classList.toggle('open');
     toggle.setAttribute('aria-expanded', String(open));
     
   });
-  nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
+  if (nav && toggle) nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
   window.addEventListener('popstate',()=>{const slug=productSlugFromPath();if(slug){setActivePage('products',false);const product=(window.__nyilProducts||[]).find(item=>item.slug===slug);if(product)openProductDetail(product,false)}else{const modal=document.getElementById('productDetailModal');if(modal)modal.hidden=true;document.body.classList.remove('modal-open');syncPublicPage()}});
   void loadProducts();
   void loadCmsContent();
