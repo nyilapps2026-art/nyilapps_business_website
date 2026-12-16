@@ -58,7 +58,7 @@ jobs:
                 view.steps.push({target:hash,elapsedMs:Date.now()-start,state,ok:state.hidden===false && state.active===true});
               } catch(e) { view.steps.push({target:hash,elapsedMs:Date.now()-start,error:String(e)}); }
             }
-            for (const action of [{name:'theme',selector:'#themeToggle'},{name:'language-open',selector:'#languageButton'},{name:'language-close',selector:'#closeLanguageDialog'}]) {
+            for (const action of [{name:'theme',selector:'#themeToggle'},{name:'language-open',selector:'#languageButton'},{name:'language-close',selector:'#languageDialog #closeLanguageDialog'}]) {
               const start=Date.now();
               try { await page.locator(action.selector).click({timeout:5000}); await page.waitForTimeout(150); view.steps.push({target:action.name,elapsedMs:Date.now()-start,ok:true}); }
               catch(e) { view.steps.push({target:action.name,elapsedMs:Date.now()-start,error:String(e)}); }
