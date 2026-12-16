@@ -49,19 +49,19 @@ jobs:
             const occurrences = js.split(key+':').length - 1;
             if (occurrences < languages.length) throw new Error('Translation missing in one or more languages: '+key+' ('+occurrences+'/'+languages.length+')');
           }
-          if ((js.match(/moduleTitles:\[/g)||[]).length!==languages.length || (js.match(/moduleTexts:\[/g)||[]).length!==languages.length || (js.match(/placeholders:\[/g)||[]).length!==languages.length) throw new Error('Incomplete module or form translation.');
+          if ((js.match(/moduleTitles:\[/g)||[]).length!==languages.length || (js.match(/moduleTexts:\[/g)||[]).length!==languages.length || (js.match(/moduleDescriptions:\[/g)||[]).length!==languages.length || (js.match(/platformIntroReport:/g)||[]).length!==languages.length || (js.match(/moduleUsageDetail:/g)||[]).length!==languages.length || (js.match(/placeholders:\[/g)||[]).length!==languages.length) throw new Error('Incomplete module or form translation.');
           const ids = html.split(' id="').slice(1).map(part=>part.split('"')[0]);
           const duplicates = ids.filter((id,i)=>ids.indexOf(id)!==i);
           if (duplicates.length) throw new Error('Duplicate HTML IDs: '+[...new Set(duplicates)].join(', '));
-          if ((html.match(/data-module-title=/g)||[]).length!==10 || (html.match(/data-module-text=/g)||[]).length!==10) throw new Error('Expected ten translated module cards.');
+          if ((html.match(/data-module-title=/g)||[]).length!==10 || (html.match(/data-module-text=/g)||[]).length!==10 || (html.match(/class="module-card-detail"/g)||[]).length!==10 || html.includes('id="moduleDetails"')) throw new Error('Expected ten self-contained module detail cards.');
           if (!html.includes('id="globalInterestForm"') || !js.includes("API_BASE+'/inquiries'")) throw new Error('Registration form is not connected to the inquiry API.');
           if (!css.includes('.module-grid') || !css.includes('@media(max-width:760px)')) throw new Error('Responsive module layout missing.');
           const links = html.split('data-module-link="').slice(1).map(part=>Number(part.split('"')[0]));
           if (links.length !== 10 || links.some((value,index)=>value!==index)) throw new Error('Each of the ten module cards must open its matching detail.');
           const api = fs.readFileSync('functions/api/src/index.mjs','utf8');
-          if (!api.includes('X-NYIL-Media-Scope') || !api.includes('isPdf') || !api.includes('global-platform')) throw new Error('Global Platform media and PDF upload API wiring is incomplete.');
+          if (!api.includes('X-NYIL-Media-Scope') || !api.includes('isPdf') || !api.includes('global-platform') || !api.includes('publicContentMatch')) throw new Error('Public CMS media and PDF API wiring is incomplete.');
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
-          if (!admin.includes("/admin/content/global-platform") || !admin.includes('Upload image') || !admin.includes('Upload complete PDF guide')) throw new Error('Global Platform Admin content editor is incomplete.');
+          if (!admin.includes("global-platform:'+key") || !admin.includes("tx('Media Library'") || admin.includes("tx('Website orders'") || admin.includes("tx('Website content'")) throw new Error('Admin media-only workspace is incomplete.');
           if (!html.includes('global-platform.html') && !fs.readFileSync('website/index.html','utf8').includes('/global-platform.html')) throw new Error('Public site navigation link is missing.');
           console.log('Validated '+keys.length+' page translation keys across '+languages.length+' languages, 10 modules and the registration form.');
           NODE
