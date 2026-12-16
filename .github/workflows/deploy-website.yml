@@ -28,6 +28,7 @@ jobs:
           test -s website/styles.css
           test -s website/app.js
           node --check website/app.js
+          node --check website/global-platform.js
           node --check website/website-orders.js
           node --check website/website-orders-i18n.js
 
