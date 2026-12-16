@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <title>NYIL — Review website project quote</title>
+  <style>
+    :root{font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:#172033;background:#f5f7fb}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;padding:20px;box-sizing:border-box}
+    main{width:min(100%,560px);background:#fff;border:1px solid #e3e8f0;border-radius:18px;padding:28px;box-shadow:0 12px 40px #14213d12}
+    h1{font-size:1.5rem;margin-top:0}p{line-height:1.65;color:#4b5563}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+    button{border:0;border-radius:9px;padding:12px 18px;font:inherit;font-weight:650;cursor:pointer}
+    button:disabled{opacity:.5;cursor:not-allowed}
+    #accept{background:#155eef;color:white}#decline{background:#eef1f6;color:#283548}
+    #message{margin-top:18px;padding:12px;border-radius:9px;display:none;overflow-wrap:anywhere}
+    #message.error{display:block;background:#fff1f0;color:#a11}#message.ok{display:block;background:#ecfdf3;color:#067647}
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Review your NYIL website project quote</h1>
+    <p>This secure link lets you accept or decline the quotation prepared for your website project. It can be used once and expires after 14 days.</p>
+    <p>Accepting confirms the quoted project scope. It does not mean that payment has already been made.</p>
+    <div class="actions">
+      <button id="accept">Accept quotation</button>
+      <button id="decline">Decline quotation</button>
+    </div>
+    <div id="message" role="status" aria-live="polite"></div>
+  </main>
+  <script>
+    (() => {
+      const token = new URLSearchParams(location.search).get('token') || '';
+      const accept = document.getElementById('accept');
+      const decline = document.getElementById('decline');
+      const message = document.getElementById('message');
+      const api = 'https://nyil-central-payment-backend.onrender.com/website-orders/quote-decision';
+      const show = (text, kind) => { message.textContent = text; message.className = kind; };
+      if (!/^[a-f0-9]{64}$/.test(token)) {
+        accept.disabled = true; decline.disabled = true;
+        show('This quotation link is missing or invalid. Please contact NYIL.', 'error');
+        return;
+      }
+      async function decide(decision) {
+        accept.disabled = true; decline.disabled = true;
+        show('Submitting your decision…', 'ok');
+        try {
+          const response = await fetch(api, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({token, decision})
+          });
+          const result = await response.json().catch(() => ({}));
+          if (!response.ok) throw new Error(result.message || 'The link may have expired or already been used.');
+          show('Thank you. Your decision for order ' + result.referenceCode + ' is recorded as ' + result.status + '.', 'ok');
+          history.replaceState(null, '', location.pathname);
+        } catch (error) {
+          show(error instanceof Error ? error.message : 'Unable to submit your decision. Please contact NYIL.', 'error');
+          accept.disabled = false; decline.disabled = false;
+        }
+      }
+      accept.addEventListener('click', () => decide('ACCEPT'));
+      decline.addEventListener('click', () => decide('DECLINE'));
+    })();
+  </script>
+</body>
+</html>
