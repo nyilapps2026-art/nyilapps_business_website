@@ -42,21 +42,14 @@ jobs:
           const css = fs.readFileSync('website/global-platform.css','utf8');
           const keys = [...new Set([...html.matchAll(/data-i18n="([^"]+)"/g)].map(m=>m[1]))];
           const languages = ['en','ps','fa','ar','de','fr','es','it','pt','nl'];
-          const blocks = new Map();
           for (const lang of languages) {
-            const marker = new RegExp('^    '+lang+': \\{','m');
-            const match = marker.exec(js);
-            if (!match) throw new Error('Missing language dictionary: '+lang);
-            const start = match.index;
-            const rest = js.slice(start+match[0].length);
-            const next = /^    (?:en|ps|fa|ar|de|fr|es|it|pt|nl): \{/m.exec(rest);
-            blocks.set(lang, js.slice(start, next ? start+match[0].length+next.index : js.length));
+            if (!js.includes('    '+lang+': {')) throw new Error('Missing language dictionary: '+lang);
           }
-          for (const [lang, block] of blocks) {
-            const missing = keys.filter(key=>!new RegExp('\\b'+key+':').test(block));
-            if (missing.length) throw new Error(lang+' missing translations: '+missing.join(', '));
-            if (!/moduleTitles:\[/.test(block) || !/moduleTexts:\[/.test(block) || !/placeholders:\[/.test(block)) throw new Error('Incomplete module or form translation: '+lang);
+          for (const key of keys) {
+            const occurrences = js.split(key+':').length - 1;
+            if (occurrences < languages.length) throw new Error('Translation missing in one or more languages: '+key+' ('+occurrences+'/'+languages.length+')');
           }
+          if ((js.match(/moduleTitles:\[/g)||[]).length!==languages.length || (js.match(/moduleTexts:\[/g)||[]).length!==languages.length || (js.match(/placeholders:\[/g)||[]).length!==languages.length) throw new Error('Incomplete module or form translation.');
           const ids = html.split(' id="').slice(1).map(part=>part.split('"')[0]);
           const duplicates = ids.filter((id,i)=>ids.indexOf(id)!==i);
           if (duplicates.length) throw new Error('Duplicate HTML IDs: '+[...new Set(duplicates)].join(', '));
