@@ -28,7 +28,7 @@ function response(data, status = 200, origin = '') {
   return new Response(status === 204 ? null : JSON.stringify(data), { status, headers: {
     'Content-Type':'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': ALLOWED_ORIGINS.has(origin) ? origin : 'https://nyil-business-website.pages.dev',
-    'Access-Control-Allow-Headers':'Authorization, Content-Type, X-Upload-Size, X-NYIL-Media-Scope',
+    'Access-Control-Allow-Headers':'Authorization, Content-Type, X-Upload-Size, X-NYIL-Media-Scope, X-NYIL-Media-Page',
     'Access-Control-Allow-Methods':'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'Vary':'Origin', 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'
   }})
@@ -189,8 +189,10 @@ export default {
           if (!R2_ENDPOINT || !process.env.R2_ACCESS_KEY_ID || !process.env.R2_SECRET_ACCESS_KEY || !R2_PUBLIC_BASE_URL) {
             return response({error:'Media storage is not fully configured. Please contact the site administrator.'},503,origin)
           }
-          const scope = request.headers.get('x-nyil-media-scope') === 'global-platform' ? 'global-platform' : 'products'
-          const key = `${scope}/${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.${extension}`
+          const requestedScope = request.headers.get('x-nyil-media-scope')
+          const scope = requestedScope === 'global-platform' ? 'global-platform' : requestedScope === 'website-sections' ? 'website-sections' : 'products'
+          const requestedPage = scope === 'website-sections' ? safeText(request.headers.get('x-nyil-media-page'), 60).replace(/[^a-z0-9-]/g, '') : ''
+          const key = `${scope}${requestedPage ? '/' + requestedPage : ''}/${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.${extension}`
           await storage.send(new PutObjectCommand({Bucket:MEDIA_BUCKET,Key:key,Body:body,ContentType:contentType,...(isVideo ? {ContentLength:declaredLength} : {}),...(isPdf ? {ContentDisposition:'attachment; filename="NYIL-Global-Platform-Guide.pdf"'} : {}),CacheControl:'public, max-age=31536000, immutable'}))
           const publicUrl = `${R2_PUBLIC_BASE_URL}/${key.split('/').map(encodeURIComponent).join('/')}`
           return response({key,url:publicUrl},201,origin)
