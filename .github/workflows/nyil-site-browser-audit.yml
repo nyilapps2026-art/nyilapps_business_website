@@ -54,7 +54,7 @@ jobs:
               slugs:Array.isArray(window.__nyilProducts) ? window.__nyilProducts.map(p=>p.slug) : []
             }));
             if (viewport.name==='mobile') await page.locator('#menuToggle').click({timeout:5000});
-            for (const hash of ['about','products','website-development','contact']) {
+            for (const hash of ['about','products','app-development','website-development','contact']) {
               const start=Date.now();
               try {
                 await page.locator('#mainNav a[href="#'+hash+'"]').click({timeout:6000});
@@ -67,6 +67,16 @@ jobs:
               const start=Date.now();
               try { await page.locator(action.selector).click({timeout:5000}); await page.waitForTimeout(150); view.steps.push({target:action.name,elapsedMs:Date.now()-start,ok:true}); }
               catch(e) { view.steps.push({target:action.name,elapsedMs:Date.now()-start,error:String(e)}); }
+            }
+            view.appDevelopment = await page.evaluate(() => ({
+              sectionPresent:!!document.getElementById('app-development'),
+              formPresent:!!document.getElementById('appOrderForm'),
+              requiredFields:document.querySelectorAll('#appOrderForm [required]').length,
+              languages:Object.keys(window.__NYIL_APP_T||{}),
+              stylesheet:!![...document.styleSheets].find(x=>x.href?.includes('app-orders.css'))
+            }));
+            if (!view.appDevelopment.sectionPresent || !view.appDevelopment.formPresent || view.appDevelopment.requiredFields < 8 || view.appDevelopment.languages.length !== 13 || !view.appDevelopment.stylesheet) {
+              results.errors.push({type:'app-development-check',view:viewport.name,details:view.appDevelopment});
             }
             view.longTasks=await page.evaluate(()=>window.__auditLongTasks||[]);
             view.visibleOverlays=await page.evaluate(()=>[...document.querySelectorAll('.language-dialog:not([hidden]),.product-detail-modal:not([hidden]),.image-lightbox:not([hidden]),dialog[open]')].map(x=>x.id||x.className));
@@ -101,7 +111,7 @@ jobs:
           const fs=await import('node:fs/promises');
           await fs.writeFile('audit/report.json',JSON.stringify(results,null,2));
           console.log(JSON.stringify(results,null,2));
-          const broken=results.errors.length>0 || results.failedResponses.length>0 || results.viewports.some(v=>v.steps.some(s=>s.ok===false));
+          const broken=results.errors.length>0 || results.failedResponses.length>0 || results.viewports.some(v=>v.steps.some(s=>s.ok===false) || !v.appDevelopment?.formPresent) || results.globalPlatform?.some(v=>v.errors.length>0 || v.languages.some(l=>!l.ok));
           if (broken) process.exitCode=1;
           NODE
       - name: Upload diagnostic report
