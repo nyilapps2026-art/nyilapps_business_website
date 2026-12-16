@@ -44,3 +44,5 @@
 .webdev-payment-details{margin-top:18px;padding:18px;border:1px solid rgba(210,174,96,.45);border-radius:9px;background:rgba(210,174,96,.06)}
 .webdev-payment-details[hidden],#customTemplateUrlField[hidden]{display:none!important}
 @media(max-width:640px){.webdev-language-options{grid-template-columns:1fr}.webdev-swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.webdev-color-picker{padding:12px}}
+
+.webdev-language-empty{grid-column:1/-1;margin:8px;padding:14px;border:1px dashed var(--line);border-radius:7px;color:var(--muted);font-size:11px;text-align:center}
