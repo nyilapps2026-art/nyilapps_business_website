@@ -144,7 +144,10 @@ function applyLanguage(lang) {
   document.documentElement.setAttribute('dir', 'ltr');
   document.documentElement.dataset.contentDirection = rtl ? 'rtl' : 'ltr';
 
-  const platformCopy = GLOBAL_PLATFORM_PRODUCT_COPY[nextLanguage] || GLOBAL_PLATFORM_PRODUCT_COPY.en;\n  document.querySelectorAll('[data-gp-copy]').forEach(node => { const key=node.dataset.gpCopy; if(platformCopy[key]) node.textContent=platformCopy[key]; });\n\n  document.querySelectorAll('[data-i18n]').forEach(node => {
+  const platformCopy = GLOBAL_PLATFORM_PRODUCT_COPY[nextLanguage] || GLOBAL_PLATFORM_PRODUCT_COPY.en;
+  document.querySelectorAll('[data-gp-copy]').forEach(node => { const key=node.dataset.gpCopy; if(platformCopy[key]) node.textContent=platformCopy[key]; });
+
+  document.querySelectorAll('[data-i18n]').forEach(node => {
     const key = node.getAttribute('data-i18n');
     try {
       const translation = t(key);
