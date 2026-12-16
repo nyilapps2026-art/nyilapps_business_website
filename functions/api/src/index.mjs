@@ -1,6 +1,7 @@
 import { neon } from '@neondatabase/serverless'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
+import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 
 const ADMIN_USER_ID = '128df7a2-7990-4ed2-91a0-2adb61621b65'
 const ADMIN_EMAIL = 'nyilapps2026@gmail.com'
@@ -93,6 +94,23 @@ export default {
           const [row] = await sql`INSERT INTO public.site_content (page_key, content, published, updated_at) VALUES (${pageKey}, ${JSON.stringify(content)}::jsonb, ${published}, now()) ON CONFLICT (page_key) DO UPDATE SET content=EXCLUDED.content, published=EXCLUDED.published, updated_at=now() RETURNING page_key, content, published, updated_at`
           await sql`INSERT INTO public.admin_audit_log (admin_email, action, details) VALUES (${email}, 'site_content.update', ${JSON.stringify({page_key:pageKey,published})}::jsonb)`
           return response({page:row},200,origin)
+        }
+        if (request.method === 'POST' && url.pathname === '/admin/uploads/presign') {
+          const body = await request.json()
+          const contentType = safeText(body.contentType, 100).toLowerCase().split(';')[0].trim()
+          const size = Number(body.size)
+          const videoTypes = new Set(['video/mp4','video/webm','video/quicktime','video/x-m4v'])
+          if (!videoTypes.has(contentType)) return response({error:'Upload a supported MP4, WebM or MOV video.'},415,origin)
+          if (!Number.isSafeInteger(size) || size < 1 || size > MAX_VIDEO_BYTES) return response({error:'Video must be 100 MB or smaller.'},413,origin)
+          if (!R2_ENDPOINT || !process.env.R2_ACCESS_KEY_ID || !process.env.R2_SECRET_ACCESS_KEY || !R2_PUBLIC_BASE_URL) {
+            return response({error:'Media storage is not fully configured. Please contact the site administrator.'},503,origin)
+          }
+          const extension = contentType === 'video/webm' ? 'webm' : contentType === 'video/quicktime' ? 'mov' : 'mp4'
+          const key = `products/${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.${extension}`
+          const command = new PutObjectCommand({Bucket:MEDIA_BUCKET,Key:key,ContentType:contentType,CacheControl:'public, max-age=31536000, immutable'})
+          const uploadUrl = await getSignedUrl(storage, command, {expiresIn:900})
+          const publicUrl = `${R2_PUBLIC_BASE_URL}/${key.split('/').map(encodeURIComponent).join('/')}`
+          return response({key,url:publicUrl,uploadUrl,expiresIn:900,contentType},200,origin)
         }
         if (request.method === 'POST' && url.pathname === '/admin/uploads') {
           const contentType = (request.headers.get('content-type') || '').toLowerCase().split(';')[0].trim()
