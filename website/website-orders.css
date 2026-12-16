@@ -13,3 +13,34 @@
 @media(max-width:420px){.webdev-template-grid{grid-template-columns:1fr}.webdev-template-image{height:180px}}
 
 .webdev-validation{margin:0 0 14px;padding:12px 15px;border:1px solid rgba(220,70,70,.45);border-radius:12px;background:rgba(220,70,70,.09);color:var(--text,#fff);font-size:.92rem;line-height:1.5}.webdev-validation[hidden]{display:none}
+
+/* Interactive order controls */
+.webdev-color-picker{margin-top:26px;padding:18px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.webdev-color-picker h4,.webdev-payment-details h4{margin:0 0 7px;color:var(--cream);font-size:14px}
+.webdev-color-picker>p,.webdev-payment-details>p{margin:0 0 17px;color:var(--muted);font-size:11px;line-height:1.7}
+.webdev-color-group{margin:14px 0 0;padding:13px;border:1px solid var(--line);border-radius:8px;min-width:0}
+.webdev-color-group legend{padding:0 7px;color:var(--cream);font-size:11px;font-weight:750}
+.webdev-swatch-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px}
+.webdev-swatch{display:flex;align-items:center;gap:6px;min-width:0;padding:6px;border:1px solid var(--line);border-radius:7px;cursor:pointer;background:var(--surface)}
+.webdev-swatch input{position:absolute;opacity:0;pointer-events:none}
+.webdev-swatch span{width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:var(--swatch);border:1px solid #8885}
+.webdev-swatch small{font-size:9px;color:var(--cream)}
+.webdev-swatch:has(input:checked){border-color:#d2ae60;box-shadow:0 0 0 1px #d2ae60}
+.webdev-secondary-button{width:max-content;max-width:100%;padding:10px 14px;border:1px solid #c7a45d;border-radius:7px;background:transparent;color:var(--cream);font:700 11px inherit;cursor:pointer}
+.webdev-language-field input[readonly]{cursor:pointer}
+.webdev-language-dialog{width:min(620px,calc(100% - 28px));max-height:min(82vh,760px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--cream);box-shadow:0 25px 80px #0008}
+.webdev-language-dialog::backdrop{background:#020817b8;backdrop-filter:blur(3px)}
+.webdev-language-dialog-inner{display:grid;gap:13px;padding:20px}
+.webdev-language-dialog-head{display:flex;justify-content:space-between;gap:15px;align-items:flex-start}
+.webdev-language-dialog-head h3{margin:0 0 5px;font-size:18px;color:var(--cream)}
+.webdev-language-dialog-head p{margin:0;color:var(--muted);font-size:11px}
+.webdev-language-dialog-head>button{border:0;background:transparent;color:var(--cream);font-size:26px;cursor:pointer}
+#languageSearch{width:100%;padding:12px;border:1px solid var(--line);border-radius:7px;background:var(--bg);color:var(--cream)}
+.webdev-language-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;max-height:48vh;overflow:auto;padding:2px}
+.webdev-language-option{display:flex;align-items:center;gap:8px;padding:8px;border:1px solid var(--line);border-radius:6px;font-size:11px;cursor:pointer}
+.webdev-language-option input{accent-color:#c7a45d}
+.webdev-language-option small{margin-left:auto;color:var(--muted);font-size:9px}
+.webdev-language-dialog-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;color:var(--muted);font-size:11px}
+.webdev-payment-details{margin-top:18px;padding:18px;border:1px solid rgba(210,174,96,.45);border-radius:9px;background:rgba(210,174,96,.06)}
+.webdev-payment-details[hidden],#customTemplateUrlField[hidden]{display:none!important}
+@media(max-width:640px){.webdev-language-options{grid-template-columns:1fr}.webdev-swatch-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.webdev-color-picker{padding:12px}}
