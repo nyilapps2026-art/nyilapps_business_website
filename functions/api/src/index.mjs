@@ -87,9 +87,10 @@ export default {
         const safeProject = {name:safeText(project.name,140),type:project.type,template:project.template,reference_url:referenceUrl.startsWith('https://') ? referenceUrl : ''}
         const safeScope = {pages,custom_pages:safeText(scope.custom_pages,1000),content_status:safeText(scope.content_status,40),languages:safeText(scope.languages,160),tier:scope.tier,deadline:safeText(scope.deadline,20),budget:safeText(scope.budget,40),features,other_features:safeText(scope.other_features,3000)}
         const safeCustomer = {name,company:safeText(customer.company,160),email,phone,country,contact_method:safeText(customer.contact_method,30),domain:safeText(customer.domain,253),business_description:description,brand_preferences:safeText(customer.brand_preferences,1500)}
-        const reference = 'NYIL-' + crypto.randomUUID().replace(/-/g,'').slice(0,10).toUpperCase()
-        await sql`INSERT INTO public.website_orders (reference_code, project, scope, customer) VALUES (${reference}, ${JSON.stringify(safeProject)}::jsonb, ${JSON.stringify(safeScope)}::jsonb, ${JSON.stringify(safeCustomer)}::jsonb)`
-        return response({received:true,reference},201,origin)
+        const central = await fetch('https://nyil-central-payment-backend.onrender.com/website-orders', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project:safeProject,scope:safeScope,customer:safeCustomer}),signal:AbortSignal.timeout(15000)})
+        const centralResult = await central.json().catch(()=>null)
+        if (!central.ok || !centralResult?.referenceCode) return response({error:centralResult?.message || 'Central order service is temporarily unavailable. Please try again.'},502,origin)
+        return response({received:true,reference:centralResult.referenceCode,status:centralResult.status},201,origin)
       }
       if (request.method === 'POST' && url.pathname === '/app-orders') {
         const body = await request.json()
@@ -118,9 +119,10 @@ export default {
         const safeDesign = {style:design.style,theme:safeText(design.theme,80),brand_name:safeText(design.brand_name,140),brand_colors:safeText(design.brand_colors,300),reference_url:referenceUrl.startsWith('https://') ? referenceUrl : '',notes:safeText(design.notes,3000)}
         const safeScope = {features,languages:safeText(scope.languages,300),backend:safeText(scope.backend,100),integrations:safeText(scope.integrations,1000),security_requirements:safeText(scope.security_requirements,1000),other_features:safeText(scope.other_features,4000),quality_level:safeText(scope.quality_level,80),deadline:safeText(scope.deadline,20),budget:safeText(scope.budget,60),language:safeText(body.language,8)}
         const safeCustomer = {name,company:safeText(customer.company,160),email,phone,country,contact_method:safeText(customer.contact_method,30),existing_url:existingUrl.startsWith('https://') ? existingUrl : '',description,notes:safeText(customer.notes,3000)}
-        const reference = 'NYIL-APP-' + crypto.randomUUID().replace(/-/g,'').slice(0,10).toUpperCase()
-        await sql`INSERT INTO public.website_orders (reference_code, project, scope, customer) VALUES (${reference}, ${JSON.stringify({...safeApp,design:safeDesign})}::jsonb, ${JSON.stringify(safeScope)}::jsonb, ${JSON.stringify(safeCustomer)}::jsonb)`
-        return response({received:true,reference},201,origin)
+        const central = await fetch('https://nyil-central-payment-backend.onrender.com/app-orders', {method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({project:{...safeApp,design:safeDesign},scope:safeScope,customer:safeCustomer}),signal:AbortSignal.timeout(15000)})
+        const centralResult = await central.json().catch(()=>null)
+        if (!central.ok || !centralResult?.referenceCode) return response({error:centralResult?.message || 'Central order service is temporarily unavailable. Please try again.'},502,origin)
+        return response({received:true,reference:centralResult.referenceCode,status:centralResult.status},201,origin)
       }
       if (request.method === 'POST' && url.pathname === '/inquiries') {
         const body = await request.json()
