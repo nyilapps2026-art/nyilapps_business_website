@@ -57,13 +57,13 @@ jobs:
             if (missing.length) throw new Error(lang+' missing translations: '+missing.join(', '));
             if (!/moduleTitles:\[/.test(block) || !/moduleTexts:\[/.test(block) || !/placeholders:\[/.test(block)) throw new Error('Incomplete module or form translation: '+lang);
           }
-          const ids = [...html.matchAll(/\\sid="([^"]+)"/g)].map(m=>m[1]);
+          const ids = html.split(' id="').slice(1).map(part=>part.split('"')[0]);
           const duplicates = ids.filter((id,i)=>ids.indexOf(id)!==i);
           if (duplicates.length) throw new Error('Duplicate HTML IDs: '+[...new Set(duplicates)].join(', '));
           if ((html.match(/data-module-title=/g)||[]).length!==10 || (html.match(/data-module-text=/g)||[]).length!==10) throw new Error('Expected ten translated module cards.');
           if (!html.includes('id="globalInterestForm"') || !js.includes("API_BASE+'/inquiries'")) throw new Error('Registration form is not connected to the inquiry API.');
           if (!css.includes('.module-grid') || !css.includes('@media(max-width:760px)')) throw new Error('Responsive module layout missing.');
-          const links = [...html.matchAll(/data-module-link="(\\d+)"/g)].map(m=>Number(m[1]));
+          const links = html.split('data-module-link="').slice(1).map(part=>Number(part.split('"')[0]));
           if (links.length !== 10 || links.some((value,index)=>value!==index)) throw new Error('Each of the ten module cards must open its matching detail.');
           const api = fs.readFileSync('functions/api/src/index.mjs','utf8');
           if (!api.includes('X-NYIL-Media-Scope') || !api.includes('isPdf') || !api.includes('global-platform')) throw new Error('Global Platform media and PDF upload API wiring is incomplete.');
