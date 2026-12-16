@@ -331,18 +331,50 @@ function syncPublicPage(){
     });
   }
 }
+function handlePublicNavigation(event) {
+  const link = event.target.closest('a[href^="#"]');
+  if (!link) return;
+  const hash = (link.getAttribute('href') || '').slice(1);
+  const aliases = { home: 'products', webdevBuilder: 'website-development' };
+  const page = ['about', 'products', 'website-development', 'contact'].includes(hash)
+    ? hash : aliases[hash];
+  if (!page) return;
+  event.preventDefault();
+  try { history.pushState({ nyilPage: hash }, '', '#' + hash); }
+  catch (error) { location.hash = hash; }
+  setActivePage(page, hash === 'home');
+  if (hash === 'webdevBuilder') {
+    requestAnimationFrame(() => document.getElementById('webdevBuilder')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+  const nav = document.getElementById('mainNav');
+  const toggle = document.getElementById('menuToggle');
+  if (nav) nav.classList.remove('open');
+  if (toggle) toggle.setAttribute('aria-expanded', 'false');
+}
 document.addEventListener('DOMContentLoaded', () => {
   const yearNode = document.getElementById('year');
   if (yearNode) yearNode.textContent = new Date().getFullYear();
   syncPublicPage();
   window.addEventListener('hashchange',syncPublicPage);
+  // Navigation is initialized before optional translation code.
+  document.addEventListener('click', handlePublicNavigation);
+  const menuToggle = document.getElementById('menuToggle');
+  const mainNav = document.getElementById('mainNav');
+  if (menuToggle && mainNav) menuToggle.addEventListener('click', () => {
+    const open = mainNav.classList.toggle('open');
+    menuToggle.setAttribute('aria-expanded', String(open));
+  });
   setupAppearance();
   setupLanguageDialog();
   const contactForm = document.getElementById('contactForm');
   if (contactForm) contactForm.addEventListener('submit', sendInquiry);
   let saved = 'en';
   try { const stored = localStorage.getItem('nyil-language'); if (LANGS.includes(stored)) saved = stored; } catch {}
-  applyLanguage(saved);
+  try {
+    applyLanguage(saved);
+  } catch (error) {
+    console.error('NYIL language initialization failed; continuing with default content:', error);
+  }
   window.addEventListener('nyil:languagechange', () => { void loadProducts(); });
   const languageSelect = document.getElementById('languageSelect');
   if (languageSelect) languageSelect.addEventListener('change', event => applyLanguage(event.target.value));
@@ -361,14 +393,6 @@ document.addEventListener('DOMContentLoaded', () => {
   if(lightboxPrev) lightboxPrev.addEventListener('click',()=>{setDetailImage((activeImageIndex+activeProductImages.length-1)%activeProductImages.length);if(lightboxImage)lightboxImage.src=activeProductImages[activeImageIndex]});
   if(lightboxNext) lightboxNext.addEventListener('click',()=>{setDetailImage((activeImageIndex+1)%activeProductImages.length);if(lightboxImage)lightboxImage.src=activeProductImages[activeImageIndex]});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'){closeLightbox();closeDetail()}});
-  const toggle = document.getElementById('menuToggle');
-  const nav = document.getElementById('mainNav');
-  if (toggle && nav) toggle.addEventListener('click', () => {
-    const open = nav.classList.toggle('open');
-    toggle.setAttribute('aria-expanded', String(open));
-    
-  });
-  if (nav && toggle) nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {nav.classList.remove('open');toggle.setAttribute('aria-expanded','false');}));
   window.addEventListener('popstate',()=>{const slug=productSlugFromPath();if(slug){setActivePage('products',false);const product=(window.__nyilProducts||[]).find(item=>item.slug===slug);if(product)openProductDetail(product,false)}else{const modal=document.getElementById('productDetailModal');if(modal)modal.hidden=true;document.body.classList.remove('modal-open');syncPublicPage()}});
   void loadProducts();
   void loadCmsContent();
