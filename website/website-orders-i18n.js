@@ -2170,7 +2170,7 @@
     });
     const count = document.getElementById('webdevStepCount');
     if (count) {
-      const match = count.textContent.match(/(\d+)\s+of\s+(\d+)/i);
+      const match = count.textContent.match(/(\d+).*?(\d+)/);
       if (match) { const words = copy[language] || {}; count.textContent = (words.Step || 'Step') + ' ' + match[1] + ' ' + (words.of || 'of') + ' ' + match[2]; }
     }
   }
