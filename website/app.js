@@ -329,7 +329,7 @@ async function sendInquiry(event) {
   }
 }
 function setActivePage(page,scroll=true){
-  const allowed=['about','products','website-development','contact'];
+  const allowed=['about','products','app-development','website-development','contact'];
   const next=allowed.includes(page)?page:'products';
   document.querySelectorAll('main > .page-section').forEach(section=>{
     const active=section.id===next;
@@ -342,7 +342,7 @@ function setActivePage(page,scroll=true){
     else link.removeAttribute('aria-current');
   });
   if(scroll){try{window.scrollTo({top:0,behavior:'auto'});}catch(error){console.warn('NYIL page scroll fallback:',error);}}
-  const titles={about:'About NYIL',products:'Products | NYIL','website-development':'Website Development | NYIL',contact:'Contact NYIL'};
+  const titles={about:'About NYIL',products:'Products | NYIL','app-development':'App Development | NYIL','website-development':'Website Development | NYIL',contact:'Contact NYIL'};
   if(!productSlugFromPath())document.title=titles[next]+' — Naseebullah Yaqini Invention Lab';
 }
 function syncPublicPage(){
@@ -353,7 +353,7 @@ function syncPublicPage(){
   }
   const hash = (location.hash || '').replace(/^#/, '');
   const pageAliases = { home: 'products', webdevBuilder: 'website-development' };
-  const page = ['about', 'products', 'website-development', 'contact'].includes(hash)
+  const page = ['about', 'products', 'app-development', 'website-development', 'contact'].includes(hash)
     ? hash
     : pageAliases[hash];
   // Ignore in-page anchors such as #main-content instead of hiding the
