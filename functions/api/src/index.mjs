@@ -269,7 +269,7 @@ export default {
           const amount = body.quoted_amount === null || body.quoted_amount === '' || body.quoted_amount === undefined ? null : Number(body.quoted_amount)
           if (amount !== null && (!Number.isFinite(amount) || amount < 0 || amount > 100000000)) return response({error:'Invalid quoted amount'},400,origin)
           const currency = safeText(body.quoted_currency,8).toUpperCase() || null
-          const [row] = await sql`UPDATE public.website_orders SET status=${body.status}, admin_notes=${notes}, quoted_amount=${amount}, quoted_currency=${currency}, updated_at=now() WHERE id=${websiteOrderMatch[1]} RETURNING id, reference_code, status, admin_notes, quoted_amount, quoted_currency, updated_at`
+          const [row] = await sql`UPDATE public.website_orders SET status=${body.status}, admin_notes=${notes}, quoted_amount=${amount}, quoted_currency=${currency}, updated_at=now() WHERE id=${websiteOrderMatch[1]} AND COALESCE(project->>'service','') <> 'app-development' RETURNING id, reference_code, status, admin_notes, quoted_amount, quoted_currency, updated_at`
           if (!row) return response({error:'Website order not found'},404,origin)
           await sql`INSERT INTO public.admin_audit_log (admin_email, action, details) VALUES (${email}, 'website_order.update', ${JSON.stringify({order_id:row.id,status:row.status})}::jsonb)`
           return response({order:row},200,origin)
