@@ -114,6 +114,20 @@ function setupAboutReveals(){
 let currentLanguage = 'en';
 let cmsOverrides = {};
 const t = key => TEXT[currentLanguage]?.[key] || TEXT.en[key] || key;
+
+const GLOBAL_PLATFORM_PRODUCT_COPY = {
+ en:{eyebrow:'NYIL GLOBAL PLATFORM · CONNECTED BUSINESS SYSTEM',title:'One global system for your entire organization.',text:'Explore an integrated platform vision for administration, finance, commerce, people, inventory, projects and international operations.',button:'Explore Global Platform'},
+ ps:{eyebrow:'NYIL نړیوال سیسټم · مدغم سوداګریز چاپېریال',title:'ستاسو د ټولې ادارې لپاره یو نړیوال سیسټم.',text:'د ادارې، مالي چارو، سوداګرۍ، بشري سرچینو، زېرمتون، پروژو او نړیوالو عملیاتو مدغم سیسټم وپېژنئ.',button:'نړیوال سیسټم وګورئ'},
+ fa:{eyebrow:'NYIL GLOBAL PLATFORM · سیستم یکپارچه کسب‌وکار',title:'یک سیستم جهانی برای تمام بخش‌های سازمان شما.',text:'با چشم‌انداز یک سیستم یکپارچه برای مدیریت، مالی، تجارت، منابع انسانی، موجودی، پروژه‌ها و فعالیت‌های بین‌المللی آشنا شوید.',button:'مشاهده پلتفرم جهانی'},
+ ar:{eyebrow:'NYIL GLOBAL PLATFORM · نظام أعمال مترابط',title:'نظام عالمي واحد لجميع أقسام مؤسستك.',text:'اكتشف رؤية منصة متكاملة للإدارة والمالية والتجارة والموارد البشرية والمخزون والمشاريع والعمليات الدولية.',button:'استكشف المنصة العالمية'},
+ de:{eyebrow:'NYIL GLOBAL PLATFORM · VERNETZTES GESCHÄFTSSYSTEM',title:'Ein globales System für Ihre gesamte Organisation.',text:'Entdecken Sie eine integrierte Plattform für Verwaltung, Finanzen, Handel, Personal, Lager, Projekte und internationale Abläufe.',button:'Global Platform entdecken'},
+ fr:{eyebrow:'NYIL GLOBAL PLATFORM · SYSTÈME D’ENTREPRISE CONNECTÉ',title:'Un système mondial pour toute votre organisation.',text:'Découvrez une plateforme intégrée pour l’administration, la finance, le commerce, les équipes, les stocks, les projets et les opérations internationales.',button:'Découvrir la plateforme'},
+ es:{eyebrow:'NYIL GLOBAL PLATFORM · SISTEMA EMPRESARIAL CONECTADO',title:'Un sistema global para toda su organización.',text:'Descubra una plataforma integrada para administración, finanzas, comercio, personal, inventario, proyectos y operaciones internacionales.',button:'Explorar Global Platform'},
+ it:{eyebrow:'NYIL GLOBAL PLATFORM · SISTEMA AZIENDALE CONNESSO',title:'Un sistema globale per tutta la tua organizzazione.',text:'Scopri una piattaforma integrata per amministrazione, finanza, commercio, personale, inventario, progetti e operazioni internazionali.',button:'Esplora Global Platform'},
+ pt:{eyebrow:'NYIL GLOBAL PLATFORM · SISTEMA EMPRESARIAL CONECTADO',title:'Um sistema global para toda a sua organização.',text:'Conheça uma plataforma integrada para administração, finanças, comércio, pessoas, inventário, projetos e operações internacionais.',button:'Explorar Global Platform'},
+ nl:{eyebrow:'NYIL GLOBAL PLATFORM · VERBONDEN BEDRIJFSSYSTEEM',title:'Eén wereldwijd systeem voor uw hele organisatie.',text:'Ontdek een geïntegreerd platform voor administratie, financiën, handel, personeel, voorraad, projecten en internationale activiteiten.',button:'Ontdek Global Platform'}
+};
+
 const localized = (value, lang=currentLanguage) => {
   if (typeof value === 'string') return value;
   if (!value || typeof value !== 'object') return '';
@@ -130,7 +144,7 @@ function applyLanguage(lang) {
   document.documentElement.setAttribute('dir', 'ltr');
   document.documentElement.dataset.contentDirection = rtl ? 'rtl' : 'ltr';
 
-  document.querySelectorAll('[data-i18n]').forEach(node => {
+  const platformCopy = GLOBAL_PLATFORM_PRODUCT_COPY[nextLanguage] || GLOBAL_PLATFORM_PRODUCT_COPY.en;\n  document.querySelectorAll('[data-gp-copy]').forEach(node => { const key=node.dataset.gpCopy; if(platformCopy[key]) node.textContent=platformCopy[key]; });\n\n  document.querySelectorAll('[data-i18n]').forEach(node => {
     const key = node.getAttribute('data-i18n');
     try {
       const translation = t(key);
