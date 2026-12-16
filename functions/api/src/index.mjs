@@ -62,6 +62,34 @@ export default {
         const rows = await sql`SELECT id, slug, name, category, summary, description, image_url, image_urls, video_urls, external_url, status, COALESCE((to_jsonb(p)->>'is_featured')::boolean,false) AS is_featured, sort_order, updated_at FROM public.products p WHERE status = 'published' ORDER BY sort_order ASC, updated_at DESC`
         return response({products:rows}, 200, origin)
       }
+      if (request.method === 'POST' && url.pathname === '/website-orders') {
+        const body = await request.json()
+        if (safeText(body.website, 200)) return response({received:true,reference:'NYIL-RECEIVED'},202,origin)
+        const project = jsonObject(body.project)
+        const scope = jsonObject(body.scope)
+        const customer = jsonObject(body.customer)
+        const name = safeText(customer.name,120)
+        const email = safeText(customer.email,254).toLowerCase()
+        const phone = safeText(customer.phone,40)
+        const country = safeText(customer.country,100)
+        const description = safeText(customer.business_description,5000)
+        const allowedTypes = new Set(['Business website','E-commerce','Portfolio','News & magazine','Education','Booking & services','Blog','Custom platform'])
+        const allowedTiers = new Set(['Starter','Professional','Premium','Enterprise'])
+        const allowedTemplates = new Set(['Luxe Editorial','Modern Corporate','Creative Studio','Commerce Grid','Newsroom','Custom design'])
+        const allowedPages = new Set(['Home','About','Services','Products','Contact','Blog','FAQ','Gallery','Team','Testimonials','Privacy policy','Terms'])
+        const allowedFeatures = new Set(['Multilingual','Admin dashboard','Customer accounts','Online payments','E-commerce','Booking system','SEO & analytics','Security & backup','Hosting & domain','API integrations','Live chat','Accessibility'])
+        const pages = Array.isArray(scope.pages) ? scope.pages.filter(x => allowedPages.has(x)).slice(0,20) : []
+        const features = Array.isArray(scope.features) ? scope.features.filter(x => allowedFeatures.has(x)).slice(0,20) : []
+        if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !phone || !country || description.length < 20 || body.consent !== true || !allowedTypes.has(project.type) || !allowedTiers.has(scope.tier) || !allowedTemplates.has(project.template) || pages.length < 1) {
+          return response({error:'Please complete all required details and choose a valid project type, design, pages and quality level.'},400,origin)
+        }
+        const safeProject = {name:safeText(project.name,140),type:project.type,template:project.template,reference_url:/^https:\\/\\//i.test(safeText(project.reference_url,500)) ? safeText(project.reference_url,500) : ''}
+        const safeScope = {pages,custom_pages:safeText(scope.custom_pages,1000),content_status:safeText(scope.content_status,40),languages:safeText(scope.languages,160),tier:scope.tier,deadline:safeText(scope.deadline,20),budget:safeText(scope.budget,40),features,other_features:safeText(scope.other_features,3000)}
+        const safeCustomer = {name,company:safeText(customer.company,160),email,phone,country,contact_method:safeText(customer.contact_method,30),domain:safeText(customer.domain,253),business_description:description,brand_preferences:safeText(customer.brand_preferences,1500)}
+        const reference = 'NYIL-' + crypto.randomUUID().replace(/-/g,'').slice(0,10).toUpperCase()
+        await sql`INSERT INTO public.website_orders (reference_code, project, scope, customer) VALUES (${reference}, ${JSON.stringify(safeProject)}::jsonb, ${JSON.stringify(safeScope)}::jsonb, ${JSON.stringify(safeCustomer)}::jsonb)`
+        return response({received:true,reference},201,origin)
+      }
       if (request.method === 'POST' && url.pathname === '/inquiries') {
         const body = await request.json()
         if (safeText(body.website, 200)) return response({received:true}, 202, origin)
@@ -161,6 +189,24 @@ export default {
         if (request.method === 'GET' && url.pathname === '/admin/products') {
           const rows = await sql`SELECT * FROM public.products ORDER BY sort_order ASC, updated_at DESC`
           return response({products:rows}, 200, origin)
+        }
+        if (request.method === 'GET' && url.pathname === '/admin/website-orders') {
+          const rows = await sql`SELECT id, reference_code, project, scope, customer, status, admin_notes, quoted_amount, quoted_currency, created_at, updated_at FROM public.website_orders ORDER BY created_at DESC LIMIT 500`
+          return response({orders:rows},200,origin)
+        }
+        const websiteOrderMatch = url.pathname.match(/^\\/admin\\/website-orders\\/([a-f0-9-]{36})$/i)
+        if (websiteOrderMatch && request.method === 'PATCH') {
+          const body = await request.json()
+          const allowedStatuses = ['new','under_review','quoted','approved','in_progress','completed','cancelled']
+          if (!allowedStatuses.includes(body.status)) return response({error:'Invalid order status'},400,origin)
+          const notes = safeText(body.admin_notes,5000)
+          const amount = body.quoted_amount === null || body.quoted_amount === '' || body.quoted_amount === undefined ? null : Number(body.quoted_amount)
+          if (amount !== null && (!Number.isFinite(amount) || amount < 0 || amount > 100000000)) return response({error:'Invalid quoted amount'},400,origin)
+          const currency = safeText(body.quoted_currency,8).toUpperCase() || null
+          const [row] = await sql`UPDATE public.website_orders SET status=${body.status}, admin_notes=${notes}, quoted_amount=${amount}, quoted_currency=${currency}, updated_at=now() WHERE id=${websiteOrderMatch[1]} RETURNING id, reference_code, status, admin_notes, quoted_amount, quoted_currency, updated_at`
+          if (!row) return response({error:'Website order not found'},404,origin)
+          await sql`INSERT INTO public.admin_audit_log (admin_email, action, details) VALUES (${email}, 'website_order.update', ${JSON.stringify({order_id:row.id,status:row.status})}::jsonb)`
+          return response({order:row},200,origin)
         }
         if (request.method === 'GET' && url.pathname === '/admin/inquiries') {
           const rows = await sql`SELECT id, name, email, subject, message, status, created_at FROM public.contact_inquiries ORDER BY created_at DESC LIMIT 500`
