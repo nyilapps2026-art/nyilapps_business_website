@@ -28,6 +28,8 @@ jobs:
           test -s website/styles.css
           test -s website/app.js
           node --check website/app.js
+          node --check website/website-orders.js
+          node --check website/website-orders-i18n.js
 
   deploy:
     if: github.event_name != 'pull_request'
