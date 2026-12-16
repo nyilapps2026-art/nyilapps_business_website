@@ -280,7 +280,7 @@ async function sendInquiry(event) {
   }
 }
 function setActivePage(page,scroll=true){
-  const allowed=['about','products','contact'];
+  const allowed=['about','products','website-development','contact'];
   const next=allowed.includes(page)?page:'products';
   document.querySelectorAll('main > .page-section').forEach(section=>{
     const active=section.id===next;
@@ -293,7 +293,7 @@ function setActivePage(page,scroll=true){
     else link.removeAttribute('aria-current');
   });
   if(scroll)window.scrollTo({top:0,behavior:'instant'});
-  const titles={about:'About NYIL',products:'Products | NYIL',contact:'Contact NYIL'};
+  const titles={about:'About NYIL',products:'Products | NYIL','website-development':'Website Development | NYIL',contact:'Contact NYIL'};
   if(!productSlugFromPath())document.title=titles[next]+' — Naseebullah Yaqini Invention Lab';
 }
 function syncPublicPage(){
