@@ -38,8 +38,9 @@
   const paymentPanel=document.getElementById('advancedPaymentDetails');
   function syncAdvancedPayment(){const tier=val('tier');const enabled=['Premium','Enterprise'].includes(tier)||selected('features').includes('Online payments');paymentPanel.hidden=!enabled;}
   form.addEventListener('change',event=>{if(event.target.matches('[name="template"]'))syncTemplateUrl();if(event.target.matches('[name="tier"],[name="features"]'))syncAdvancedPayment();});
+  form.addEventListener('input',event=>{if(event.target.matches('input[type="color"][name$="_custom"]')){const radioName=event.target.name.replace(/_custom$/,'');const customRadio=form.querySelector('[name="'+radioName+'"][value="CUSTOM"]');if(customRadio)customRadio.checked=true;}});
   const sectionColorKeys=colorSections.map(([key])=>key);
-  function selectedColors(){return Object.fromEntries(sectionColorKeys.map(key=>[key,selected('sectionColor_'+key)[0]||'']));}
+  function selectedColors(){return Object.fromEntries(sectionColorKeys.map(key=>{const choice=selected('sectionColor_'+key)[0]||'';return [key,choice==='CUSTOM'?val('sectionColor_'+key+'_custom'):choice]}));}
   const tx=key=>window.NYILOrderText?.(key)||key;
   const selected=name=>[...form.querySelectorAll('[name="'+name+'"]:checked')].map(x=>x.value);
   const val=name=>String(new FormData(form).get(name)||'').trim();
