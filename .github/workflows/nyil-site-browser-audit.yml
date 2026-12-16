@@ -3,6 +3,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "website/**"
       - ".github/workflows/nyil-site-browser-audit.yml"
 jobs:
   browser-audit:
@@ -47,6 +48,10 @@ jobs:
               hiddenDialogs:['languageDialog','productDetailModal','imageLightbox'].map(id=>({id,hidden:document.getElementById(id)?.hidden})),
               openDialogs:[...document.querySelectorAll('dialog[open]')].map(x=>x.className||x.id),
               fixedOverlays:[...document.querySelectorAll('.language-dialog:not([hidden]),.product-detail-modal:not([hidden]),.image-lightbox:not([hidden]),dialog[open]')].map(x=>({name:x.id||x.className,rect:(()=>{const r=x.getBoundingClientRect();return {x:r.x,y:r.y,w:r.width,h:r.height}})()}))
+            }));
+            view.productData = await page.evaluate(() => ({
+              count:Array.isArray(window.__nyilProducts) ? window.__nyilProducts.length : null,
+              slugs:Array.isArray(window.__nyilProducts) ? window.__nyilProducts.map(p=>p.slug) : []
             }));
             if (viewport.name==='mobile') await page.locator('#menuToggle').click({timeout:5000});
             for (const hash of ['about','products','website-development','contact']) {
