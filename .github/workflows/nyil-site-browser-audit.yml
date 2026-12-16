@@ -1,12 +1,13 @@
 name: NYIL live-site browser diagnostic
 on:
-  push:
+  workflow_run:
+    workflows: ["Deploy NYIL Business Website"]
+    types: [completed]
     branches: [main]
-    paths:
-      - "website/**"
-      - ".github/workflows/nyil-site-browser-audit.yml"
+  workflow_dispatch:
 jobs:
   browser-audit:
+    if: github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
