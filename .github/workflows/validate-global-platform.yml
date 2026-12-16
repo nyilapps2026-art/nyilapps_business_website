@@ -1,13 +1,25 @@
 name: Validate NYIL Global Platform page
 on:
   push:
-    branches: [feature/nyil-global-platform-section]
+    branches: [main, feature/nyil-global-platform-admin-content]
     paths:
       - "website/global-platform.html"
       - "website/global-platform.css"
       - "website/global-platform.js"
       - "website/index.html"
+      - "functions/api/src/index.mjs"
+      - "admin/src/App.tsx"
       - ".github/workflows/validate-global-platform.yml"
+  pull_request:
+    branches: [main]
+    paths:
+      - "website/global-platform.html"
+      - "website/global-platform.css"
+      - "website/global-platform.js"
+      - "website/index.html"
+      - "website/styles.css"
+      - "functions/api/src/index.mjs"
+      - "admin/src/App.tsx"
 jobs:
   validate:
     runs-on: ubuntu-latest
@@ -17,7 +29,10 @@ jobs:
         with:
           node-version: 22
       - name: Check JavaScript syntax
-        run: node --check website/global-platform.js
+        run: |
+          node --check website/global-platform.js
+          node --check website/app.js
+          node --check functions/api/src/index.mjs
       - name: Validate translations, page markup and form wiring
         run: |
           node <<'NODE'
@@ -48,5 +63,12 @@ jobs:
           if ((html.match(/data-module-title=/g)||[]).length!==10 || (html.match(/data-module-text=/g)||[]).length!==10) throw new Error('Expected ten translated module cards.');
           if (!html.includes('id="globalInterestForm"') || !js.includes("API_BASE+'/inquiries'")) throw new Error('Registration form is not connected to the inquiry API.');
           if (!css.includes('.module-grid') || !css.includes('@media(max-width:760px)')) throw new Error('Responsive module layout missing.');
+          const links = [...html.matchAll(/data-module-link="(\\d+)"/g)].map(m=>Number(m[1]));
+          if (links.length !== 10 || links.some((value,index)=>value!==index)) throw new Error('Each of the ten module cards must open its matching detail.');
+          const api = fs.readFileSync('functions/api/src/index.mjs','utf8');
+          if (!api.includes('X-NYIL-Media-Scope') || !api.includes('isPdf') || !api.includes('global-platform')) throw new Error('Global Platform media and PDF upload API wiring is incomplete.');
+          const admin = fs.readFileSync('admin/src/App.tsx','utf8');
+          if (!admin.includes("/admin/content/global-platform") || !admin.includes('Upload module image') || !admin.includes('Upload complete PDF guide')) throw new Error('Global Platform Admin content editor is incomplete.');
+          if (!html.includes('global-platform.html') && !fs.readFileSync('website/index.html','utf8').includes('/global-platform.html')) throw new Error('Public site navigation link is missing.');
           console.log('Validated '+keys.length+' page translation keys across '+languages.length+' languages, 10 modules and the registration form.');
           NODE
