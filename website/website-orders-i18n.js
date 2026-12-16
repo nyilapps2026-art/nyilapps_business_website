@@ -1663,6 +1663,459 @@
     "Brandpræferencer"
   ]
 });
+  Object.assign(extraRows, {
+  "01 · Choose": [
+    "01 · Auswählen",
+    "01 · Choisir",
+    "01 · Elegir",
+    "01 · Scegli",
+    "01 · Escolher",
+    "01 · Kiezen",
+    "01 · Välj",
+    "01 · Velg",
+    "01 · Vælg"
+  ],
+  "02 · Customize": [
+    "02 · Anpassen",
+    "02 · Personnaliser",
+    "02 · Personalizar",
+    "02 · Personalizza",
+    "02 · Personalizar",
+    "02 · Aanpassen",
+    "02 · Anpassa",
+    "02 · Tilpass",
+    "02 · Tilpas"
+  ],
+  "03 · Request a quote": [
+    "03 · Angebot anfordern",
+    "03 · Demander un devis",
+    "03 · Solicitar presupuesto",
+    "03 · Richiedi un preventivo",
+    "03 · Pedir orçamento",
+    "03 · Offerte aanvragen",
+    "03 · Begär offert",
+    "03 · Be om tilbud",
+    "03 · Bed om tilbud"
+  ],
+  "A SERVICE BUILT AROUND YOU": [
+    "EIN SERVICE FÜR SIE",
+    "UN SERVICE CONÇU POUR VOUS",
+    "UN SERVICIO A SU MEDIDA",
+    "UN SERVIZIO SU MISURA",
+    "UM SERVIÇO À SUA MEDIDA",
+    "EEN DIENST OP MAAT",
+    "EN TJÄNST FÖR DIG",
+    "EN TJENESTE FOR DEG",
+    "EN TJENESTE TIL DIG"
+  ],
+  "Not just a template.": [
+    "Nicht nur eine Vorlage.",
+    "Pas seulement un modèle.",
+    "No es solo una plantilla.",
+    "Non solo un modello.",
+    "Não é apenas um modelo.",
+    "Niet zomaar een sjabloon.",
+    "Inte bara en mall.",
+    "Ikke bare en mal.",
+    "Ikke bare en skabelon."
+  ],
+  "A website with purpose.": [
+    "Eine Website mit Zweck.",
+    "Un site web avec un objectif.",
+    "Un sitio web con propósito.",
+    "Un sito web con uno scopo.",
+    "Um site com propósito.",
+    "Een website met een doel.",
+    "En webbplats med ett syfte.",
+    "Et nettsted med et formål.",
+    "Et website med et formål."
+  ],
+  "Company profile, services and trust.": [
+    "Unternehmensprofil, Dienstleistungen und Vertrauen.",
+    "Présentation, services et confiance.",
+    "Perfil de empresa, servicios y confianza.",
+    "Profilo aziendale, servizi e fiducia.",
+    "Perfil da empresa, serviços e confiança.",
+    "Bedrijfsprofiel, diensten en vertrouwen.",
+    "Företagsprofil, tjänster och förtroende.",
+    "Bedriftsprofil, tjenester og tillit.",
+    "Virksomhedsprofil, tjenester og tillid."
+  ],
+  "Products, cart and online sales.": [
+    "Produkte, Warenkorb und Online-Verkauf.",
+    "Produits, panier et ventes en ligne.",
+    "Productos, carrito y ventas en línea.",
+    "Prodotti, carrello e vendite online.",
+    "Produtos, carrinho e vendas online.",
+    "Producten, winkelwagen en onlineverkoop.",
+    "Produkter, varukorg och onlineförsäljning.",
+    "Produkter, handlekurv og nettsalg.",
+    "Produkter, indkøbskurv og onlinesalg."
+  ],
+  "Showcase your work and expertise.": [
+    "Präsentieren Sie Ihre Arbeit und Ihr Fachwissen.",
+    "Présentez votre travail et votre expertise.",
+    "Muestre su trabajo y experiencia.",
+    "Mostra il tuo lavoro e la tua esperienza.",
+    "Mostre o seu trabalho e experiência.",
+    "Presenteer uw werk en expertise.",
+    "Visa upp ditt arbete och din expertis.",
+    "Vis frem arbeidet og kompetansen din.",
+    "Vis dit arbejde og din ekspertise."
+  ],
+  "Editorial publishing and categories.": [
+    "Redaktionelle Veröffentlichungen und Kategorien.",
+    "Publication éditoriale et catégories.",
+    "Publicación editorial y categorías.",
+    "Pubblicazione editoriale e categorie.",
+    "Publicação editorial e categorias.",
+    "Redactionele publicatie en categorieën.",
+    "Redaktionell publicering och kategorier.",
+    "Redaksjonell publisering og kategorier.",
+    "Redaktionel udgivelse og kategorier."
+  ],
+  "Courses, lessons and learning.": [
+    "Kurse, Lektionen und Lernen.",
+    "Cours, leçons et apprentissage.",
+    "Cursos, lecciones y aprendizaje.",
+    "Corsi, lezioni e apprendimento.",
+    "Cursos, aulas e aprendizagem.",
+    "Cursussen, lessen en leren.",
+    "Kurser, lektioner och lärande.",
+    "Kurs, leksjoner og læring.",
+    "Kurser, lektioner og læring."
+  ],
+  "Appointments and service requests.": [
+    "Termine und Serviceanfragen.",
+    "Rendez-vous et demandes de service.",
+    "Citas y solicitudes de servicio.",
+    "Appuntamenti e richieste di servizio.",
+    "Marcações e pedidos de serviço.",
+    "Afspraken en serviceaanvragen.",
+    "Bokningar och tjänsteförfrågningar.",
+    "Avtaler og tjenesteforespørsler.",
+    "Aftaler og serviceanmodninger."
+  ],
+  "Articles, stories and audience.": [
+    "Artikel, Geschichten und Publikum.",
+    "Articles, récits et audience.",
+    "Artículos, historias y audiencia.",
+    "Articoli, storie e pubblico.",
+    "Artigos, histórias e público.",
+    "Artikelen, verhalen en publiek.",
+    "Artiklar, berättelser och målgrupp.",
+    "Artikler, historier og publikum.",
+    "Artikler, historier og målgruppe."
+  ],
+  "Dashboards, portals and workflows.": [
+    "Dashboards, Portale und Arbeitsabläufe.",
+    "Tableaux de bord, portails et flux de travail.",
+    "Paneles, portales y flujos de trabajo.",
+    "Dashboard, portali e flussi di lavoro.",
+    "Painéis, portais e fluxos de trabalho.",
+    "Dashboards, portals en workflows.",
+    "Instrumentpaneler, portaler och arbetsflöden.",
+    "Dashbord, portaler og arbeidsflyter.",
+    "Dashboards, portaler og arbejdsgange."
+  ],
+  "Starter": [
+    "Starter",
+    "Essentiel",
+    "Inicial",
+    "Base",
+    "Inicial",
+    "Starter",
+    "Start",
+    "Start",
+    "Start"
+  ],
+  "Professional": [
+    "Professionell",
+    "Professionnel",
+    "Profesional",
+    "Professionale",
+    "Profissional",
+    "Professioneel",
+    "Professionell",
+    "Profesjonell",
+    "Professionel"
+  ],
+  "Premium": [
+    "Premium",
+    "Premium",
+    "Premium",
+    "Premium",
+    "Premium",
+    "Premium",
+    "Premium",
+    "Premium",
+    "Premium"
+  ],
+  "Enterprise": [
+    "Unternehmen",
+    "Entreprise",
+    "Empresarial",
+    "Aziendale",
+    "Empresarial",
+    "Zakelijk",
+    "Företag",
+    "Bedrift",
+    "Virksomhed"
+  ],
+  "A polished, responsive foundation for a new presence.": [
+    "Eine hochwertige, responsive Grundlage für Ihren neuen Auftritt.",
+    "Une base soignée et adaptative pour votre nouvelle présence.",
+    "Una base cuidada y adaptable para su nueva presencia.",
+    "Una base curata e adattiva per la tua nuova presenza.",
+    "Uma base cuidada e responsiva para a sua nova presença.",
+    "Een verzorgde, responsieve basis voor uw nieuwe aanwezigheid.",
+    "En välgjord, responsiv grund för din nya närvaro.",
+    "Et gjennomarbeidet, responsivt grunnlag for din nye tilstedeværelse.",
+    "Et gennemarbejdet, responsivt fundament for din nye tilstedeværelse."
+  ],
+  "A stronger brand experience with richer interactions.": [
+    "Ein stärkeres Markenerlebnis mit umfangreicheren Interaktionen.",
+    "Une expérience de marque renforcée avec des interactions plus riches.",
+    "Una experiencia de marca más sólida con interacciones avanzadas.",
+    "Un'esperienza di marca più forte con interazioni più ricche.",
+    "Uma experiência de marca mais forte com interações mais completas.",
+    "Een sterkere merkervaring met uitgebreidere interacties.",
+    "En starkare varumärkesupplevelse med rikare interaktioner.",
+    "En sterkere merkevareopplevelse med rikere interaksjoner.",
+    "En stærkere brandoplevelse med flere interaktioner."
+  ],
+  "More advanced features, integrations and tailored UX.": [
+    "Erweiterte Funktionen, Integrationen und maßgeschneiderte UX.",
+    "Des fonctionnalités avancées, des intégrations et une UX adaptée.",
+    "Funciones avanzadas, integraciones y experiencia personalizada.",
+    "Funzionalità avanzate, integrazioni e UX su misura.",
+    "Funcionalidades avançadas, integrações e UX personalizada.",
+    "Geavanceerde functies, integraties en aangepaste UX.",
+    "Mer avancerade funktioner, integrationer och anpassad UX.",
+    "Mer avanserte funksjoner, integrasjoner og tilpasset UX.",
+    "Mere avancerede funktioner, integrationer og tilpasset UX."
+  ],
+  "Complex platforms and tailored business workflows.": [
+    "Komplexe Plattformen und maßgeschneiderte Geschäftsabläufe.",
+    "Plateformes complexes et flux métier sur mesure.",
+    "Plataformas complejas y flujos de trabajo empresariales a medida.",
+    "Piattaforme complesse e flussi aziendali su misura.",
+    "Plataformas complexas e fluxos de trabalho personalizados.",
+    "Complexe platforms en workflows op maat.",
+    "Komplexa plattformar och anpassade arbetsflöden.",
+    "Komplekse plattformer og skreddersydde arbeidsflyter.",
+    "Komplekse platforme og skræddersyede arbejdsgange."
+  ],
+  "Core pages · Responsive design · Contact form": [
+    "Kernseiten · Responsives Design · Kontaktformular",
+    "Pages essentielles · Design adaptatif · Formulaire de contact",
+    "Páginas esenciales · Diseño adaptable · Formulario de contacto",
+    "Pagine essenziali · Design responsive · Modulo di contatto",
+    "Páginas essenciais · Design responsivo · Formulário de contacto",
+    "Kernpagina's · Responsief ontwerp · Contactformulier",
+    "Grundsidor · Responsiv design · Kontaktformulär",
+    "Kjernesider · Responsivt design · Kontaktskjema",
+    "Kernesider · Responsivt design · Kontaktformular"
+  ],
+  "Custom sections · SEO setup · Content structure": [
+    "Individuelle Bereiche · SEO-Einrichtung · Inhaltsstruktur",
+    "Sections personnalisées · Configuration SEO · Structure du contenu",
+    "Secciones personalizadas · Configuración SEO · Estructura de contenido",
+    "Sezioni personalizzate · Configurazione SEO · Struttura dei contenuti",
+    "Secções personalizadas · Configuração SEO · Estrutura de conteúdo",
+    "Aangepaste secties · SEO-instelling · Inhoudsstructuur",
+    "Anpassade sektioner · SEO-inställning · Innehållsstruktur",
+    "Egendefinerte seksjoner · SEO-oppsett · Innholdsstruktur",
+    "Tilpassede sektioner · SEO-opsætning · Indholdsstruktur"
+  ],
+  "Advanced UI · Integrations · Enhanced performance": [
+    "Erweiterte UI · Integrationen · Verbesserte Leistung",
+    "Interface avancée · Intégrations · Performances améliorées",
+    "Interfaz avanzada · Integraciones · Rendimiento mejorado",
+    "Interfaccia avanzata · Integrazioni · Prestazioni migliorate",
+    "Interface avançada · Integrações · Desempenho melhorado",
+    "Geavanceerde UI · Integraties · Betere prestaties",
+    "Avancerat gränssnitt · Integrationer · Förbättrad prestanda",
+    "Avansert grensesnitt · Integrasjoner · Bedre ytelse",
+    "Avanceret brugerflade · Integrationer · Forbedret ydeevne"
+  ],
+  "Custom architecture · Roles · Dedicated planning": [
+    "Individuelle Architektur · Rollen · Detaillierte Planung",
+    "Architecture sur mesure · Rôles · Planification dédiée",
+    "Arquitectura personalizada · Roles · Planificación específica",
+    "Architettura personalizzata · Ruoli · Pianificazione dedicata",
+    "Arquitetura personalizada · Funções · Planeamento dedicado",
+    "Aangepaste architectuur · Rollen · Gerichte planning",
+    "Anpassad arkitektur · Roller · Särskild planering",
+    "Tilpasset arkitektur · Roller · Dedikert planlegging",
+    "Tilpasset arkitektur · Roller · Særskilt planlægning"
+  ],
+  "Payment provider integration": [
+    "Integration von Zahlungsanbietern",
+    "Intégration de prestataires de paiement",
+    "Integración de proveedores de pago",
+    "Integrazione dei fornitori di pagamento",
+    "Integração de provedores de pagamento",
+    "Integratie van betalingsproviders",
+    "Integration av betaltjänster",
+    "Integrasjon av betalingstjenester",
+    "Integration af betalingsudbydere"
+  ],
+  "Manage pages, products and content": [
+    "Seiten, Produkte und Inhalte verwalten",
+    "Gérer les pages, les produits et le contenu",
+    "Gestionar páginas, productos y contenido",
+    "Gestisci pagine, prodotti e contenuti",
+    "Gerir páginas, produtos e conteúdo",
+    "Pagina's, producten en inhoud beheren",
+    "Hantera sidor, produkter och innehåll",
+    "Administrer sider, produkter og innhold",
+    "Administrer sider, produkter og indhold"
+  ],
+  "Sign-in, profiles and user roles": [
+    "Anmeldung, Profile und Benutzerrollen",
+    "Connexion, profils et rôles utilisateurs",
+    "Inicio de sesión, perfiles y roles de usuario",
+    "Accesso, profili e ruoli utente",
+    "Início de sessão, perfis e funções de utilizador",
+    "Aanmelden, profielen en gebruikersrollen",
+    "Inloggning, profiler och användarroller",
+    "Innlogging, profiler og brukerroller",
+    "Log ind, profiler og brugerroller"
+  ],
+  "Catalog, orders and checkout flow": [
+    "Katalog, Bestellungen und Checkout-Ablauf",
+    "Catalogue, commandes et processus de paiement",
+    "Catálogo, pedidos y proceso de pago",
+    "Catalogo, ordini e procedura di pagamento",
+    "Catálogo, encomendas e processo de pagamento",
+    "Catalogus, bestellingen en afrekenproces",
+    "Katalog, beställningar och kassaflöde",
+    "Katalog, bestillinger og betalingsflyt",
+    "Katalog, ordrer og betalingsflow"
+  ],
+  "Availability and appointments": [
+    "Verfügbarkeit und Termine",
+    "Disponibilités et rendez-vous",
+    "Disponibilidad y citas",
+    "Disponibilità e appuntamenti",
+    "Disponibilidade e marcações",
+    "Beschikbaarheid en afspraken",
+    "Tillgänglighet och bokningar",
+    "Tilgjengelighet og avtaler",
+    "Tilgængelighed og aftaler"
+  ],
+  "Search visibility and measurement": [
+    "Suchsichtbarkeit und Messung",
+    "Visibilité dans les recherches et mesure",
+    "Visibilidad en búsquedas y medición",
+    "Visibilità nelle ricerche e misurazione",
+    "Visibilidade nas pesquisas e medição",
+    "Zichtbaarheid in zoekmachines en metingen",
+    "Synlighet i sökningar och mätning",
+    "Synlighet i søk og måling",
+    "Synlighed i søgninger og måling"
+  ],
+  "Protection and recovery planning": [
+    "Schutz und Wiederherstellungsplanung",
+    "Protection et plan de récupération",
+    "Protección y planificación de recuperación",
+    "Protezione e piano di ripristino",
+    "Proteção e planeamento de recuperação",
+    "Bescherming en herstelplanning",
+    "Skydd och återställningsplanering",
+    "Beskyttelse og gjenopprettingsplan",
+    "Beskyttelse og gendannelsesplan"
+  ],
+  "Deployment and domain connection": [
+    "Bereitstellung und Domain-Verknüpfung",
+    "Déploiement et connexion du domaine",
+    "Despliegue y conexión del dominio",
+    "Distribuzione e collegamento del dominio",
+    "Publicação e ligação do domínio",
+    "Implementatie en domeinkoppeling",
+    "Driftsättning och domänanslutning",
+    "Utrulling og domenetilkobling",
+    "Udrulning og domænetilknytning"
+  ],
+  "Connect external services": [
+    "Externe Dienste verbinden",
+    "Connecter des services externes",
+    "Conectar servicios externos",
+    "Collega servizi esterni",
+    "Ligar serviços externos",
+    "Externe diensten koppelen",
+    "Anslut externa tjänster",
+    "Koble til eksterne tjenester",
+    "Tilslut eksterne tjenester"
+  ],
+  "Direct customer communication": [
+    "Direkte Kundenkommunikation",
+    "Communication directe avec les clients",
+    "Comunicación directa con clientes",
+    "Comunicazione diretta con i clienti",
+    "Comunicação direta com clientes",
+    "Directe klantcommunicatie",
+    "Direkt kundkommunikation",
+    "Direkte kundekommunikasjon",
+    "Direkte kundekommunikation"
+  ],
+  "Inclusive and usable experience": [
+    "Inklusive und benutzerfreundliche Erfahrung",
+    "Expérience inclusive et facile à utiliser",
+    "Experiencia inclusiva y fácil de usar",
+    "Esperienza inclusiva e intuitiva",
+    "Experiência inclusiva e fácil de utilizar",
+    "Inclusieve en gebruiksvriendelijke ervaring",
+    "Inkluderande och användbar upplevelse",
+    "Inkluderende og brukervennlig opplevelse",
+    "Inkluderende og brugervenlig oplevelse"
+  ],
+  "This is a project inquiry, not a confirmed purchase. NYIL will review your requirements and contact you with scope, timeline and a final quotation. No estimated price is charged or promised here.": [
+    "Dies ist eine Projektanfrage und kein bestätigter Kauf. NYIL prüft Ihre Anforderungen und kontaktiert Sie mit Umfang, Zeitplan und einem endgültigen Angebot. Hier wird kein geschätzter Preis berechnet oder zugesagt.",
+    "Il s’agit d’une demande de projet, pas d’un achat confirmé. NYIL examinera vos besoins et vous contactera avec le périmètre, le calendrier et un devis final. Aucun prix estimatif n’est facturé ni promis ici.",
+    "Esta es una consulta de proyecto, no una compra confirmada. NYIL revisará sus requisitos y se pondrá en contacto con el alcance, el plazo y un presupuesto final. Aquí no se cobra ni se garantiza ningún precio estimado.",
+    "Questa è una richiesta di progetto, non un acquisto confermato. NYIL esaminerà i requisiti e ti contatterà con ambito, tempi e preventivo finale. Qui non viene addebitato né promesso alcun prezzo stimato.",
+    "Este é um pedido de projeto, não uma compra confirmada. A NYIL analisará os requisitos e entrará em contacto com o âmbito, o prazo e um orçamento final. Não é cobrado nem prometido qualquer preço estimado.",
+    "Dit is een projectaanvraag, geen bevestigde aankoop. NYIL beoordeelt uw wensen en neemt contact op met de omvang, planning en een definitieve offerte. Er wordt hier geen geschatte prijs berekend of beloofd.",
+    "Detta är en projektförfrågan, inte ett bekräftat köp. NYIL granskar dina krav och kontaktar dig med omfattning, tidsplan och en slutlig offert. Inget uppskattat pris debiteras eller utlovas här.",
+    "Dette er en prosjektforespørsel, ikke et bekreftet kjøp. NYIL vurderer kravene dine og kontakter deg med omfang, tidsplan og et endelig pristilbud. Ingen estimert pris belastes eller loves her.",
+    "Dette er en projektforespørgsel, ikke et bekræftet køb. NYIL gennemgår dine krav og kontakter dig med omfang, tidsplan og et endeligt tilbud. Ingen anslået pris opkræves eller loves her."
+  ],
+  "✦ Clear project scope": [
+    "✦ Klarer Projektumfang",
+    "✦ Périmètre de projet clair",
+    "✦ Alcance claro del proyecto",
+    "✦ Ambito del progetto chiaro",
+    "✦ Âmbito do projeto claro",
+    "✦ Duidelijke projectomvang",
+    "✦ Tydlig projektomfattning",
+    "✦ Tydelig prosjektomfang",
+    "✦ Klart projektomfang"
+  ],
+  "✦ Human review by NYIL": [
+    "✦ Persönliche Prüfung durch NYIL",
+    "✦ Examen humain par NYIL",
+    "✦ Revisión humana de NYIL",
+    "✦ Revisione umana di NYIL",
+    "✦ Análise humana pela NYIL",
+    "✦ Menselijke beoordeling door NYIL",
+    "✦ Manuell granskning av NYIL",
+    "✦ Menneskelig gjennomgang av NYIL",
+    "✦ Menneskelig gennemgang af NYIL"
+  ],
+  "✦ No payment at inquiry stage": [
+    "✦ Keine Zahlung in der Anfragephase",
+    "✦ Aucun paiement au stade de la demande",
+    "✦ Sin pago en la fase de consulta",
+    "✦ Nessun pagamento nella fase di richiesta",
+    "✦ Sem pagamento na fase de consulta",
+    "✦ Geen betaling tijdens de aanvraag",
+    "✦ Ingen betalning i förfrågningsfasen",
+    "✦ Ingen betaling i forespørselsfasen",
+    "✦ Ingen betaling i forespørgselsfasen"
+  ]
+});
   const extraLanguages = ["de","fr","es","it","pt","nl","sv","no","da"];
   for (const [key, values] of Object.entries(extraRows)) {
     extraLanguages.forEach((language, index) => {
