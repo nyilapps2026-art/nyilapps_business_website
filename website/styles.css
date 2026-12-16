@@ -1664,3 +1664,7 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
 .gp-promo-copy>span{display:block;color:#d9b65d;font-size:9px;font-weight:800;letter-spacing:.13em;margin-bottom:8px}.gp-promo-copy h2{margin:0 0 7px;color:#f4f6fb;font:800 clamp(17px,2vw,24px)/1.2 Manrope,sans-serif}.gp-promo-copy p{margin:0;max-width:760px;color:#bdcce1;font-size:12px;line-height:1.7}
 .gp-promo-link{display:inline-flex;align-items:center;justify-content:center;gap:15px;padding:13px 16px;border:1px solid #d9b65d;background:#d9b65d;color:#13233f;border-radius:8px;font-size:11px;font-weight:800;white-space:nowrap}.gp-promo-link:hover{background:#f0d58a;transform:translateY(-2px)}
 @media(max-width:760px){.global-platform-product-promo{grid-template-columns:auto minmax(0,1fr);gap:15px;padding:18px}.gp-promo-link{grid-column:1/-1;width:100%}.gp-promo-mark{width:48px;height:48px}.gp-promo-mark img{width:34px;height:34px}}
+
+
+/* Images and PDF documents uploaded through the NYIL admin media library. */
+.cms-media-gallery{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:22px 0}.cms-media-gallery img{width:min(100%,240px);max-height:170px;object-fit:cover;border:1px solid #d9b65d66;border-radius:12px}.cms-media-gallery a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #d9b65d88;border-radius:8px;color:#d9b65d;font-size:12px;font-weight:700;background:#0b1e3d}
