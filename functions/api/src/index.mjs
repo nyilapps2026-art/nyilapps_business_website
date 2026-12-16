@@ -28,7 +28,7 @@ function response(data, status = 200, origin = '') {
   return new Response(status === 204 ? null : JSON.stringify(data), { status, headers: {
     'Content-Type':'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': ALLOWED_ORIGINS.has(origin) ? origin : 'https://nyil-business-website.pages.dev',
-    'Access-Control-Allow-Headers':'Authorization, Content-Type, X-Upload-Size',
+    'Access-Control-Allow-Headers':'Authorization, Content-Type, X-Upload-Size, X-NYIL-Media-Scope',
     'Access-Control-Allow-Methods':'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'Vary':'Origin', 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'
   }})
@@ -114,11 +114,12 @@ export default {
         const contentAdminMatch = url.pathname.match(/^\/admin\/content\/([a-z0-9-]{1,60})$/)
         if (contentAdminMatch && request.method === 'PUT') {
           const pageKey = contentAdminMatch[1]
-          const allowedPages = new Set(['home','about','solutions','technology','payment','footer','privacy','terms'])
+          const allowedPages = new Set(['home','about','solutions','technology','payment','footer','privacy','terms','global-platform'])
           if (!allowedPages.has(pageKey)) return response({error:'Unsupported page key'},400,origin)
           const body = await request.json()
           const content = jsonObject(body.content)
-          if (JSON.stringify(content).length > 100000) return response({error:'Page content is too large.'},413,origin)
+          const contentLimit = pageKey === 'global-platform' ? 1000000 : 100000
+          if (JSON.stringify(content).length > contentLimit) return response({error:'Page content is too large.'},413,origin)
           const published = body.published !== false
           const [row] = await sql`INSERT INTO public.site_content (page_key, content, published, updated_at) VALUES (${pageKey}, ${JSON.stringify(content)}::jsonb, ${published}, now()) ON CONFLICT (page_key) DO UPDATE SET content=EXCLUDED.content, published=EXCLUDED.published, updated_at=now() RETURNING page_key, content, published, updated_at`
           await sql`INSERT INTO public.admin_audit_log (admin_email, action, details) VALUES (${email}, 'site_content.update', ${JSON.stringify({page_key:pageKey,published})}::jsonb)`
@@ -146,9 +147,10 @@ export default {
           const imageTypes = new Set(['image/jpeg','image/png','image/webp','image/avif'])
           const videoTypes = new Set(['video/mp4','video/webm','video/quicktime','video/x-m4v'])
           const isVideo = videoTypes.has(contentType)
-          if (!imageTypes.has(contentType) && !isVideo) return response({error:'Upload a supported image or video file.'},415,origin)
-          const maxBytes = isVideo ? MAX_VIDEO_BYTES : MAX_IMAGE_BYTES
-          const label = isVideo ? 'Video' : 'Image'
+          const isPdf = contentType === 'application/pdf'
+          if (!imageTypes.has(contentType) && !isVideo && !isPdf) return response({error:'Upload a supported image, video or PDF file.'},415,origin)
+          const maxBytes = isVideo ? MAX_VIDEO_BYTES : isPdf ? 25 * 1024 * 1024 : MAX_IMAGE_BYTES
+          const label = isVideo ? 'Video' : isPdf ? 'PDF' : 'Image'
           const declaredLength = Number(request.headers.get('x-upload-size') || request.headers.get('content-length') || 0)
           if (declaredLength > maxBytes) return response({error:`${label} must be ${isVideo?'100 MB':'8 MB'} or smaller.`},413,origin)
           let extension
@@ -170,20 +172,26 @@ export default {
             body = bytes
           } else {
             const bytes = new Uint8Array(await request.arrayBuffer())
-            if (!bytes.length || bytes.length > maxBytes) return response({error:'Image file size is invalid or exceeds the limit.'},413,origin)
+            if (!bytes.length || bytes.length > maxBytes) return response({error:(isPdf?'PDF':'Image')+' file size is invalid or exceeds the limit.'},413,origin)
+            if (isPdf) {
+              if (String.fromCharCode(...bytes.slice(0,5)) !== '%PDF-') return response({error:'The uploaded file content is not a valid PDF.'},415,origin)
+              extension = 'pdf'
+              body = bytes
+            }
             const isJpeg = bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff
             const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47
             const isWebp = String.fromCharCode(...bytes.slice(0,4)) === 'RIFF' && String.fromCharCode(...bytes.slice(8,12)) === 'WEBP'
             const isAvif = String.fromCharCode(...bytes.slice(4,12)).includes('ftypavif') || String.fromCharCode(...bytes.slice(4,16)).includes('ftypavis')
-            if (!(contentType === 'image/jpeg' && isJpeg) && !(contentType === 'image/png' && isPng) && !(contentType === 'image/webp' && isWebp) && !(contentType === 'image/avif' && isAvif)) return response({error:'The uploaded file content does not match its image type.'},415,origin)
-            extension = ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'})[contentType]
+            if (!isPdf && !(contentType === 'image/jpeg' && isJpeg) && !(contentType === 'image/png' && isPng) && !(contentType === 'image/webp' && isWebp) && !(contentType === 'image/avif' && isAvif)) return response({error:'The uploaded file content does not match its image type.'},415,origin)
+            if (!isPdf) extension = ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'})[contentType]
             body = bytes
           }
           if (!R2_ENDPOINT || !process.env.R2_ACCESS_KEY_ID || !process.env.R2_SECRET_ACCESS_KEY || !R2_PUBLIC_BASE_URL) {
             return response({error:'Media storage is not fully configured. Please contact the site administrator.'},503,origin)
           }
-          const key = `products/${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.${extension}`
-          await storage.send(new PutObjectCommand({Bucket:MEDIA_BUCKET,Key:key,Body:body,ContentType:contentType,...(isVideo ? {ContentLength:declaredLength} : {}),CacheControl:'public, max-age=31536000, immutable'}))
+          const scope = request.headers.get('x-nyil-media-scope') === 'global-platform' ? 'global-platform' : 'products'
+          const key = `${scope}/${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.${extension}`
+          await storage.send(new PutObjectCommand({Bucket:MEDIA_BUCKET,Key:key,Body:body,ContentType:contentType,...(isVideo ? {ContentLength:declaredLength} : {}),...(isPdf ? {ContentDisposition:'attachment; filename="NYIL-Global-Platform-Guide.pdf"'} : {}),CacheControl:'public, max-age=31536000, immutable'}))
           const publicUrl = `${R2_PUBLIC_BASE_URL}/${key.split('/').map(encodeURIComponent).join('/')}`
           return response({key,url:publicUrl},201,origin)
         }
