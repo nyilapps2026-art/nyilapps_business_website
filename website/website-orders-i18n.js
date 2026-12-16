@@ -2563,7 +2563,7 @@
     const count = document.getElementById('webdevStepCount');
     if (count) {
       const match = count.textContent.match(/(\d+).*?(\d+)/);
-      if (match) { const words = copy[language] || {}; count.textContent = (words.Step || 'Step') + ' ' + match[1] + ' ' + (words.of || 'of') + ' ' + match[2]; }
+      if (match) { const words = copy[language] || {}; const nextCount = (words.Step || 'Step') + ' ' + match[1] + ' ' + (words.of || 'of') + ' ' + match[2]; if (count.textContent !== nextCount) count.textContent = nextCount; }
     }
   }
   function currentLanguage() {
