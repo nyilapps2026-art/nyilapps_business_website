@@ -104,7 +104,7 @@ export default {
         await sql`INSERT INTO public.contact_inquiries (name, email, subject, message, status) VALUES (${name}, ${email}, ${subject}, ${message}, 'new')`
         return response({received:true}, 202, origin)
       }
-      const publicContentMatch = url.pathname.match(/^\\/content\\/([a-z0-9-]{1,60})$/)
+      const publicContentMatch = url.pathname.match(/^\/content\/([a-z0-9-]{1,60})$/)
       if (request.method === 'GET' && publicContentMatch) {
         const pageKey = publicContentMatch[1]
         const [page] = await sql`SELECT page_key, content, published, updated_at FROM public.site_content WHERE page_key = ${pageKey} AND published = true LIMIT 1`
