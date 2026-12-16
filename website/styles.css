@@ -1650,3 +1650,5 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
   border:1px solid #e7e7e7!important;
   box-shadow:none!important;
 }
+
+.site-header nav a{display:inline-flex;align-items:center;gap:8px}.site-header nav .nav-icon{width:16px;height:16px;flex:0 0 16px;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;opacity:.88;transition:transform .2s,color .2s}.site-header nav a:hover .nav-icon,.site-header nav a[aria-current="page"] .nav-icon{color:var(--gold);transform:translateY(-1px)}.site-header nav a[aria-current="page"]{color:var(--gold)}
