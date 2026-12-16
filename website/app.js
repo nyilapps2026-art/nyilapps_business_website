@@ -312,7 +312,24 @@ function setActivePage(page,scroll=true){
 }
 function syncPublicPage(){
   const slug=productSlugFromPath();
-  setActivePage(slug?'products':(location.hash||'').replace(/^#/,'')||'products',false);
+  if (slug) {
+    setActivePage('products', false);
+    return;
+  }
+  const hash = (location.hash || '').replace(/^#/, '');
+  const pageAliases = { home: 'products', webdevBuilder: 'website-development' };
+  const page = ['about', 'products', 'website-development', 'contact'].includes(hash)
+    ? hash
+    : pageAliases[hash];
+  // Ignore in-page anchors such as #main-content instead of hiding the
+  // currently active page and silently falling back to Products.
+  if (!page) return;
+  setActivePage(page, hash === 'home');
+  if (hash === 'webdevBuilder') {
+    requestAnimationFrame(() => {
+      document.getElementById('webdevBuilder')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  }
 }
 document.addEventListener('DOMContentLoaded', () => {
   document.getElementById('year').textContent = new Date().getFullYear();
