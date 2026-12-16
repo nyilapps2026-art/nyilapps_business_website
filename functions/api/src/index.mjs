@@ -75,7 +75,7 @@ export default {
         const description = safeText(customer.business_description,5000)
         const allowedTypes = new Set(['Business website','E-commerce','Portfolio','News & magazine','Education','Booking & services','Blog','Custom platform'])
         const allowedTiers = new Set(['Starter','Professional','Premium','Enterprise'])
-        const allowedTemplates = new Set(['Luxe Editorial','Modern Corporate','Creative Studio','Commerce Grid','Newsroom','Custom design'])
+        const allowedTemplates = new Set(["End Speciesism","AirscreAM UK","Drool Design Studio","Times Event","11 Tanjung","Qure XR","AntarA Spa Wellness","Szymon Dziukiewicz","TV-Turm Berlin","Nomads Egypt Ice Hockey","Serenity Hair Blaxland","All Saints Bali"])
         const allowedPages = new Set(['Home','About','Services','Products','Contact','Blog','FAQ','Gallery','Team','Testimonials','Privacy policy','Terms'])
         const allowedFeatures = new Set(['Multilingual','Admin dashboard','Customer accounts','Online payments','E-commerce','Booking system','SEO & analytics','Security & backup','Hosting & domain','API integrations','Live chat','Accessibility'])
         const pages = Array.isArray(scope.pages) ? scope.pages.filter(x => allowedPages.has(x)).slice(0,20) : []
