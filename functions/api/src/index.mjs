@@ -107,7 +107,7 @@ export default {
           }
           const extension = contentType === 'video/webm' ? 'webm' : contentType === 'video/quicktime' ? 'mov' : 'mp4'
           const key = `products/${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.${extension}`
-          const command = new PutObjectCommand({Bucket:MEDIA_BUCKET,Key:key,ContentType:contentType,CacheControl:'public, max-age=31536000, immutable'})
+          const command = new PutObjectCommand({Bucket:MEDIA_BUCKET,Key:key,ContentType:contentType})
           const uploadUrl = await getSignedUrl(storage, command, {expiresIn:900})
           const publicUrl = `${R2_PUBLIC_BASE_URL}/${key.split('/').map(encodeURIComponent).join('/')}`
           return response({key,url:publicUrl,uploadUrl,expiresIn:900,contentType},200,origin)
