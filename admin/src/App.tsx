@@ -4,7 +4,8 @@ import { createAuthClient } from '@neon/auth'
 
 type Product = { id:string; slug:string; name:Record<string,string>; category:string; summary:Record<string,string>; description:Record<string,string>; image_url:string|null; image_urls?:string[]; video_urls?:string[]; external_url:string|null; is_featured?:boolean; status:'draft'|'published'|'archived'; updated_at:string }
 type Inquiry = { id:number; name:string; email:string; subject:string; message:string; status:'new'|'read'|'closed'; created_at:string }
-type WebsiteOrder = {id:string;reference_code:string;project:any;scope:any;customer:any;status:'new'|'under_review'|'quoted'|'approved'|'in_progress'|'completed'|'cancelled';admin_notes:string|null;quoted_amount:string|null;quoted_currency:string|null;created_at:string;updated_at:string}\ntype Status = Product['status']
+type WebsiteOrder = {id:string;reference_code:string;project:any;scope:any;customer:any;status:'new'|'under_review'|'quoted'|'approved'|'in_progress'|'completed'|'cancelled';admin_notes:string|null;quoted_amount:string|null;quoted_currency:string|null;created_at:string;updated_at:string}
+type Status = Product['status']
 type SitePage = {page_key:string;content:Record<string,unknown>;published:boolean;updated_at:string}
 const SITE_PAGES = [{key:'home',label:'Home'},{key:'about',label:'About'},{key:'solutions',label:'Solutions'},{key:'technology',label:'Technology'},{key:'payment',label:'Payment'},{key:'footer',label:'Footer'},{key:'privacy',label:'Privacy Policy'},{key:'terms',label:'Terms'}]
 const LANGUAGES = [{code:'en',label:'English'},{code:'ps',label:'پښتو'},{code:'de',label:'Deutsch'},{code:'fr',label:'Français'},{code:'es',label:'Español'},{code:'it',label:'Italiano'},{code:'pt',label:'Português'},{code:'nl',label:'Nederlands'},{code:'sv',label:'Svenska'},{code:'no',label:'Norsk'},{code:'da',label:'Dansk'}]
