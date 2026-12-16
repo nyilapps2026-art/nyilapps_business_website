@@ -1,3 +1,4 @@
+// Public navigation is handled directly so it remains responsive if optional modules fail.
 const API_BASE = 'https://nyil-business-api.nyilapps2026.workers.dev/api/public';
 const LANGS = ['en','ps','fa','ar','de','fr','es','it','pt','nl','sv','no','da'];
 const TEXT = {
