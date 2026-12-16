@@ -13,7 +13,7 @@
   const languageDialog=document.createElement('dialog');
   languageDialog.className='webdev-language-dialog';
   languageDialog.innerHTML='<form method="dialog" class="webdev-language-dialog-inner"><div class="webdev-language-dialog-head"><div><h3>Choose website languages</h3><p>Select every language your website should support.</p></div><button type="button" id="closeLanguageDialog" aria-label="Close">×</button></div><input type="search" id="languageSearch" placeholder="Search languages…" autocomplete="off"><div id="languageOptions" class="webdev-language-options"></div><div class="webdev-language-dialog-actions"><span id="languageCount">0 selected</span><button type="button" id="applyLanguages" class="webdev-secondary-button">Apply selection</button></div></form>';
-  document.body.appendChild(languageDialog);
+  (document.getElementById('website-development')||document.body).appendChild(languageDialog);
   const languageInput=document.getElementById('selectedLanguages');
   const languageOptions=languageDialog.querySelector('#languageOptions');
   const languageSearch=languageDialog.querySelector('#languageSearch');
