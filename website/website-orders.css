@@ -26,7 +26,7 @@
 .webdev-swatch span{width:25px;height:25px;flex:0 0 25px;border-radius:50%;background:var(--swatch);border:1px solid #8885}
 .webdev-swatch small{font-size:9px;color:var(--cream)}
 .webdev-swatch:has(input:checked){border-color:#d2ae60;box-shadow:0 0 0 1px #d2ae60}
-.webdev-secondary-button{width:max-content;max-width:100%;padding:10px 14px;border:1px solid #c7a45d;border-radius:7px;background:transparent;color:var(--cream);font:700 11px inherit;cursor:pointer}
+.webdev-secondary-button{width:max-content;max-width:100%;padding:10px 14px;border:1px solid #c7a45d;border-radius:7px;background:transparent;color:var(--cream);font-family:inherit;font-size:11px;font-weight:700;cursor:pointer}
 .webdev-language-field input[readonly]{cursor:pointer}
 .webdev-language-dialog{width:min(620px,calc(100% - 28px));max-height:min(82vh,760px);padding:0;border:1px solid var(--line);border-radius:14px;background:var(--surface);color:var(--cream);box-shadow:0 25px 80px #0008}
 .webdev-language-dialog::backdrop{background:#020817b8;backdrop-filter:blur(3px)}
