@@ -242,7 +242,7 @@ export default {
           const rows = await sql`SELECT id, reference_code, project, scope, customer, status, admin_notes, quoted_amount, quoted_currency, created_at, updated_at FROM public.website_orders WHERE project->>'service'='app-development' ORDER BY created_at DESC LIMIT 500`
           return response({orders:rows},200,origin)
         }
-        const appOrderMatch = url.pathname.match(/^\\/admin\\/app-orders\\/([a-f0-9-]{36})$/i)
+        const appOrderMatch = url.pathname.match(/^\/admin\/app-orders\/([a-f0-9-]{36})$/i)
         if (appOrderMatch && request.method === 'PATCH') {
           const body = await request.json()
           const allowedStatuses = ['new','under_review','quoted','approved','in_progress','completed','cancelled']
