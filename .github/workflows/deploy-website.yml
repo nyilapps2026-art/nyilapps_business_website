@@ -49,6 +49,9 @@ jobs:
           if (!html.includes('id="app-development"') || !form.includes("API+'/app-orders'") || !api.includes("url.pathname === '/app-orders'") || !api.includes("url.pathname === '/admin/app-orders'") || !admin.includes("section==='app-orders'")) throw new Error('App request flow is not fully connected to the central admin inbox.');
           console.log('Validated 13 language dictionaries, app brief fields, public submission and central admin routing.');
           NODE
+      - name: Build and type-check admin dashboard
+        run: npm install --no-audit --no-fund && npm run build
+        working-directory: admin
 
   deploy:
     if: github.event_name != 'pull_request'
