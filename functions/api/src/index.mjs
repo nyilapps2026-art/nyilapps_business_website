@@ -111,7 +111,7 @@ export default {
         const features = Array.isArray(scope.features) ? [...new Set(scope.features.filter(x=>allowedFeatures.has(x)))].slice(0,16) : []
         const referenceUrl = safeText(design.reference_url,500)
         const existingUrl = safeText(customer.existing_url,500)
-        if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !phone || !country || description.length < 20 || body.consent !== true || !allowedTypes.has(app.type) || !allowedDesigns.has(design.style) || platforms.length < 1) {
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !phone || !country || description.length < 20 || body.consent !== true || !allowedTypes.has(app.type) || !allowedDesigns.has(design.style) || platforms.length < 1) {
           return response({error:'Please complete your contact details, application type, target platform, design style and project description (at least 20 characters).'},400,origin)
         }
         const safeApp = {service:'app-development',name:safeText(app.name,140),type:app.type,platforms,target_audience:safeText(app.target_audience,500),business_model:safeText(app.business_model,80)}
