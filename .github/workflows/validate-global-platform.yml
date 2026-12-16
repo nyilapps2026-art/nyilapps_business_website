@@ -61,7 +61,7 @@ jobs:
           const api = fs.readFileSync('functions/api/src/index.mjs','utf8');
           if (!api.includes('X-NYIL-Media-Scope') || !api.includes('isPdf') || !api.includes('global-platform')) throw new Error('Global Platform media and PDF upload API wiring is incomplete.');
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
-          if (!admin.includes("/admin/content/global-platform") || !admin.includes('Upload module image') || !admin.includes('Upload complete PDF guide')) throw new Error('Global Platform Admin content editor is incomplete.');
+          if (!admin.includes("/admin/content/global-platform") || !admin.includes('Upload image') || !admin.includes('Upload complete PDF guide')) throw new Error('Global Platform Admin content editor is incomplete.');
           if (!html.includes('global-platform.html') && !fs.readFileSync('website/index.html','utf8').includes('/global-platform.html')) throw new Error('Public site navigation link is missing.');
           console.log('Validated '+keys.length+' page translation keys across '+languages.length+' languages, 10 modules and the registration form.');
           NODE
