@@ -332,33 +332,12 @@ function syncPublicPage(){
     });
   }
 }
-function handlePublicNavigation(event) {
-  const link = event.target.closest('a[href^="#"]');
-  if (!link) return;
-  const hash = (link.getAttribute('href') || '').slice(1);
-  const aliases = { home: 'products', webdevBuilder: 'website-development' };
-  const page = ['about', 'products', 'website-development', 'contact'].includes(hash)
-    ? hash : aliases[hash];
-  if (!page) return;
-  event.preventDefault();
-  try { history.pushState({ nyilPage: hash }, '', '#' + hash); }
-  catch (error) { location.hash = hash; }
-  setActivePage(page, hash === 'home');
-  if (hash === 'webdevBuilder') {
-    requestAnimationFrame(() => document.getElementById('webdevBuilder')?.scrollIntoView({ behavior: 'smooth', block: 'start' }));
-  }
-  const nav = document.getElementById('mainNav');
-  const toggle = document.getElementById('menuToggle');
-  if (nav) nav.classList.remove('open');
-  if (toggle) toggle.setAttribute('aria-expanded', 'false');
-}
 document.addEventListener('DOMContentLoaded', () => {
   const yearNode = document.getElementById('year');
   if (yearNode) yearNode.textContent = new Date().getFullYear();
   syncPublicPage();
   window.addEventListener('hashchange',syncPublicPage);
-  // Navigation is initialized before optional translation code.
-  document.addEventListener('click', handlePublicNavigation);
+  // Use native hash navigation; syncPublicPage handles page changes on hashchange.
   const menuToggle = document.getElementById('menuToggle');
   const mainNav = document.getElementById('mainNav');
   if (menuToggle && mainNav) menuToggle.addEventListener('click', () => {
