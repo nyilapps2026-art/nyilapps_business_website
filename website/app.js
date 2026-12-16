@@ -155,6 +155,7 @@ function applyLanguage(lang) {
   try { renderProducts(Array.isArray(window.__nyilProducts) ? window.__nyilProducts : []); }
   catch (error) { console.error('NYIL product language render failed:', error); }
   window.dispatchEvent(new CustomEvent('nyil:languagechange', { detail: { language: nextLanguage, direction: rtl ? 'rtl' : 'ltr' } }));
+  if (typeof window.NYILTranslateWebsiteOrder === 'function') window.NYILTranslateWebsiteOrder(nextLanguage);
 }
 async function getJson(path) {
   const response = await fetch(API_BASE + path, {headers:{Accept:'application/json'}});
