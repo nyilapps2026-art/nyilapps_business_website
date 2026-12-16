@@ -284,10 +284,25 @@ async function loadProducts() {
     grid.removeAttribute('aria-busy');
   }
 }
-function loadCmsContent() {
-  // Public Worker API currently exposes published products, not page-copy CMS routes.
-  // Keep the website's built-in translated copy instead of requesting missing endpoints.
+async function loadCmsContent() {
+  const keys=['home','about','solutions','technology','payment','footer','privacy','terms'];
+  const pages=await Promise.all(keys.map(async key=>{try{const result=await getJson('/content/'+key);return [key,result?.content?.content||null]}catch(error){return [key,null]}}));
+  cmsOverrides=Object.fromEntries(pages.filter(([,content])=>content&&typeof content==='object'));
   applyCmsOverrides();
+  const labels={en:'Open PDF',ps:'PDF پرانیستل',fa:'باز کردن PDF',ar:'فتح ملف PDF',de:'PDF öffnen',fr:'Ouvrir le PDF',es:'Abrir PDF',it:'Apri PDF',pt:'Abrir PDF',nl:'PDF openen',sv:'Öppna PDF',no:'Åpne PDF',da:'Åbn PDF'};
+  const targets={home:'#products .brand-showcase',about:'#about',solutions:'#about .values-grid',technology:'#aboutStory',payment:'#contact',footer:'footer',privacy:'footer',terms:'footer'};
+  Object.entries(targets).forEach(([key,selector])=>{
+    const host=document.querySelector(selector);if(!host)return;
+    const old=host.querySelector(':scope > .cms-media-gallery');if(old)old.remove();
+    const media=cmsOverrides[key]?.nyil_media?.page||{};
+    const images=Array.isArray(media.images)?media.images.filter(item=>typeof item.url==='string'&&/^https:\/\//i.test(item.url)):[];
+    const pdfs=Array.isArray(media.pdfs)?media.pdfs.filter(item=>typeof item.url==='string'&&/^https:\/\//i.test(item.url)):[];
+    if(!images.length&&!pdfs.length)return;
+    const gallery=document.createElement('div');gallery.className='cms-media-gallery';
+    images.forEach(item=>{const img=document.createElement('img');img.src=item.url;img.alt=item.name||key+' image';img.loading='lazy';gallery.appendChild(img)});
+    pdfs.forEach(item=>{const link=document.createElement('a');link.href=item.url;link.target='_blank';link.rel='noopener';link.textContent=(labels[currentLanguage]||labels.en)+' · '+(item.name||'');gallery.appendChild(link)});
+    host.appendChild(gallery);
+  });
 }
 async function sendInquiry(event) {
   event.preventDefault();
