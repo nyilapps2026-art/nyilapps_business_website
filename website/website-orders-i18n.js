@@ -97,9 +97,13 @@
   function currentLanguage() {
     return document.documentElement.lang || localStorage.getItem('nyil-language') || 'en';
   }
-  document.addEventListener('DOMContentLoaded', () => translate(currentLanguage()));
+  window.NYILTranslateWebsiteOrder = translate;
+  document.addEventListener('nyil:languagechange', event => translate(event.detail?.language || currentLanguage()));
   window.addEventListener('nyil:languagechange', event => translate(event.detail?.language || currentLanguage()));
-  const target = document.getElementById('websiteOrderForm');
-  if (target) new MutationObserver(() => translate(currentLanguage())).observe(target, {childList:true,subtree:true,characterData:true});
-  window.addEventListener('pageshow', () => translate(currentLanguage()));
+  const root = document.getElementById('website-development');
+  if (root) new MutationObserver(() => translate(currentLanguage())).observe(root, {childList:true,subtree:true,characterData:true});
+  const applyInitialLanguage = () => translate(currentLanguage());
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', applyInitialLanguage, {once:true});
+  else applyInitialLanguage();
+  window.addEventListener('pageshow', applyInitialLanguage);
 })();
