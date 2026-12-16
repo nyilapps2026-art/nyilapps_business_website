@@ -80,10 +80,11 @@ export default {
         const allowedFeatures = new Set(['Multilingual','Admin dashboard','Customer accounts','Online payments','E-commerce','Booking system','SEO & analytics','Security & backup','Hosting & domain','API integrations','Live chat','Accessibility'])
         const pages = Array.isArray(scope.pages) ? scope.pages.filter(x => allowedPages.has(x)).slice(0,20) : []
         const features = Array.isArray(scope.features) ? scope.features.filter(x => allowedFeatures.has(x)).slice(0,20) : []
-        if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !phone || !country || description.length < 20 || body.consent !== true || !allowedTypes.has(project.type) || !allowedTiers.has(scope.tier) || !allowedTemplates.has(project.template) || pages.length < 1) {
+        if (!name || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || !phone || !country || description.length < 20 || body.consent !== true || !allowedTypes.has(project.type) || !allowedTiers.has(scope.tier) || !allowedTemplates.has(project.template) || pages.length < 1) {
           return response({error:'Please complete all required details and choose a valid project type, design, pages and quality level.'},400,origin)
         }
-        const safeProject = {name:safeText(project.name,140),type:project.type,template:project.template,reference_url:/^https:\\/\\//i.test(safeText(project.reference_url,500)) ? safeText(project.reference_url,500) : ''}
+        const referenceUrl = safeText(project.reference_url,500)
+        const safeProject = {name:safeText(project.name,140),type:project.type,template:project.template,reference_url:referenceUrl.startsWith('https://') ? referenceUrl : ''}
         const safeScope = {pages,custom_pages:safeText(scope.custom_pages,1000),content_status:safeText(scope.content_status,40),languages:safeText(scope.languages,160),tier:scope.tier,deadline:safeText(scope.deadline,20),budget:safeText(scope.budget,40),features,other_features:safeText(scope.other_features,3000)}
         const safeCustomer = {name,company:safeText(customer.company,160),email,phone,country,contact_method:safeText(customer.contact_method,30),domain:safeText(customer.domain,253),business_description:description,brand_preferences:safeText(customer.brand_preferences,1500)}
         const reference = 'NYIL-' + crypto.randomUUID().replace(/-/g,'').slice(0,10).toUpperCase()
