@@ -28,7 +28,7 @@ function response(data, status = 200, origin = '') {
   return new Response(status === 204 ? null : JSON.stringify(data), { status, headers: {
     'Content-Type':'application/json; charset=utf-8',
     'Access-Control-Allow-Origin': ALLOWED_ORIGINS.has(origin) ? origin : 'https://nyil-business-website.pages.dev',
-    'Access-Control-Allow-Headers':'Authorization, Content-Type, X-Upload-Size',
+    'Access-Control-Allow-Headers':'Authorization, Content-Type, X-Upload-Size, X-NYIL-Media-Scope',
     'Access-Control-Allow-Methods':'GET, POST, PUT, PATCH, DELETE, OPTIONS',
     'Vary':'Origin', 'Cache-Control':'no-store', 'X-Content-Type-Options':'nosniff'
   }})
