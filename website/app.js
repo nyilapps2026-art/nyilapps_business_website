@@ -16,7 +16,7 @@ const TEXT = {
 
 TEXT.ps = {
   skipContent:'منځپانګې ته لاړ شئ', announcement:'د تړلې نړۍ لپاره عملي ټکنالوژي جوړوو',
-  navHome:'کور', navAbout:'زموږ په اړه', navSolutions:'زموږ وړتیاوې', navProducts:'محصولات', navTechnology:'ټکنالوژي', navContact:'اړیکه',
+  navHome:'کور', navAbout:'زموږ په اړه', navSolutions:'زموږ وړتیاوې', navProducts:'محصولات', navTechnology:'ټکنالوژي', navContact:'اړیکه', navAppDevelopment:'د اپلیکیشن جوړول', navWebsiteDevelopment:'د وېب‌پاڼو جوړول', navGlobalPlatform:'NYIL نړیوال سیسټم',
   navContactCta:'راسره خبرې وکړئ', languageKicker:'ستاسو خوښه', languageTitle:'خپله ژبه وټاکئ', languageDescription:'هغه ژبه وټاکئ چې غواړئ د NYIL وېبپاڼه پرې وګورئ.', languageNote:'ستاسې ټاکنه په همدې وسیله کې ساتل کېږي.',
   heroEyebrow:'خپلواک ټکنالوژیک نوښتګر مرکز', heroTitle:'نظرونه په اغېز بدلوو. ټکنالوژي پرمختګ رامنځته کوي.',
   heroText:'موږ داسې ګټور ډیجیټلي محصولات او باوري ټکنالوژي جوړوو چې د خلکو او کاروبارونو د پرمختګ مرسته کوي.',
@@ -49,7 +49,7 @@ TEXT.ps = {
 };
 TEXT.fa = {
   skipContent:'رفتن به محتوای اصلی', announcement:'ساخت فناوری کاربردی برای جهانی متصل',
-  navHome:'صفحه اصلی', navAbout:'درباره ما', navSolutions:'توانایی‌ها', navProducts:'محصولات', navTechnology:'فناوری', navContact:'تماس',
+  navHome:'صفحه اصلی', navAbout:'درباره ما', navSolutions:'توانایی‌ها', navProducts:'محصولات', navTechnology:'فناوری', navContact:'تماس', navAppDevelopment:'توسعه اپلیکیشن', navWebsiteDevelopment:'طراحی و توسعه وب‌سایت', navGlobalPlatform:'سیستم جهانی NYIL',
   navContactCta:'با ما گفتگو کنید', languageKicker:'انتخاب شما', languageTitle:'زبان خود را انتخاب کنید', languageDescription:'زبانی را برای مشاهده وب‌سایت NYIL انتخاب کنید.', languageNote:'انتخاب شما در همین دستگاه ذخیره می‌شود.',
   heroEyebrow:'مرکز مستقل نوآوری فناوری', heroTitle:'ایده‌ها را به اثر تبدیل می‌کنیم؛ فناوری را به پیشرفت.',
   heroText:'ما محصولات دیجیتالی سنجیده و فناوری قابل اعتماد می‌سازیم تا به پیشرفت مردم و کسب‌وکارها کمک کنیم.',
@@ -470,3 +470,9 @@ function applyTheme(theme) {
   if (meta) meta.content = next === 'dark' ? '#07162f' : '#f5f7fc';
   try { localStorage.setItem('nyil-theme', next); } catch {}
 }
+
+TEXT.ar = {
+  navAbout:'من نحن', navProducts:'المنتجات', navAppDevelopment:'تطوير التطبيقات',
+  navWebsiteDevelopment:'تطوير المواقع', navGlobalPlatform:'نظام NYIL العالمي',
+  navContact:'اتصل بنا'
+};
