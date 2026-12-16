@@ -2140,6 +2140,23 @@
   for (const [key, values] of Object.entries(rtlFinalRows)) {
     ['ps','fa','ar'].forEach((language,index) => { copy[language][key] = values[index]; });
   }
+  Object.assign(extraRows, {
+    'NYIL will contact you after reviewing the details.': ['NYIL wird Sie nach Prüfung der Angaben kontaktieren.','NYIL vous contactera après avoir examiné les informations.','NYIL se pondrá en contacto tras revisar los detalles.','NYIL ti contatterà dopo aver esaminato i dettagli.','A NYIL entrará em contacto após analisar os detalhes.','NYIL neemt contact met u op nadat de gegevens zijn beoordeeld.','NYIL kontaktar dig efter att ha granskat uppgifterna.','NYIL kontakter deg etter å ha gjennomgått opplysningene.','NYIL kontakter dig, når oplysningerne er gennemgået.'],
+    'Request sent ✓': ['Anfrage gesendet ✓','Demande envoyée ✓','Solicitud enviada ✓','Richiesta inviata ✓','Pedido enviado ✓','Aanvraag verzonden ✓','Förfrågan skickad ✓','Forespørsel sendt ✓','Anmodning sendt ✓'],
+    'Unable to send your request.': ['Ihre Anfrage konnte nicht gesendet werden.','Impossible d’envoyer votre demande.','No se pudo enviar su solicitud.','Impossibile inviare la richiesta.','Não foi possível enviar o pedido.','Uw aanvraag kon niet worden verzonden.','Det gick inte att skicka din förfrågan.','Kunne ikke sende forespørselen.','Anmodningen kunne ikke sendes.'],
+    'We could not send your request. Please try again.': ['Ihre Anfrage konnte nicht gesendet werden. Bitte versuchen Sie es erneut.','Nous n’avons pas pu envoyer votre demande. Veuillez réessayer.','No pudimos enviar su solicitud. Inténtelo de nuevo.','Non è stato possibile inviare la richiesta. Riprova.','Não foi possível enviar o seu pedido. Tente novamente.','We konden uw aanvraag niet verzenden. Probeer het opnieuw.','Vi kunde inte skicka din förfrågan. Försök igen.','Vi kunne ikke sende forespørselen. Prøv igjen.','Vi kunne ikke sende din anmodning. Prøv igen.'],
+    'Please complete all required details and choose a valid project type, design, pages and quality level.': ['Bitte füllen Sie alle Pflichtangaben aus und wählen Sie einen gültigen Projekttyp, ein Design, Seiten und eine Qualitätsstufe.','Veuillez remplir tous les champs obligatoires et choisir un type de projet, un design, des pages et un niveau de qualité valides.','Complete todos los campos obligatorios y elija un tipo de proyecto, diseño, páginas y nivel de calidad válidos.','Completa tutti i campi obbligatori e scegli un tipo di progetto, un design, le pagine e un livello di qualità validi.','Preencha todos os campos obrigatórios e escolha um tipo de projeto, design, páginas e nível de qualidade válidos.','Vul alle verplichte gegevens in en kies een geldig projecttype, ontwerp, pagina’s en kwaliteitsniveau.','Fyll i alla obligatoriska uppgifter och välj en giltig projekttyp, design, sidor och kvalitetsnivå.','Fyll ut alle obligatoriske opplysninger og velg en gyldig prosjekttype, design, sider og kvalitetsnivå.','Udfyld alle obligatoriske oplysninger, og vælg en gyldig projekttype, design, sider og kvalitetsniveau.']
+  });
+  const rtlStatusRows = {
+    'NYIL will contact you after reviewing the details.': ['NYIL به ستاسو د معلوماتو تر ارزونې وروسته له تاسو سره اړیکه ونیسي.','NYIL پس از بررسی جزئیات با شما تماس خواهد گرفت.','سيتواصل معك NYIL بعد مراجعة التفاصيل.'],
+    'Request sent ✓': ['غوښتنه ولېږل شوه ✓','درخواست ارسال شد ✓','تم إرسال الطلب ✓'],
+    'Unable to send your request.': ['ستاسو غوښتنه ونه لېږل شوه.','ارسال درخواست شما ممکن نشد.','تعذر إرسال طلبك.'],
+    'We could not send your request. Please try again.': ['ستاسو غوښتنه ونه لېږل شوه. بیا هڅه وکړئ.','نتوانستیم درخواست شما را ارسال کنیم. دوباره تلاش کنید.','تعذر إرسال طلبك. يرجى المحاولة مرة أخرى.'],
+    'Please complete all required details and choose a valid project type, design, pages and quality level.': ['ټول اړین معلومات بشپړ او د پروژې ډول، ډیزاین، پاڼې او د کیفیت کچه سمه وټاکئ.','لطفاً تمام اطلاعات الزامی را تکمیل و نوع پروژه، طراحی، صفحات و سطح کیفیت معتبر انتخاب کنید.','يرجى إكمال جميع البيانات المطلوبة واختيار نوع مشروع وتصميم وصفحات ومستوى جودة صالح.']
+  };
+  for (const [key, values] of Object.entries(rtlStatusRows)) {
+    ['ps','fa','ar'].forEach((language,index) => { copy[language][key] = values[index]; });
+  }
   const extraLanguages = ["de","fr","es","it","pt","nl","sv","no","da"];
   for (const [key, values] of Object.entries(extraRows)) {
     extraLanguages.forEach((language, index) => {
