@@ -80,8 +80,8 @@
       const key = base.trim();
       if (!key) continue;
       const translated = dict && dict[key];
-      if (translated) node.nodeValue = base.replace(key, translated);
-      else node.nodeValue = base;
+      const next = translated ? base.replace(key, translated) : base;
+      if (node.nodeValue !== next) node.nodeValue = next;
     }
     const ph = placeholders[language] || {};
     root.querySelectorAll('input[placeholder],textarea[placeholder]').forEach(el => {
