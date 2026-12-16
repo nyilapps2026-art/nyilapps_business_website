@@ -91,6 +91,37 @@ export default {
         await sql`INSERT INTO public.website_orders (reference_code, project, scope, customer) VALUES (${reference}, ${JSON.stringify(safeProject)}::jsonb, ${JSON.stringify(safeScope)}::jsonb, ${JSON.stringify(safeCustomer)}::jsonb)`
         return response({received:true,reference},201,origin)
       }
+      if (request.method === 'POST' && url.pathname === '/app-orders') {
+        const body = await request.json()
+        if (safeText(body.website, 200)) return response({received:true,reference:'NYIL-RECEIVED'},202,origin)
+        const app = jsonObject(body.app)
+        const design = jsonObject(body.design)
+        const scope = jsonObject(body.scope)
+        const customer = jsonObject(body.customer)
+        const name = safeText(customer.name,120)
+        const email = safeText(customer.email,254).toLowerCase()
+        const phone = safeText(customer.phone,40)
+        const country = safeText(customer.country,100)
+        const description = safeText(customer.description,5000)
+        const allowedTypes = new Set(['Business / Enterprise','E-commerce / Marketplace','Education / E-learning','Finance / Banking / Fintech','Healthcare / Wellness','Social / Community','Delivery / Logistics','Booking / Services','News / Media','Productivity / Utility','AI-powered application','Custom / Other'])
+        const allowedPlatforms = new Set(['Android','iOS','Web application','Tablet','Desktop','Cross-platform'])
+        const allowedDesigns = new Set(['Modern / Minimal','Corporate / Professional','Premium / Luxury','Creative / Colorful','Material Design','iOS / Native style','Dark / Futuristic','Custom design','Need NYIL recommendation'])
+        const allowedFeatures = new Set(['User registration and login','User profiles and roles','Admin dashboard','Online payments and subscriptions','Shopping cart and orders','Push notifications','Chat and messaging','Maps and GPS','Camera and file uploads','Reports and analytics','AI and automation','Multilingual support','Offline mode','API and third-party integrations','Security and data encryption','Cloud backup and synchronization'])
+        const platforms = Array.isArray(app.platforms) ? [...new Set(app.platforms.filter(x=>allowedPlatforms.has(x)))].slice(0,6) : []
+        const features = Array.isArray(scope.features) ? [...new Set(scope.features.filter(x=>allowedFeatures.has(x)))].slice(0,16) : []
+        const referenceUrl = safeText(design.reference_url,500)
+        const existingUrl = safeText(customer.existing_url,500)
+        if (!name || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email) || !phone || !country || description.length < 20 || body.consent !== true || !allowedTypes.has(app.type) || !allowedDesigns.has(design.style) || platforms.length < 1) {
+          return response({error:'Please complete your contact details, application type, target platform, design style and project description (at least 20 characters).'},400,origin)
+        }
+        const safeApp = {service:'app-development',name:safeText(app.name,140),type:app.type,platforms,target_audience:safeText(app.target_audience,500),business_model:safeText(app.business_model,80)}
+        const safeDesign = {style:design.style,theme:safeText(design.theme,80),brand_name:safeText(design.brand_name,140),brand_colors:safeText(design.brand_colors,300),reference_url:referenceUrl.startsWith('https://') ? referenceUrl : '',notes:safeText(design.notes,3000)}
+        const safeScope = {features,languages:safeText(scope.languages,300),backend:safeText(scope.backend,100),integrations:safeText(scope.integrations,1000),security_requirements:safeText(scope.security_requirements,1000),other_features:safeText(scope.other_features,4000),quality_level:safeText(scope.quality_level,80),deadline:safeText(scope.deadline,20),budget:safeText(scope.budget,60),language:safeText(body.language,8)}
+        const safeCustomer = {name,company:safeText(customer.company,160),email,phone,country,contact_method:safeText(customer.contact_method,30),existing_url:existingUrl.startsWith('https://') ? existingUrl : '',description,notes:safeText(customer.notes,3000)}
+        const reference = 'NYIL-APP-' + crypto.randomUUID().replace(/-/g,'').slice(0,10).toUpperCase()
+        await sql`INSERT INTO public.website_orders (reference_code, project, scope, customer) VALUES (${reference}, ${JSON.stringify({...safeApp,design:safeDesign})}::jsonb, ${JSON.stringify(safeScope)}::jsonb, ${JSON.stringify(safeCustomer)}::jsonb)`
+        return response({received:true,reference},201,origin)
+      }
       if (request.method === 'POST' && url.pathname === '/inquiries') {
         const body = await request.json()
         if (safeText(body.website, 200)) return response({received:true}, 202, origin)
@@ -207,8 +238,26 @@ export default {
           const rows = await sql`SELECT * FROM public.products ORDER BY sort_order ASC, updated_at DESC`
           return response({products:rows}, 200, origin)
         }
+        if (request.method === 'GET' && url.pathname === '/admin/app-orders') {
+          const rows = await sql`SELECT id, reference_code, project, scope, customer, status, admin_notes, quoted_amount, quoted_currency, created_at, updated_at FROM public.website_orders WHERE project->>'service'='app-development' ORDER BY created_at DESC LIMIT 500`
+          return response({orders:rows},200,origin)
+        }
+        const appOrderMatch = url.pathname.match(/^\\/admin\\/app-orders\\/([a-f0-9-]{36})$/i)
+        if (appOrderMatch && request.method === 'PATCH') {
+          const body = await request.json()
+          const allowedStatuses = ['new','under_review','quoted','approved','in_progress','completed','cancelled']
+          if (!allowedStatuses.includes(body.status)) return response({error:'Invalid app request status'},400,origin)
+          const notes = safeText(body.admin_notes,5000)
+          const amount = body.quoted_amount === null || body.quoted_amount === '' || body.quoted_amount === undefined ? null : Number(body.quoted_amount)
+          if (amount !== null && (!Number.isFinite(amount) || amount < 0 || amount > 100000000)) return response({error:'Invalid quoted amount'},400,origin)
+          const currency = safeText(body.quoted_currency,8).toUpperCase() || null
+          const [row] = await sql`UPDATE public.website_orders SET status=${body.status}, admin_notes=${notes}, quoted_amount=${amount}, quoted_currency=${currency}, updated_at=now() WHERE id=${appOrderMatch[1]} AND project->>'service'='app-development' RETURNING id, reference_code, status, admin_notes, quoted_amount, quoted_currency, updated_at`
+          if (!row) return response({error:'App development request not found'},404,origin)
+          await sql`INSERT INTO public.admin_audit_log (admin_email, action, details) VALUES (${email}, 'app_order.update', ${JSON.stringify({order_id:row.id,status:row.status})}::jsonb)`
+          return response({order:row},200,origin)
+        }
         if (request.method === 'GET' && url.pathname === '/admin/website-orders') {
-          const rows = await sql`SELECT id, reference_code, project, scope, customer, status, admin_notes, quoted_amount, quoted_currency, created_at, updated_at FROM public.website_orders ORDER BY created_at DESC LIMIT 500`
+          const rows = await sql`SELECT id, reference_code, project, scope, customer, status, admin_notes, quoted_amount, quoted_currency, created_at, updated_at FROM public.website_orders WHERE COALESCE(project->>'service','') <> 'app-development' ORDER BY created_at DESC LIMIT 500`
           return response({orders:rows},200,origin)
         }
         const websiteOrderMatch = url.pathname.match(/^\/admin\/website-orders\/([a-f0-9-]{36})$/i)
