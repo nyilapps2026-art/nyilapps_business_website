@@ -1,0 +1,33 @@
+name: Package NYIL current website build
+
+on:
+  push:
+    branches:
+      - standalone-current-design
+    paths:
+      - 'website/**'
+      - '.github/workflows/package-standalone-build.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout current NYIL website source
+        uses: actions/checkout@v4
+        with:
+          ref: standalone-current-design
+      - name: Package website root for Cloudflare Pages
+        run: |
+          cd website
+          zip -r ../NYIL-Current-Design-Build.zip . -x '*.DS_Store'
+      - name: Upload build ZIP
+        uses: actions/upload-artifact@v4
+        with:
+          name: NYIL-Current-Design-Build
+          path: NYIL-Current-Design-Build.zip
+          if-no-files-found: error
+          retention-days: 7
