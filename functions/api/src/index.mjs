@@ -118,7 +118,8 @@ export default {
           if (!allowedPages.has(pageKey)) return response({error:'Unsupported page key'},400,origin)
           const body = await request.json()
           const content = jsonObject(body.content)
-          if (JSON.stringify(content).length > 100000) return response({error:'Page content is too large.'},413,origin)
+          const contentLimit = pageKey === 'global-platform' ? 1000000 : 100000
+          if (JSON.stringify(content).length > contentLimit) return response({error:'Page content is too large.'},413,origin)
           const published = body.published !== false
           const [row] = await sql`INSERT INTO public.site_content (page_key, content, published, updated_at) VALUES (${pageKey}, ${JSON.stringify(content)}::jsonb, ${published}, now()) ON CONFLICT (page_key) DO UPDATE SET content=EXCLUDED.content, published=EXCLUDED.published, updated_at=now() RETURNING page_key, content, published, updated_at`
           await sql`INSERT INTO public.admin_audit_log (admin_email, action, details) VALUES (${email}, 'site_content.update', ${JSON.stringify({page_key:pageKey,published})}::jsonb)`
@@ -190,7 +191,7 @@ export default {
           }
           const scope = request.headers.get('x-nyil-media-scope') === 'global-platform' ? 'global-platform' : 'products'
           const key = `${scope}/${new Date().toISOString().slice(0,10)}/${crypto.randomUUID()}.${extension}`
-          await storage.send(new PutObjectCommand({Bucket:MEDIA_BUCKET,Key:key,Body:body,ContentType:contentType,...(isVideo ? {ContentLength:declaredLength} : {}),CacheControl:'public, max-age=31536000, immutable'}))
+          await storage.send(new PutObjectCommand({Bucket:MEDIA_BUCKET,Key:key,Body:body,ContentType:contentType,...(isVideo ? {ContentLength:declaredLength} : {}),...(isPdf ? {ContentDisposition:'attachment; filename="NYIL-Global-Platform-Guide.pdf"'} : {}),CacheControl:'public, max-age=31536000, immutable'}))
           const publicUrl = `${R2_PUBLIC_BASE_URL}/${key.split('/').map(encodeURIComponent).join('/')}`
           return response({key,url:publicUrl},201,origin)
         }
