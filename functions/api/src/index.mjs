@@ -107,39 +107,20 @@ export default {
           let extension
           let body
           if (isVideo) {
-            // Stream video bytes directly to object storage instead of buffering a
-            // potentially 100 MB file in the Worker memory.
-            if (!declaredLength) return response({error:'The video request did not include a content length. Please retry the upload.'},411,origin)
-            if (!request.body) return response({error:'The video upload body is empty.'},400,origin)
-            const reader = request.body.getReader()
-            let prefix = new Uint8Array(0)
-            while (prefix.length < 16) {
-              const part = await reader.read()
-              if (part.done) break
-              const merged = new Uint8Array(prefix.length + part.value.length)
-              merged.set(prefix)
-              merged.set(part.value, prefix.length)
-              prefix = merged
+            // Neon Functions run on Node.js; buffer video bytes before passing them
+            // to the AWS SDK because its Node handler cannot consume a web ReadableStream.
+            const bytes = new Uint8Array(await request.arrayBuffer())
+            if (!bytes.length || bytes.length !== declaredLength || bytes.length > maxBytes) {
+              return response({error:'Video file size is invalid or exceeds the 100 MB limit.'},413,origin)
             }
-            const isMp4 = (contentType === 'video/mp4' || contentType === 'video/x-m4v') && prefix.length > 12 && String.fromCharCode(...prefix.slice(4,8)) === 'ftyp'
-            const isWebm = contentType === 'video/webm' && prefix[0] === 0x1a && prefix[1] === 0x45 && prefix[2] === 0xdf && prefix[3] === 0xa3
-            const isMov = contentType === 'video/quicktime' && prefix.length > 12 && String.fromCharCode(...prefix.slice(4,8)) === 'ftyp'
+            const isMp4 = (contentType === 'video/mp4' || contentType === 'video/x-m4v') && bytes.length > 12 && String.fromCharCode(...bytes.slice(4,8)) === 'ftyp'
+            const isWebm = contentType === 'video/webm' && bytes[0] === 0x1a && bytes[1] === 0x45 && bytes[2] === 0xdf && bytes[3] === 0xa3
+            const isMov = contentType === 'video/quicktime' && bytes.length > 12 && String.fromCharCode(...bytes.slice(4,8)) === 'ftyp'
             if (!isMp4 && !isWebm && !isMov) {
-              await reader.cancel()
               return response({error:'The uploaded file content does not match its video type.'},415,origin)
             }
             extension = (contentType === 'video/webm' ? 'webm' : contentType === 'video/quicktime' ? 'mov' : 'mp4')
-            body = new ReadableStream({
-              start(controller) { if (prefix.length) controller.enqueue(prefix) },
-              async pull(controller) {
-                try {
-                  const part = await reader.read()
-                  if (part.done) controller.close()
-                  else controller.enqueue(part.value)
-                } catch (error) { controller.error(error) }
-              },
-              cancel(reason) { return reader.cancel(reason) }
-            })
+            body = bytes
           } else {
             const bytes = new Uint8Array(await request.arrayBuffer())
             if (!bytes.length || bytes.length > maxBytes) return response({error:'Image file size is invalid or exceeds the limit.'},413,origin)
