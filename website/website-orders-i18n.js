@@ -1259,6 +1259,410 @@
     "Tak. Din projektanmodning er modtaget. Reference:"
   ]
 };
+  const rtlRows = {
+  "PROJECT": [
+    "پروژه",
+    "پروژه",
+    "المشروع"
+  ],
+  "PAGES & CONTENT": [
+    "پاڼې او منځپانګه",
+    "صفحات و محتوا",
+    "الصفحات والمحتوى"
+  ],
+  "QUALITY & FEATURES": [
+    "کیفیت او ځانګړنې",
+    "کیفیت و امکانات",
+    "الجودة والميزات"
+  ],
+  "CLIENT DETAILS": [
+    "د پېرودونکي معلومات",
+    "اطلاعات مشتری",
+    "بيانات العميل"
+  ],
+  "Website type": [
+    "د وېب‌پاڼې ډول",
+    "نوع وب‌سایت",
+    "نوع الموقع"
+  ],
+  "Design direction": [
+    "د ډیزاین بڼه",
+    "جهت طراحی",
+    "اتجاه التصميم"
+  ],
+  "Reference": [
+    "نمونه",
+    "نمونه",
+    "المرجع"
+  ],
+  "Pages": [
+    "پاڼې",
+    "صفحات",
+    "الصفحات"
+  ],
+  "Additional pages": [
+    "اضافي پاڼې",
+    "صفحات اضافی",
+    "صفحات إضافية"
+  ],
+  "Content readiness": [
+    "د منځپانګې چمتووالی",
+    "آمادگی محتوا",
+    "جاهزية المحتوى"
+  ],
+  "Languages": [
+    "ژبې",
+    "زبان‌ها",
+    "اللغات"
+  ],
+  "Quality level": [
+    "د کیفیت کچه",
+    "سطح کیفیت",
+    "مستوى الجودة"
+  ],
+  "Target launch": [
+    "د خپرېدو نېټه",
+    "تاریخ راه‌اندازی",
+    "موعد الإطلاق"
+  ],
+  "Budget range": [
+    "د بودجې کچه",
+    "محدوده بودجه",
+    "نطاق الميزانية"
+  ],
+  "Features": [
+    "ځانګړنې",
+    "امکانات",
+    "الميزات"
+  ],
+  "Other requirements": [
+    "نورې اړتیاوې",
+    "نیازهای دیگر",
+    "متطلبات أخرى"
+  ],
+  "Name": [
+    "نوم",
+    "نام",
+    "الاسم"
+  ],
+  "Company": [
+    "شرکت",
+    "شرکت",
+    "الشركة"
+  ],
+  "Email": [
+    "برېښنالیک",
+    "ایمیل",
+    "البريد الإلكتروني"
+  ],
+  "Phone": [
+    "ټیلیفون",
+    "تلفن",
+    "الهاتف"
+  ],
+  "Country": [
+    "هېواد",
+    "کشور",
+    "الدولة"
+  ],
+  "Contact method": [
+    "د اړیکې لاره",
+    "روش تماس",
+    "طريقة التواصل"
+  ],
+  "Domain": [
+    "ډومېن",
+    "دامنه",
+    "النطاق"
+  ],
+  "Business goals": [
+    "سوداګریزې موخې",
+    "اهداف کسب‌وکار",
+    "أهداف العمل"
+  ],
+  "Brand preferences": [
+    "د برانډ خوښې",
+    "ترجیحات برند",
+    "تفضيلات العلامة التجارية"
+  ],
+  "Please complete this required field.": [
+    "دا اړینه برخه بشپړه کړئ.",
+    "لطفاً این بخش الزامی را تکمیل کنید.",
+    "يرجى إكمال هذا الحقل المطلوب."
+  ],
+  "Please select a website type.": [
+    "د وېب‌پاڼې ډول وټاکئ.",
+    "لطفاً نوع وب‌سایت را انتخاب کنید.",
+    "يرجى اختيار نوع الموقع."
+  ],
+  "Please enter your project name.": [
+    "د پروژې نوم ولیکئ.",
+    "لطفاً نام پروژه را وارد کنید.",
+    "يرجى إدخال اسم المشروع."
+  ],
+  "Please choose one design reference before continuing.": [
+    "له دوام مخکې د ډیزاین یوه نمونه وټاکئ.",
+    "پیش از ادامه یک نمونه طراحی انتخاب کنید.",
+    "يرجى اختيار مرجع تصميم قبل المتابعة."
+  ],
+  "Please select at least one page for your website.": [
+    "د وېب‌پاڼې لپاره لږ تر لږه یوه پاڼه وټاکئ.",
+    "لطفاً دست‌کم یک صفحه برای وب‌سایت انتخاب کنید.",
+    "يرجى اختيار صفحة واحدة على الأقل للموقع."
+  ],
+  "Please select at least one feature or describe a special requirement.": [
+    "لږ تر لږه یوه ځانګړنه وټاکئ یا ځانګړې اړتیا بیان کړئ.",
+    "لطفاً دست‌کم یک امکان انتخاب کنید یا نیاز ویژه‌ای را توضیح دهید.",
+    "يرجى اختيار ميزة واحدة على الأقل أو وصف متطلب خاص."
+  ],
+  "Please choose a valid project type.": [
+    "د پروژې سم ډول وټاکئ.",
+    "لطفاً نوع معتبر پروژه را انتخاب کنید.",
+    "يرجى اختيار نوع مشروع صالح."
+  ],
+  "Please choose a design reference.": [
+    "د ډیزاین نمونه وټاکئ.",
+    "لطفاً نمونه طراحی را انتخاب کنید.",
+    "يرجى اختيار مرجع تصميم."
+  ],
+  "Please select at least one page.": [
+    "لږ تر لږه یوه پاڼه وټاکئ.",
+    "لطفاً دست‌کم یک صفحه انتخاب کنید.",
+    "يرجى اختيار صفحة واحدة على الأقل."
+  ],
+  "Please choose a quality level.": [
+    "د کیفیت کچه وټاکئ.",
+    "لطفاً سطح کیفیت را انتخاب کنید.",
+    "يرجى اختيار مستوى الجودة."
+  ],
+  "Sending…": [
+    "لېږل کېږي…",
+    "در حال ارسال…",
+    "جارٍ الإرسال…"
+  ],
+  "Sending your project brief securely…": [
+    "ستاسو د پروژې معلومات په خوندي ډول لېږل کېږي…",
+    "شرح پروژه شما به‌صورت امن ارسال می‌شود…",
+    "يتم إرسال تفاصيل مشروعك بشكل آمن…"
+  ]
+};
+  for (const [key, values] of Object.entries(rtlRows)) {
+    ['ps','fa','ar'].forEach((language,index) => {
+      if (!copy[language]) copy[language] = {};
+      copy[language][key] = values[index];
+    });
+  }
+  Object.assign(extraRows, {
+  "PROJECT": [
+    "PROJEKT",
+    "PROJET",
+    "PROYECTO",
+    "PROGETTO",
+    "PROJETO",
+    "PROJECT",
+    "PROJEKT",
+    "PROSJEKT",
+    "PROJEKT"
+  ],
+  "PAGES & CONTENT": [
+    "SEITEN & INHALTE",
+    "PAGES ET CONTENU",
+    "PÁGINAS Y CONTENIDO",
+    "PAGINE E CONTENUTI",
+    "PÁGINAS E CONTEÚDO",
+    "PAGINA'S EN INHOUD",
+    "SIDOR OCH INNEHÅLL",
+    "SIDER OG INNHOLD",
+    "SIDER OG INDHOLD"
+  ],
+  "QUALITY & FEATURES": [
+    "QUALITÄT & FUNKTIONEN",
+    "QUALITÉ ET FONCTIONNALITÉS",
+    "CALIDAD Y FUNCIONES",
+    "QUALITÀ E FUNZIONALITÀ",
+    "QUALIDADE E RECURSOS",
+    "KWALITEIT EN FUNCTIES",
+    "KVALITET OCH FUNKTIONER",
+    "KVALITET OG FUNKSJONER",
+    "KVALITET OG FUNKTIONER"
+  ],
+  "CLIENT DETAILS": [
+    "KUNDENDATEN",
+    "INFORMATIONS CLIENT",
+    "DATOS DEL CLIENTE",
+    "DATI CLIENTE",
+    "DADOS DO CLIENTE",
+    "KLANTGEGEVENS",
+    "KUNDUPPGIFTER",
+    "KUNDEOPPLYSNINGER",
+    "KUNDEOPLYSNINGER"
+  ],
+  "Website type": [
+    "Websitetyp",
+    "Type de site web",
+    "Tipo de sitio web",
+    "Tipo di sito web",
+    "Tipo de site",
+    "Websitetype",
+    "Webbplatstyp",
+    "Nettstedstype",
+    "Websitetype"
+  ],
+  "Design direction": [
+    "Designeinrichtung",
+    "Direction du design",
+    "Dirección de diseño",
+    "Direzione del design",
+    "Direção de design",
+    "Ontwerprichting",
+    "Designinriktning",
+    "Designretning",
+    "Designretning"
+  ],
+  "Reference": [
+    "Referenz",
+    "Référence",
+    "Referencia",
+    "Riferimento",
+    "Referência",
+    "Referentie",
+    "Referens",
+    "Referanse",
+    "Reference"
+  ],
+  "Pages": [
+    "Seiten",
+    "Pages",
+    "Páginas",
+    "Pagine",
+    "Páginas",
+    "Pagina's",
+    "Sidor",
+    "Sider",
+    "Sider"
+  ],
+  "Languages": [
+    "Sprachen",
+    "Langues",
+    "Idiomas",
+    "Lingue",
+    "Idiomas",
+    "Talen",
+    "Språk",
+    "Språk",
+    "Sprog"
+  ],
+  "Other requirements": [
+    "Weitere Anforderungen",
+    "Autres exigences",
+    "Otros requisitos",
+    "Altri requisiti",
+    "Outros requisitos",
+    "Andere vereisten",
+    "Övriga krav",
+    "Andre krav",
+    "Andre krav"
+  ],
+  "Name": [
+    "Name",
+    "Nom",
+    "Nombre",
+    "Nome",
+    "Nome",
+    "Naam",
+    "Namn",
+    "Navn",
+    "Navn"
+  ],
+  "Company": [
+    "Unternehmen",
+    "Entreprise",
+    "Empresa",
+    "Azienda",
+    "Empresa",
+    "Bedrijf",
+    "Företag",
+    "Bedrift",
+    "Virksomhed"
+  ],
+  "Email": [
+    "E-Mail",
+    "E-mail",
+    "Correo",
+    "Email",
+    "E-mail",
+    "E-mail",
+    "E-post",
+    "E-post",
+    "E-mail"
+  ],
+  "Phone": [
+    "Telefon",
+    "Téléphone",
+    "Teléfono",
+    "Telefono",
+    "Telefone",
+    "Telefoon",
+    "Telefon",
+    "Telefon",
+    "Telefon"
+  ],
+  "Country": [
+    "Land",
+    "Pays",
+    "País",
+    "Paese",
+    "País",
+    "Land",
+    "Land",
+    "Land",
+    "Land"
+  ],
+  "Contact method": [
+    "Kontaktmethode",
+    "Méthode de contact",
+    "Método de contacto",
+    "Metodo di contatto",
+    "Método de contacto",
+    "Contactmethode",
+    "Kontaktmetod",
+    "Kontaktmetode",
+    "Kontaktmetode"
+  ],
+  "Domain": [
+    "Domain",
+    "Domaine",
+    "Dominio",
+    "Dominio",
+    "Domínio",
+    "Domein",
+    "Domän",
+    "Domene",
+    "Domæne"
+  ],
+  "Business goals": [
+    "Geschäftsziele",
+    "Objectifs commerciaux",
+    "Objetivos comerciales",
+    "Obiettivi aziendali",
+    "Objetivos do negócio",
+    "Bedrijfsdoelen",
+    "Affärsmål",
+    "Forretningsmål",
+    "Forretningsmål"
+  ],
+  "Brand preferences": [
+    "Markenpräferenzen",
+    "Préférences de marque",
+    "Preferencias de marca",
+    "Preferenze del marchio",
+    "Preferências da marca",
+    "Merkvoorkeuren",
+    "Varumärkespreferenser",
+    "Merkevarepreferanser",
+    "Brandpræferencer"
+  ]
+});
   const extraLanguages = ["de","fr","es","it","pt","nl","sv","no","da"];
   for (const [key, values] of Object.entries(extraRows)) {
     extraLanguages.forEach((language, index) => {
