@@ -31,6 +31,24 @@ jobs:
           node --check website/global-platform.js
           node --check website/website-orders.js
           node --check website/website-orders-i18n.js
+          node --check website/app-orders.js
+          node --check website/app-orders-i18n.js
+          node --check functions/api/src/index.mjs
+      - name: Validate app development request flow
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('website/index.html','utf8');
+          const i18n = fs.readFileSync('website/app-orders-i18n.js','utf8');
+          const form = fs.readFileSync('website/app-orders.js','utf8');
+          const api = fs.readFileSync('functions/api/src/index.mjs','utf8');
+          const admin = fs.readFileSync('admin/src/App.tsx','utf8');
+          const languages = ['en','ps','fa','ar','de','fr','es','it','pt','nl','sv','no','da'];
+          for (const lang of languages) if (!i18n.includes(lang+':{')) throw new Error('Missing app request translation: '+lang);
+          for (const field of ['app_name','app_type','platforms','design_style','features','languages','backend','deadline','budget','name','email','phone','country','description','consent']) if (!html.includes('name="'+field+'"')) throw new Error('Missing app brief field: '+field);
+          if (!html.includes('id="app-development"') || !form.includes("API+'/app-orders'") || !api.includes("url.pathname === '/app-orders'") || !api.includes("url.pathname === '/admin/app-orders'") || !admin.includes("section==='app-orders'")) throw new Error('App request flow is not fully connected to the central admin inbox.');
+          console.log('Validated 13 language dictionaries, app brief fields, public submission and central admin routing.');
+          NODE
 
   deploy:
     if: github.event_name != 'pull_request'
