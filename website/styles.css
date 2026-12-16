@@ -1296,7 +1296,7 @@ html[data-content-direction="rtl"] .detail-thumbs{direction:rtl}
 @media(max-width:560px){.featured-product{margin:24px auto 30px}.featured-showcase{border-radius:16px}.featured-copy h2{font-size:34px}.footer-stats{gap:24px}.footer-bottom>div{gap:14px}}
 
 /* Independent public pages: only the selected page is visible. */
-.page-section{display:none!important;min-height:calc(100vh - 114px)}
+.page-section{display:block!important;min-height:calc(100vh - 114px)}
 .page-section.active-page{display:block!important}
 .site-header nav a[aria-current="page"]{color:var(--gold)}
 
