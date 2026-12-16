@@ -1,0 +1,52 @@
+name: Validate NYIL Global Platform page
+on:
+  push:
+    branches: [feature/nyil-global-platform-section]
+    paths:
+      - "website/global-platform.html"
+      - "website/global-platform.css"
+      - "website/global-platform.js"
+      - "website/index.html"
+      - ".github/workflows/validate-global-platform.yml"
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check JavaScript syntax
+        run: node --check website/global-platform.js
+      - name: Validate translations, page markup and form wiring
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const html = fs.readFileSync('website/global-platform.html','utf8');
+          const js = fs.readFileSync('website/global-platform.js','utf8');
+          const css = fs.readFileSync('website/global-platform.css','utf8');
+          const keys = [...new Set([...html.matchAll(/data-i18n="([^"]+)"/g)].map(m=>m[1]))];
+          const languages = ['en','ps','fa','ar','de','fr','es','it','pt','nl'];
+          const blocks = new Map();
+          for (const lang of languages) {
+            const marker = new RegExp('^    '+lang+': \\{','m');
+            const match = marker.exec(js);
+            if (!match) throw new Error('Missing language dictionary: '+lang);
+            const start = match.index;
+            const rest = js.slice(start+match[0].length);
+            const next = /^    (?:en|ps|fa|ar|de|fr|es|it|pt|nl): \{/m.exec(rest);
+            blocks.set(lang, js.slice(start, next ? start+match[0].length+next.index : js.length));
+          }
+          for (const [lang, block] of blocks) {
+            const missing = keys.filter(key=>!new RegExp('\\b'+key+':').test(block));
+            if (missing.length) throw new Error(lang+' missing translations: '+missing.join(', '));
+            if (!/moduleTitles:\[/.test(block) || !/moduleTexts:\[/.test(block) || !/placeholders:\[/.test(block)) throw new Error('Incomplete module or form translation: '+lang);
+          }
+          const ids = [...html.matchAll(/\\sid="([^"]+)"/g)].map(m=>m[1]);
+          const duplicates = ids.filter((id,i)=>ids.indexOf(id)!==i);
+          if (duplicates.length) throw new Error('Duplicate HTML IDs: '+[...new Set(duplicates)].join(', '));
+          if ((html.match(/data-module-title=/g)||[]).length!==10 || (html.match(/data-module-text=/g)||[]).length!==10) throw new Error('Expected ten translated module cards.');
+          if (!html.includes('id="globalInterestForm"') || !js.includes("API_BASE+'/inquiries'")) throw new Error('Registration form is not connected to the inquiry API.');
+          if (!css.includes('.module-grid') || !css.includes('@media(max-width:760px)')) throw new Error('Responsive module layout missing.');
+          console.log('Validated '+keys.length+' page translation keys across '+languages.length+' languages, 10 modules and the registration form.');
+          NODE
