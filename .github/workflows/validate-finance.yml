@@ -1,0 +1,156 @@
+name: Validate NYIL Finance Module
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "admin/src/Finance.tsx"
+      - "admin/src/finance.css"
+      - "admin/src/App.tsx"
+      - "functions/api/src/finance.mjs"
+      - "functions/api/src/index.mjs"
+      - "database/migrations/**"
+      - ".github/workflows/validate-finance.yml"
+  push:
+    branches: [main, feature/nyil-global-finance-module]
+    paths:
+      - "admin/src/Finance.tsx"
+      - "admin/src/finance.css"
+      - "admin/src/App.tsx"
+      - "functions/api/src/finance.mjs"
+      - "functions/api/src/index.mjs"
+      - "database/migrations/**"
+      - ".github/workflows/validate-finance.yml"
+
+jobs:
+  finance-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check API module syntax
+        run: |
+          node --check functions/api/src/finance.mjs
+          node --check functions/api/src/index.mjs
+      - name: Test finance calendar date validation
+        run: node --test functions/api/src/finance-date.test.mjs
+      - name: Verify finance route, authentication and database protections
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const api = fs.readFileSync('functions/api/src/finance.mjs','utf8');
+          const router = fs.readFileSync('functions/api/src/index.mjs','utf8');
+          const schema = fs.readFileSync('database/migrations/20261217_global_finance.sql','utf8');
+          const hardening = fs.readFileSync('database/migrations/20261218_finance_integrity.sql','utf8');
+          const reversals = fs.readFileSync('database/migrations/20261219_finance_reversals.sql','utf8');
+          const banking = fs.readFileSync('database/migrations/20261220_finance_banking.sql','utf8');
+          const opening = fs.readFileSync('database/migrations/20261221_finance_bank_opening.sql','utf8');
+          const periods = fs.readFileSync('database/migrations/20261222_finance_periods_budgets_fx.sql','utf8');
+          const invoices = fs.readFileSync('database/migrations/20261223_finance_receivables_payables.sql','utf8');
+          const expenses = fs.readFileSync('database/migrations/20261224_finance_expenses.sql','utf8');
+          const companies = fs.readFileSync('database/migrations/20261225_finance_companies.sql','utf8');
+          const companyGuards = fs.readFileSync('database/migrations/20261226_finance_company_guards.sql','utf8');
+          const taxes = fs.readFileSync('database/migrations/20261227_finance_invoice_taxes.sql','utf8');
+          const refunds = fs.readFileSync('database/migrations/20261228_finance_invoice_refunds.sql','utf8');
+          const creditNotes = fs.readFileSync('database/migrations/20261229_finance_credit_notes.sql','utf8');
+          const partialCreditNotes = fs.readFileSync('database/migrations/20261230_finance_partial_credit_notes.sql','utf8');
+          const admin = fs.readFileSync('admin/src/App.tsx','utf8');
+          const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
+          const required = [
+            [api, '/admin/finance/accounts', 'Finance account API'],
+            [api, '/ledger', 'General ledger drill-down API'],
+            [api, 'base_currency', 'Base currency statement conversion'],
+            [api, '/admin/finance/companies', 'Finance company API'],
+            [api, 'nyil_create_finance_company', 'Company bootstrap API'],
+            [api, '/admin/finance/journals', 'Finance journal API'],
+            [api, '/reverse', 'Journal reversal API'],
+            [api, '/admin/finance/bank-accounts', 'Bank account API'],
+            [api, '/admin/finance/bank-transactions', 'Bank statement API'],
+            [api, 'nyil_match_bank_transaction', 'Bank reconciliation API'],
+            [api, '/admin/finance/fiscal-periods', 'Fiscal period API'],
+            [api, 'close-checklist', 'Fiscal period close checklist API'],
+            [api, '/admin/finance/budgets', 'Budget API'],
+            [api, '/admin/finance/exchange-rates', 'Exchange rate API'],
+            [api, '/admin/finance/invoices', 'Receivables and payables API'],
+            [api, '/admin/finance/invoice-refunds', 'Invoice refund list API'],
+            [api, '/admin/finance/credit-notes', 'Invoice credit note list API'],
+            [api, '/admin/finance/audit-log', 'Finance audit log API'],
+            [api, 'nyil_record_finance_invoice_refund', 'Invoice refund posting API'],
+            [api, 'nyil_create_finance_credit_note', 'Invoice credit note posting API'],
+            [api, '/admin/finance/tax-codes', 'Tax code API'],
+            [api, '/admin/finance/expenses', 'Expense voucher API'],
+            [api, 'nyil_create_finance_expense', 'Expense posting API'],
+            [api, 'nyil_record_finance_invoice_payment', 'Invoice payment allocation API'],
+            [api, '/admin/finance/reports', 'Finance reports API'],
+            [api, '/admin/finance/reports/statements', 'Financial statements API'],
+            [api, '/admin/finance/reports/tax', 'Tax summary report API'],
+            [api, 'cash_flow_statement', 'Cash flow statement API'],
+            [api, "a.code IN ('1200','2000')", 'Receivables/payables cash-flow classification'],
+            [router, 'handleFinanceRoute', 'Finance router integration'],
+            [router, 'const email = await admin(request)', 'Admin authentication gate'],
+            [admin, "import Finance from './Finance'", 'Finance dashboard import'],
+            [admin, "section==='finance'&&<Finance", 'Finance dashboard route'],
+            [ui, 'request(\'/admin/finance/accounts\')', 'Finance dashboard API client'],
+            [schema, 'nyil_create_finance_journal', 'Atomic journal function'],
+            [hardening, 'DEFERRABLE INITIALLY DEFERRED', 'Deferred journal balance validation'],
+            [hardening, 'Posted journals are immutable', 'Posted journal immutability'],
+            [hardening, 'create a reversing journal instead', 'Reversal accounting policy'],
+            [reversals, 'nyil_reverse_finance_journal', 'Database reversal function'],
+            [reversals, 'source_journal_id uuid NOT NULL UNIQUE', 'One reversal per source journal'],
+            [banking, 'finance_bank_accounts', 'Bank ledger schema'],
+            [banking, 'nyil_match_bank_transaction', 'Bank reconciliation integrity function'],
+            [opening, 'nyil_create_finance_bank_account', 'Bank opening balance journal function'],
+            [periods, 'finance_fiscal_periods', 'Fiscal period schema'],
+            [periods, 'nyil_finance_require_open_period', 'Open fiscal period enforcement'],
+            [periods, 'finance_budgets', 'Budget schema'],
+            [periods, 'finance_exchange_rates', 'Effective-dated FX rate schema'],
+            [invoices, 'finance_invoices', 'Invoice schema'],
+            [invoices, 'nyil_create_finance_invoice', 'Invoice posting function'],
+            [invoices, 'nyil_record_finance_invoice_payment', 'Invoice payment posting function'],
+            [invoices, 'Issued invoice details are immutable', 'Invoice immutability'],
+            [expenses, 'finance_expenses', 'Expense voucher schema'],
+            [expenses, 'nyil_create_finance_expense', 'Expense posting function'],
+            [expenses, 'Posted expense vouchers are immutable', 'Expense voucher immutability'],
+            [companies, 'finance_companies', 'Company master schema'],
+            [companies, 'nyil_create_finance_company', 'Company bootstrap function'],
+            [taxes, 'finance_tax_codes', 'Company tax code schema'],
+            [taxes, 'nyil_create_finance_invoice', 'Tax-aware invoice posting function'],
+            [taxes, 'v_tax_amount:=round(v_subtotal*v_tax_rate/100,4)', 'Invoice tax calculation'],
+            [refunds, 'finance_invoice_refunds', 'Invoice refund schema'],
+            [refunds, 'nyil_record_finance_invoice_refund', 'Invoice refund posting function'],
+            [refunds, 'Refund exceeds the unrefunded payment amount', 'Refund limit enforcement'],
+            [creditNotes, 'finance_invoice_credit_notes', 'Invoice credit note schema'],
+            [partialCreditNotes, 'v_noncontrol_count', 'Partial credit note allocation'],
+            [partialCreditNotes, 'Credit note exceeds the unpaid invoice balance', 'Partial credit note balance guard'],
+            [creditNotes, 'nyil_create_finance_credit_note', 'Invoice credit note posting function'],
+            [creditNotes, 'Full credit note is only available for an unpaid invoice', 'Credit note eligibility guard'],
+            [partialCreditNotes, 'v_noncontrol_count', 'Credit note journal allocation'],
+            [companyGuards, 'finance_journals_company_fk', 'Company referential integrity'],
+            [companyGuards, 'nyil_finance_require_active_company', 'Active company guard'],
+            [ui, 'openLedger', 'General ledger drill-down UI'],
+            [ui, 'cashFlowStatement', 'Cash flow statement UI'],
+            [ui, 'createTaxCode', 'Tax code management UI'],
+            [ui, 'taxSummary', 'Tax summary report UI'],
+            [ui, 'recordRefund', 'Invoice refund UI'],
+            [ui, 'createCreditNote', 'Invoice credit note UI'],
+            [ui, 'auditEvents', 'Finance audit review UI'],
+            [ui, 'exportCsv', 'Finance CSV export'],
+            [ui, 'printStatements', 'Finance print support'],
+            [ui, 'loadCloseChecklist', 'Fiscal period close checklist UI'],
+            [ui, 'tax_code_id', 'Invoice tax selector'],
+            [ui, "['overview','companies','accounts','bank','invoices','taxes','expenses','periods','budgets','rates','statements','journals','reports','audit']", 'Finance module navigation'],
+          ];
+          for (const [source, token, label] of required) {
+            if (!source.includes(token)) throw new Error(label + ' is missing');
+          }
+          if (!api.includes('function isIsoDate(value)') || !api.includes('date.toISOString().slice(0,10)===value')) throw new Error('Calendar date validation is missing');
+          if (!api.includes("FILTER (WHERE j.status='posted')")) throw new Error('Reports must exclude non-posted journal lines');
+          console.log('Finance API, company controls, journals, bank reconciliation, periods, budgets, FX, invoices, expenses, statements and cash-flow checks passed.');
+          NODE
+      - name: Build and type-check admin dashboard
+        working-directory: admin
+        run: |
+          npm install --no-audit --no-fund
+          npm run build

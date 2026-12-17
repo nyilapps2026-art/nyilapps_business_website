@@ -2,6 +2,7 @@ import { neon } from '@neondatabase/serverless'
 import { createRemoteJWKSet, jwtVerify } from 'jose'
 import { S3Client, PutObjectCommand } from '@aws-sdk/client-s3'
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
+import { handleFinanceRoute } from './finance.mjs'
 
 const ADMIN_USER_ID = '128df7a2-7990-4ed2-91a0-2adb61621b65'
 const ADMIN_EMAIL = 'nyilapps2026@gmail.com'
@@ -150,6 +151,8 @@ export default {
       if (url.pathname.startsWith('/admin/')) {
         const email = await admin(request)
         if (!email) return response({error:'Unauthorized'}, 401, origin)
+        const financeResponse = await handleFinanceRoute({request,url,sql,email,origin,response,safeText})
+        if (financeResponse) return financeResponse
         if (request.method === 'GET' && url.pathname === '/admin/content') {
           const rows = await sql`SELECT page_key, content, published, updated_at FROM public.site_content ORDER BY page_key ASC`
           return response({pages:rows}, 200, origin)
