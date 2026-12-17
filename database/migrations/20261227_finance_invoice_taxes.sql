@@ -18,10 +18,10 @@ ALTER TABLE public.finance_invoices
  ADD COLUMN IF NOT EXISTS tax_rate numeric(9,6) NOT NULL DEFAULT 0 CHECK(tax_rate>=0 AND tax_rate<=100),
  ADD COLUMN IF NOT EXISTS tax_amount numeric(20,4) NOT NULL DEFAULT 0 CHECK(tax_amount>=0);
 INSERT INTO public.finance_accounts(company_code,code,name,account_type)
-SELECT company_code,'2100','Sales tax payable','liability' FROM public.finance_companies
+SELECT company_code,'2100','Sales tax payable','liability' FROM public.finance_companies WHERE is_active=true
 ON CONFLICT(company_code,code) DO NOTHING;
 INSERT INTO public.finance_accounts(company_code,code,name,account_type)
-SELECT company_code,'1300','Input tax recoverable','asset' FROM public.finance_companies
+SELECT company_code,'1300','Input tax recoverable','asset' FROM public.finance_companies WHERE is_active=true
 ON CONFLICT(company_code,code) DO NOTHING;
 
 CREATE OR REPLACE FUNCTION public.nyil_finance_validate_tax_code()
