@@ -175,7 +175,22 @@ BEGIN
  UPDATE public.finance_invoices SET status='issued' WHERE id=v_id;
 
  INSERT INTO public.admin_audit_log(admin_email,action,details)
- VALUES(p_actor,'finance.invoice.create',jsonb_build_object('invoice_id',v_id,'direction',v_direction,'invoice_number',v_number,'total',v_subtotal,'currency',v_currency));
+ VALUES(p_actor,'finance.invoice.create',jsonb_build_object('invoice_id',v_id,'direction',v_direction,'invoice_number',v_number,'subtotal',v_subtotal,'tax_amount',v_tax_amount,'total',v_invoice_total,'currency',v_currency));
  RETURN v_id;
 END;
 $$;
+
+CREATE OR REPLACE FUNCTION public.nyil_finance_seed_tax_accounts()
+RETURNS trigger LANGUAGE plpgsql AS $$
+BEGIN
+ INSERT INTO public.finance_accounts(company_code,code,name,account_type) VALUES
+  (NEW.company_code,'2100','Sales tax payable','liability'),
+  (NEW.company_code,'1300','Input tax recoverable','asset')
+ ON CONFLICT(company_code,code) DO NOTHING;
+ RETURN NEW;
+END;
+$$;
+DROP TRIGGER IF EXISTS finance_company_seed_tax_accounts ON public.finance_companies;
+CREATE TRIGGER finance_company_seed_tax_accounts
+AFTER INSERT ON public.finance_companies
+FOR EACH ROW EXECUTE FUNCTION public.nyil_finance_seed_tax_accounts();
