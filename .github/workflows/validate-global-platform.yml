@@ -1,7 +1,7 @@
 name: Validate NYIL Global Platform page
 on:
   push:
-    branches: [main, feature/nyil-global-platform-admin-content]
+    branches: [main, feature/nyil-global-platform-admin-content, feat/product-section-see-more-links]
     paths:
       - "website/global-platform.html"
       - "website/global-platform.css"
