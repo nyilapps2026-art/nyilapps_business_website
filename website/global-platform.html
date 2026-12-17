@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/global-platform.css?v=20261217-1">
-  <script defer src="/global-platform.js?v=20261217-1"></script>
+  <link rel="stylesheet" href="/global-platform.css?v=20261217-2">
+  <script defer src="/global-platform.js?v=20261217-2"></script>
 </head>
 <body>
   <div class="topline"><span class="live-dot"></span><span data-i18n="topline">A unified digital foundation for global operations</span></div>
@@ -112,8 +112,27 @@
     <section class="access-section section-wrap">
       <div class="section-heading"><div><p class="eyebrow" data-i18n="accessEyebrow">ACCESS WHERE YOU WORK</p><h2 data-i18n="accessTitle">Web access, with a Windows desktop direction.</h2></div><p data-i18n="accessText">The platform is planned around a responsive web experience and a Windows installer edition, with shared organization data and controlled user access.</p></div>
       <div class="access-grid">
-        <article class="access-card"><div class="access-visual access-photo web-visual"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=88" alt="Business analytics dashboard displayed on a laptop" loading="lazy"><span class="access-photo-label" data-i18n="webPhotoLabel">BROWSER-BASED WORKSPACE</span></div><h3 data-i18n="webTitle">Web platform</h3><p data-i18n="webText">Access the organization workspace through a modern browser on supported devices.</p><span class="tag" data-i18n="webTag">WEB EXPERIENCE</span></article>
-        <article class="access-card"><div class="access-visual access-photo desktop-visual"><img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1400&q=88" alt="Desktop computer setup for a Windows application workspace" loading="lazy"><span class="access-photo-label" data-i18n="desktopPhotoLabel">WINDOWS DESKTOP EDITION</span></div><h3 data-i18n="desktopTitle">Windows installer</h3><p data-i18n="desktopText">A planned desktop edition for teams that prefer an installed Windows application.</p><span class="tag" data-i18n="desktopTag">PLANNED EDITION</span></article>
+        <article class="access-card">
+          <div class="access-visual platform-preview web-preview" role="img" aria-label="Illustrative preview of the NYIL Global Platform web dashboard">
+            <div class="preview-browser"><div class="preview-browser-bar"><span></span><span></span><span></span><b>app.nyil.global</b><i>↗</i></div>
+              <div class="preview-workspace"><aside class="preview-sidebar"><strong>NYIL</strong><span class="active"></span><span></span><span></span><span></span><span></span></aside>
+                <div class="preview-main"><div class="preview-topline"><b>Overview</b><span>● Administrator</span></div><div class="preview-welcome"><b>Good morning</b><small>Organization workspace</small></div>
+                  <div class="preview-kpis"><span><i>Companies</i><b>08</b><em>↗ Active</em></span><span><i>Operations</i><b>124</b><em>↗ Tracked</em></span><span><i>Reports</i><b>32</b><em>↗ Updated</em></span></div>
+                  <div class="preview-chart"><div><b>Business activity</b><small>Monthly overview</small></div><svg viewBox="0 0 360 74" aria-hidden="true"><path d="M0 60 C32 53 42 27 76 38 S122 55 153 29 S201 42 235 19 S287 35 320 9 S345 15 360 3" fill="none" stroke="#d9b65d" stroke-width="3"/><path d="M0 60 C32 53 42 27 76 38 S122 55 153 29 S201 42 235 19 S287 35 320 9 S345 15 360 3 L360 74 L0 74Z" fill="#d9b65d" opacity=".12"/></svg></div>
+                </div>
+              </div>
+            </div><span class="access-photo-label" data-i18n="webPhotoLabel">BROWSER-BASED WORKSPACE</span>
+          </div>
+          <h3 data-i18n="webTitle">Web platform</h3><p data-i18n="webText">Access the organization workspace through a modern browser on supported devices.</p><span class="tag" data-i18n="webTag">WEB EXPERIENCE</span>
+        </article>
+        <article class="access-card">
+          <div class="access-visual platform-preview windows-preview" role="img" aria-label="Illustrative preview of a Windows installer for NYIL Global Platform">
+            <div class="windows-frame"><div class="windows-titlebar"><span class="windows-appmark">N</span><b>NYIL Global Platform Setup</b><span>— □ ×</span></div>
+              <div class="windows-installer"><div class="installer-brand"><span class="installer-logo">N</span><b>NYIL<small>GLOBAL PLATFORM</small></b></div><div class="installer-copy"><strong>Install NYIL Global Platform</strong><p>Connect your organization in one workspace.</p><div class="installer-progress"><i></i><i></i><i></i></div><small>Ready to install</small></div><div class="installer-actions"><span>Back</span><b>Install</b></div></div>
+            </div><span class="access-photo-label" data-i18n="desktopPhotoLabel">WINDOWS DESKTOP EDITION</span>
+          </div>
+          <h3 data-i18n="desktopTitle">Windows installer</h3><p data-i18n="desktopText">A planned desktop edition for teams that prefer an installed Windows application.</p><span class="tag" data-i18n="desktopTag">PLANNED EDITION</span>
+        </article>
       </div>
     </section>
 
@@ -162,7 +181,7 @@
   </main>
   <div class="gp-dialog-backdrop" id="globalLanguageDialog" role="dialog" aria-modal="true" aria-labelledby="globalLanguageTitle" hidden>
     <section class="gp-language-panel">
-      <div class="gp-dialog-head"><div><span class="eyebrow" data-i18n="languageDialogEyebrow">PERSONALIZE YOUR EXPERIENCE</span><h2 id="globalLanguageTitle" data-i18n="languageDialogTitle">Choose your language</h2><p data-i18n="languageDialogText">Select your preferred language for the NYIL Global Platform.</p></div><button class="gp-dialog-close" id="globalLanguageClose" type="button" aria-label="Close language dialog">×</button></div>
+      <div class="gp-dialog-head"><div><span class="eyebrow" data-i18n="languageDialogEyebrow">PERSONALIZE YOUR EXPERIENCE</span><h2 id="globalLanguageTitle" data-i18n="languageDialogTitle">Choose your language</h2><p data-i18n="languageDialogText">Select your preferred language for the NYIL Global Platform.</p><span class="gp-language-count" data-i18n="languageDialogCount">10 available languages · Choose one to continue</span></div><button class="gp-dialog-close" id="globalLanguageClose" type="button" aria-label="Close language dialog">×</button></div>
       <div class="gp-language-grid" id="globalLanguageOptions">
         <button type="button" data-language="en"><span class="gp-language-native">English</span><span class="gp-language-english">English</span><span class="gp-language-check">✓</span></button>
         <button type="button" data-language="ps"><span class="gp-language-native">پښتو</span><span class="gp-language-english">Pashto</span><span class="gp-language-check">✓</span></button>
