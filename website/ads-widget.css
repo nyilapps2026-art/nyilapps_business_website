@@ -4,7 +4,7 @@
 .nyil-ad-frame:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#8f6b24 0%,#f9e6a0 24%,#c79a37 52%,#fff0b5 76%,#9b7428 100%);box-shadow:0 2px 12px #e0bd67aa,0 5px 18px #0009;pointer-events:none}
 .nyil-ad-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none;pointer-events:none;transition:opacity .35s ease}
 @keyframes nyilAdReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:640px){.nyil-ad-carousel{width:calc(100% - 24px);max-width:420px;margin:12px auto 16px}.nyil-ad-frame{min-height:0;max-height:none;aspect-ratio:1/1;border-radius:10px}.nyil-ad-frame:after{height:3px}.nyil-ad-shell{border-radius:10px}}
+@media(max-width:640px){.nyil-ad-carousel{width:calc(100% - 32px);max-width:410px;margin:12px auto 16px}.nyil-ad-frame{min-height:0;max-height:none;aspect-ratio:1/1;border-radius:10px}.nyil-ad-frame:after{height:3px}.nyil-ad-shell{border-radius:10px}}
 @media(prefers-reduced-motion:reduce){.nyil-ad-carousel{animation:none}.nyil-ad-image{transition:none}}
 /* Elegant rotating calendar identity in the website header */
 .nyil-calendar-slot{display:block;flex:0 0 120px;width:120px;min-width:120px;max-width:120px;align-self:center}
