@@ -36,6 +36,9 @@ jobs:
           node --check website/knowledge-center.js
           test -s website/knowledge-center.html
           test -s website/knowledge-center.css
+          test -s website/sitemap.xml
+          test -s website/robots.txt
+          test -s database/migrations/20261217_knowledge_article_views.sql
           node --check functions/api/src/index.mjs
       - name: Validate app development request flow
         run: |
