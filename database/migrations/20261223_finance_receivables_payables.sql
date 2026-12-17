@@ -154,8 +154,6 @@ BEGIN
    RAISE EXCEPTION 'Invoice line must use an active matching revenue/expense account from the same company';
   END IF;
   v_subtotal:=v_subtotal+v_total;
-  INSERT INTO public.finance_invoice_lines(invoice_id,account_id,description,quantity,unit_price,line_total)
-  VALUES(v_id,v_account,v_description,v_qty,v_price,v_total);
   v_journal_lines:=v_journal_lines||jsonb_build_array(jsonb_build_object(
     'account_id',v_account,'description',v_description,
     'debit',CASE WHEN v_direction='payable' THEN v_total ELSE 0 END,
@@ -181,7 +179,20 @@ BEGIN
  ),p_actor);
 
  INSERT INTO public.finance_invoices(id,company_code,direction,invoice_number,contact_name,issue_date,due_date,currency,subtotal,total_amount,journal_id,created_by,status)
- VALUES(v_id,v_company,v_direction,v_number,v_contact,v_issue,v_due,v_currency,v_subtotal,v_subtotal,v_journal_id,p_actor,'issued');
+ VALUES(v_id,v_company,v_direction,v_number,v_contact,v_issue,v_due,v_currency,v_subtotal,v_subtotal,v_journal_id,p_actor,'draft');
+
+ FOR v_item IN SELECT value FROM jsonb_array_elements(v_lines)
+ LOOP
+  v_account:=(v_item->>'account_id')::uuid;
+  v_qty:=COALESCE(NULLIF(v_item->>'quantity','')::numeric,1);
+  v_price:=COALESCE(NULLIF(v_item->>'unit_price','')::numeric,0);
+  v_total:=round(v_qty*v_price,4);
+  v_description:=trim(COALESCE(v_item->>'description',''));
+  INSERT INTO public.finance_invoice_lines(invoice_id,account_id,description,quantity,unit_price,line_total)
+  VALUES(v_id,v_account,v_description,v_qty,v_price,v_total);
+ END LOOP;
+
+ UPDATE public.finance_invoices SET status='issued' WHERE id=v_id;
 
  INSERT INTO public.admin_audit_log(admin_email,action,details)
  VALUES(p_actor,'finance.invoice.create',jsonb_build_object('invoice_id',v_id,'direction',v_direction,'invoice_number',v_number,'total',v_subtotal,'currency',v_currency));
