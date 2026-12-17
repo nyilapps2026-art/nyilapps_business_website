@@ -47,6 +47,7 @@ jobs:
           const opening = fs.readFileSync('database/migrations/20261221_finance_bank_opening.sql','utf8');
           const periods = fs.readFileSync('database/migrations/20261222_finance_periods_budgets_fx.sql','utf8');
           const invoices = fs.readFileSync('database/migrations/20261223_finance_receivables_payables.sql','utf8');
+          const expenses = fs.readFileSync('database/migrations/20261224_finance_expenses.sql','utf8');
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
           const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
           const required = [
@@ -60,6 +61,8 @@ jobs:
             [api, '/admin/finance/budgets', 'Budget API'],
             [api, '/admin/finance/exchange-rates', 'Exchange rate API'],
             [api, '/admin/finance/invoices', 'Receivables and payables API'],
+            [api, '/admin/finance/expenses', 'Expense voucher API'],
+            [api, 'nyil_create_finance_expense', 'Expense posting API'],
             [api, 'nyil_record_finance_invoice_payment', 'Invoice payment allocation API'],
             [api, '/admin/finance/reports', 'Finance reports API'],
             [router, 'handleFinanceRoute', 'Finance router integration'],
@@ -84,7 +87,10 @@ jobs:
             [invoices, 'nyil_create_finance_invoice', 'Invoice posting function'],
             [invoices, 'nyil_record_finance_invoice_payment', 'Invoice payment posting function'],
             [invoices, 'Issued invoice details are immutable', 'Invoice immutability'],
-            [ui, "['overview','accounts','bank','invoices','periods','budgets','rates','journals','reports']", 'Finance module navigation'],
+            [expenses, 'finance_expenses', 'Expense voucher schema'],
+            [expenses, 'nyil_create_finance_expense', 'Expense posting function'],
+            [expenses, 'Posted expense vouchers are immutable', 'Expense voucher immutability'],
+            [ui, "['overview','accounts','bank','invoices','expenses','periods','budgets','rates','journals','reports']", 'Finance module navigation'],
           ];
           for (const [source, token, label] of required) {
             if (!source.includes(token)) throw new Error(label + ' is missing');
