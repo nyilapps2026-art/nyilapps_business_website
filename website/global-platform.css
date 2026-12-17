@@ -128,3 +128,12 @@ body.gp-dialog-open{overflow:hidden}
 .gp-lightbox-count{bottom:9px}
 .overview-gallery-item:focus-visible,.gp-lightbox button:focus-visible,.gp-language-grid button:focus-visible{outline:2px solid var(--gp-gold);outline-offset:3px}
 @media(max-width:620px){.access-visual.platform-preview{height:210px;min-height:210px;padding:12px}.preview-workspace{min-height:145px}.windows-installer{min-height:145px;padding:12px}.installer-brand{width:85px;font-size:10px}.gp-language-grid button{min-height:68px}.gp-lightbox{grid-template-columns:34px minmax(0,1fr) 34px;padding:56px 6px 28px;gap:3px}.gp-lightbox figure{max-height:calc(100vh - 100px)}.gp-lightbox figure img{max-width:98vw;max-height:calc(100vh - 125px)}}
+
+/* Mobile navigation: keep the header usable on narrow screens */
+.mobile-menu-toggle{display:none;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:42px;height:42px;padding:9px;border:1px solid #d9b65d66;border-radius:8px;background:#10284b;color:var(--gp-cream);cursor:pointer;flex-shrink:0}
+.mobile-menu-toggle span{display:block;width:19px;height:2px;border-radius:2px;background:var(--gp-gold);transition:transform .2s,opacity .2s}
+.mobile-menu-toggle[aria-expanded="true"] span:first-child{transform:translateY(7px) rotate(45deg)}
+.mobile-menu-toggle[aria-expanded="true"] span:nth-child(2){opacity:0}
+.mobile-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
+@media(max-width:900px){.gp-header{height:72px;gap:12px;padding:0 20px}.mobile-menu-toggle{display:flex}.gp-header nav{display:none;position:absolute;top:100%;inset-inline:12px;z-index:30;align-items:stretch;flex-direction:column;gap:0;margin:0;padding:9px;border:1px solid #d9b65d66;border-radius:12px;background:#0b1e3d;box-shadow:0 18px 45px #0008}.gp-header nav.is-open{display:flex}.gp-header nav a{padding:13px 14px;border-radius:7px;font-size:12px}.gp-header nav a:hover{background:#ffffff0c}.gp-header nav .nav-cta{margin-top:5px;text-align:center}.language-control{margin-inline-start:auto}}
+@media(max-width:480px){.gp-header{padding:0 14px}.brand{font-size:16px;gap:8px}.brand img{width:32px;height:32px}.brand small{font-size:6px;letter-spacing:.16em}.language-trigger{padding:8px 9px;font-size:10px}.language-trigger-icon{display:none}}
