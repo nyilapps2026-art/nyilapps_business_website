@@ -1,4 +1,4 @@
-.nyil-ad-carousel{width:min(820px,calc(100% - 40px));margin:16px auto 22px;position:relative;z-index:2;animation:nyilAdReveal .55s ease both}
+.nyil-ad-carousel{width:min(790px,calc(100% - 40px));margin:16px auto 22px;position:relative;z-index:2;animation:nyilAdReveal .55s ease both}
 .nyil-ad-shell{overflow:visible;border:0;border-radius:18px;background:transparent;box-shadow:0 20px 34px -17px #000a,0 9px 18px -12px #0008;position:relative}
 .nyil-ad-frame{position:relative;display:block;width:100%;aspect-ratio:1/1;min-height:0;max-height:none;overflow:hidden;border-radius:14px;background:#08172e;isolation:isolate}
 .nyil-ad-frame:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#8f6b24 0%,#f9e6a0 24%,#c79a37 52%,#fff0b5 76%,#9b7428 100%);box-shadow:0 2px 12px #e0bd67aa,0 5px 18px #0009;pointer-events:none}
@@ -7,19 +7,19 @@
 @media(max-width:640px){.nyil-ad-carousel{width:calc(100% - 24px);max-width:420px;margin:12px auto 16px}.nyil-ad-frame{min-height:0;max-height:none;aspect-ratio:1/1;border-radius:10px}.nyil-ad-frame:after{height:3px}.nyil-ad-shell{border-radius:10px}}
 @media(prefers-reduced-motion:reduce){.nyil-ad-carousel{animation:none}.nyil-ad-image{transition:none}}
 /* Elegant rotating calendar identity in the website header */
-.nyil-calendar-brand{min-width:clamp(150px,17vw,218px);max-width:240px;min-height:48px;justify-content:center;text-decoration:none}
+.nyil-calendar-slot{display:block;flex:0 0 120px;width:120px;min-width:120px;max-width:120px;align-self:center}
 .nyil-calendar-card{position:relative;display:grid;grid-template-columns:1fr;justify-items:center;gap:2px;width:100%;padding:7px 13px 8px;border:1px solid #d9b65d66;border-radius:12px;background:linear-gradient(135deg,rgba(18,43,76,.96),rgba(7,22,47,.9));box-shadow:0 7px 20px #0003,inset 0 1px #fff1;overflow:hidden;text-align:center;line-height:1.15}
 .nyil-calendar-card:before{content:"";position:absolute;inset:0 auto 0 0;width:3px;background:linear-gradient(180deg,#fff0b5,#c99b3d,#8d6822)}
 .nyil-calendar-name{color:#e8c875;font-size:8px;font-weight:850;letter-spacing:.18em}
-.nyil-calendar-weekday{color:#f7f3e8;font-size:12px;font-weight:750;white-space:nowrap}
-.nyil-calendar-date{color:#c9d7eb;font-size:10px;font-weight:550;white-space:nowrap}
+.nyil-calendar-weekday{color:#f7f3e8;font-size:10px;font-weight:750;white-space:nowrap}
+.nyil-calendar-date{color:#c9d7eb;font-size:8px;font-weight:550;white-space:nowrap}
 .nyil-calendar-card.is-visible{animation:nyilCalendarIn .48s cubic-bezier(.2,.75,.25,1) both}
 @keyframes nyilCalendarIn{from{opacity:0;transform:translateY(5px) scale(.985)}to{opacity:1;transform:translateY(0) scale(1)}}
 :root[data-theme="light"] .nyil-calendar-card{background:linear-gradient(135deg,#fff,#edf2f8);box-shadow:0 7px 20px #23344a18,inset 0 1px #fff}
 :root[data-theme="light"] .nyil-calendar-weekday{color:#17243a}
 :root[data-theme="light"] .nyil-calendar-date{color:#4c5a70}
-@media(max-width:900px){.nyil-calendar-brand{min-width:140px;max-width:185px}}
-@media(max-width:640px){.nyil-calendar-brand{min-width:116px;max-width:148px;min-height:42px}.nyil-calendar-card{padding:5px 8px 6px;border-radius:9px;gap:2px}.nyil-calendar-name{font-size:7px;letter-spacing:.12em}.nyil-calendar-weekday{font-size:10px}.nyil-calendar-date{font-size:9px}}
+@media(max-width:1100px){.nyil-calendar-slot{display:none}}
+@media(max-width:640px){.nyil-calendar-card{padding:5px 8px 6px;border-radius:9px;gap:2px}.nyil-calendar-name{font-size:7px;letter-spacing:.12em}.nyil-calendar-weekday{font-size:10px}.nyil-calendar-date{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.nyil-calendar-card.is-visible{animation:none}}
 
 /* Matching slow golden light sweep on the rotating calendar/date card */
