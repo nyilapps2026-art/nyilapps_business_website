@@ -56,7 +56,6 @@ jobs:
           const refunds = fs.readFileSync('database/migrations/20261228_finance_invoice_refunds.sql','utf8');
           const creditNotes = fs.readFileSync('database/migrations/20261229_finance_credit_notes.sql','utf8');
           const partialCreditNotes = fs.readFileSync('database/migrations/20261230_finance_partial_credit_notes.sql','utf8');
-          const partialCreditNotes = fs.readFileSync('database/migrations/20261230_finance_partial_credit_notes.sql','utf8');
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
           const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
           const required = [
@@ -121,7 +120,6 @@ jobs:
             [partialCreditNotes, 'Credit note exceeds the unpaid invoice balance', 'Partial credit note balance guard'],
             [creditNotes, 'nyil_create_finance_credit_note', 'Invoice credit note posting function'],
             [creditNotes, 'Full credit note is only available for an unpaid invoice', 'Credit note eligibility guard'],
-            [partialCreditNotes, 'Credit note exceeds the unpaid invoice balance', 'Partial credit note balance guard'],
             [partialCreditNotes, 'v_noncontrol_count', 'Credit note journal allocation'],
             [companyGuards, 'finance_journals_company_fk', 'Company referential integrity'],
             [companyGuards, 'nyil_finance_require_active_company', 'Active company guard'],
@@ -133,7 +131,7 @@ jobs:
             [ui, 'createCreditNote', 'Invoice credit note UI'],
             [ui, 'auditEvents', 'Finance audit review UI'],
             [ui, 'tax_code_id', 'Invoice tax selector'],
-            [ui, "['overview','companies','accounts','bank','invoices','taxes','expenses','periods','budgets','rates','statements','journals','reports']", 'Finance module navigation'],
+            [ui, "['overview','companies','accounts','bank','invoices','taxes','expenses','periods','budgets','rates','statements','journals','reports','audit']", 'Finance module navigation'],
           ];
           for (const [source, token, label] of required) {
             if (!source.includes(token)) throw new Error(label + ' is missing');
