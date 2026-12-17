@@ -144,15 +144,26 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   const [row]=await sql`SELECT * FROM public.finance_expenses WHERE id=${created.id}`;
   return response({expense:row},201,origin);
  }
+ if(request.method==='GET'&&path==='/admin/finance/tax-codes'){
+  const rows=await sql`SELECT t.id,t.company_code,t.tax_code,t.name,t.jurisdiction,t.direction,t.rate_percent,t.tax_account_id,a.code AS account_code,a.name AS account_name,t.is_active FROM public.finance_tax_codes t JOIN public.finance_accounts a ON a.id=t.tax_account_id ORDER BY t.company_code,t.direction,t.tax_code`;
+  return response({tax_codes:rows},200,origin);
+ }
+ if(request.method==='POST'&&path==='/admin/finance/tax-codes'){
+  const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),code=safeText(b.tax_code,32).toUpperCase(),name=safeText(b.name,120),jurisdiction=safeText(b.jurisdiction,120),direction=safeText(b.direction,16),account=String(b.tax_account_id||''),rate=Number(b.rate_percent);
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!code||!name||!['receivable','payable'].includes(direction)||!/^[0-9a-f-]{36}$/i.test(account)||!Number.isFinite(rate)||rate<0||rate>100)return response({error:'Invalid tax code details.'},400,origin);
+  const [row]=await sql`INSERT INTO public.finance_tax_codes(company_code,tax_code,name,jurisdiction,direction,rate_percent,tax_account_id,created_by) VALUES(${company},${code},${name},${jurisdiction},${direction},${rate},${account},${email}) RETURNING *`;
+  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.tax_code.create',${JSON.stringify({tax_code_id:row.id,company_code:company,direction,rate_percent:rate})}::jsonb)`;
+  return response({tax_code:row},201,origin);
+ }
  if(request.method==='GET'&&path==='/admin/finance/invoices'){
-  const rows=await sql`SELECT i.id,i.company_code,i.direction,i.invoice_number,i.contact_name,i.issue_date,i.due_date,i.currency,i.subtotal,i.total_amount,i.paid_amount,i.total_amount-i.paid_amount AS outstanding,i.status,CASE WHEN i.status IN ('issued','partially_paid') AND i.due_date<CURRENT_DATE THEN 'overdue' ELSE i.status END AS display_status,i.journal_id,j.journal_number,i.created_by,i.created_at FROM public.finance_invoices i JOIN public.finance_journals j ON j.id=i.journal_id ORDER BY i.issue_date DESC,i.created_at DESC LIMIT 500`;
+  const rows=await sql`SELECT i.id,i.company_code,i.direction,i.invoice_number,i.contact_name,i.issue_date,i.due_date,i.currency,i.subtotal,i.tax_code_id,i.tax_rate,i.tax_amount,i.total_amount,i.paid_amount,i.total_amount-i.paid_amount AS outstanding,i.status,CASE WHEN i.status IN ('issued','partially_paid') AND i.due_date<CURRENT_DATE THEN 'overdue' ELSE i.status END AS display_status,i.journal_id,j.journal_number,i.created_by,i.created_at FROM public.finance_invoices i JOIN public.finance_journals j ON j.id=i.journal_id ORDER BY i.issue_date DESC,i.created_at DESC LIMIT 500`;
   return response({invoices:rows},200,origin);
  }
  if(request.method==='POST'&&path==='/admin/finance/invoices'){
-  const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),direction=safeText(b.direction,16),number=safeText(b.invoice_number,80),contact=safeText(b.contact_name,160),issue=safeText(b.issue_date,10),due=safeText(b.due_date,10),currency=safeText(b.currency||'USD',3).toUpperCase(),lines=Array.isArray(b.lines)?b.lines:[];
-  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!['receivable','payable'].includes(direction)||!number||!contact||!isIsoDate(issue)||!isIsoDate(due)||due<issue||!/^[A-Z]{3}$/.test(currency)||!lines.length||lines.length>100)return response({error:'Invalid invoice details.'},400,origin);
+  const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),direction=safeText(b.direction,16),number=safeText(b.invoice_number,80),contact=safeText(b.contact_name,160),issue=safeText(b.issue_date,10),due=safeText(b.due_date,10),currency=safeText(b.currency||'USD',3).toUpperCase(),taxCode=String(b.tax_code_id||''),lines=Array.isArray(b.lines)?b.lines:[];
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!['receivable','payable'].includes(direction)||!number||!contact||!isIsoDate(issue)||!isIsoDate(due)||due<issue||!/^[A-Z]{3}$/.test(currency)||(taxCode&&!/^[0-9a-f-]{36}$/i.test(taxCode))||!lines.length||lines.length>100)return response({error:'Invalid invoice details.'},400,origin);
   for(const line of lines){if(!/^[0-9a-f-]{36}$/i.test(String(line.account_id||''))||!String(line.description||'').trim()||!Number.isFinite(Number(line.quantity||1))||Number(line.quantity||1)<=0||!Number.isFinite(Number(line.unit_price))||Number(line.unit_price)<=0)return response({error:'Invalid invoice line.'},400,origin);}
-  const payload={company_code:company,direction,invoice_number:number,contact_name:contact,issue_date:issue,due_date:due,currency,lines};
+  const payload={company_code:company,direction,invoice_number:number,contact_name:contact,issue_date:issue,due_date:due,currency,tax_code_id:taxCode||null,lines};
   const [created]=await sql`SELECT public.nyil_create_finance_invoice(${JSON.stringify(payload)}::jsonb,${email}) AS id`;
   const [row]=await sql`SELECT * FROM public.finance_invoices WHERE id=${created.id}`;
   return response({invoice:row},201,origin);
