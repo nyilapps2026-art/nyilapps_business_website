@@ -31,6 +31,43 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
    return response({error:status===500?'Could not reverse journal.':message},status,origin);
   }
  }
+ if(request.method==='GET'&&path==='/admin/finance/bank-accounts'){
+  const rows=await sql`SELECT b.id,b.company_code,b.bank_name,b.account_name,b.account_number_masked,b.currency,b.opening_balance,b.is_active,b.ledger_account_id,a.code AS ledger_code,a.name AS ledger_name FROM public.finance_bank_accounts b JOIN public.finance_accounts a ON a.id=b.ledger_account_id ORDER BY b.company_code,b.bank_name,b.account_name`;
+  return response({bank_accounts:rows},200,origin);
+ }
+ if(request.method==='POST'&&path==='/admin/finance/bank-accounts'){
+  const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),ledger=String(b.ledger_account_id||''),bank=safeText(b.bank_name,120),name=safeText(b.account_name,120),currency=safeText(b.currency||'USD',3).toUpperCase(),number=safeText(b.account_number_masked,40),opening=Number(b.opening_balance||0);
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!/^[0-9a-f-]{36}$/i.test(ledger)||!bank||!name||!/^[A-Z]{3}$/.test(currency)||!Number.isFinite(opening))return response({error:'Invalid bank account details.'},400,origin);
+  const [row]=await sql`INSERT INTO public.finance_bank_accounts(company_code,ledger_account_id,bank_name,account_name,account_number_masked,currency,opening_balance) VALUES(${company},${ledger},${bank},${name},${number||null},${currency},${opening}) RETURNING *`;
+  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.bank_account.create',${JSON.stringify({bank_account_id:row.id,company_code:company,currency})}::jsonb)`;
+  return response({bank_account:row},201,origin);
+ }
+ if(request.method==='GET'&&path==='/admin/finance/bank-transactions'){
+  const rows=await sql`SELECT t.id,t.transaction_date,t.external_reference,t.description,t.direction,t.amount,t.status,t.journal_id,j.journal_number,b.id AS bank_account_id,b.bank_name,b.account_name,b.company_code,b.currency FROM public.finance_bank_transactions t JOIN public.finance_bank_accounts b ON b.id=t.bank_account_id LEFT JOIN public.finance_journals j ON j.id=t.journal_id ORDER BY t.transaction_date DESC,t.created_at DESC LIMIT 500`;
+  return response({transactions:rows},200,origin);
+ }
+ if(request.method==='POST'&&path==='/admin/finance/bank-transactions'){
+  const b=await request.json(),bankId=String(b.bank_account_id||''),date=safeText(b.transaction_date,10),reference=safeText(b.external_reference,100),description=safeText(b.description,500),direction=safeText(b.direction,10),amount=Number(b.amount);
+  if(!/^[0-9a-f-]{36}$/i.test(bankId)||!/^d{4}-d{2}-d{2}$/.test(date)||!description||!['inflow','outflow'].includes(direction)||!Number.isFinite(amount)||amount<=0)return response({error:'Invalid bank transaction details.'},400,origin);
+  const [bank]=await sql`SELECT id FROM public.finance_bank_accounts WHERE id=${bankId} AND is_active=true`;
+  if(!bank)return response({error:'Active bank account not found.'},404,origin);
+  const [row]=await sql`INSERT INTO public.finance_bank_transactions(bank_account_id,transaction_date,external_reference,description,direction,amount,created_by) VALUES(${bankId},${date},${reference||null},${description},${direction},${amount},${email}) RETURNING *`;
+  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.bank_transaction.create',${JSON.stringify({bank_transaction_id:row.id,bank_account_id:bankId,direction,amount})}::jsonb)`;
+  return response({transaction:row},201,origin);
+ }
+ const matchBank=path.match(/^\/admin\/finance\/bank-transactions\/([a-f0-9-]{36})\/match$/i);
+ if(matchBank&&request.method==='POST'){
+  const b=await request.json(),journalId=String(b.journal_id||'');
+  if(!/^[0-9a-f-]{36}$/i.test(journalId))return response({error:'A valid journal ID is required.'},400,origin);
+  try{
+   const [row]=await sql`SELECT public.nyil_match_bank_transaction(${matchBank[1]}::uuid,${journalId}::uuid,${email}) AS id`;
+   return response({matched:true,transaction_id:row.id},200,origin);
+  }catch(error){
+   const message=String(error?.message||'Could not match bank transaction.');
+   const status=message.includes('not found')?404:message.includes('already matched')?409:message.includes('does not match')||message.includes('does not contain')||message.includes('do not match')||message.includes('inactive')?409:500;
+   return response({error:status===500?'Could not match bank transaction.':message},status,origin);
+  }
+ }
  if(request.method==='GET'&&path==='/admin/finance/journals'){
   const rows=await sql`SELECT j.id,j.journal_number,j.company_code,j.reference,j.entry_date,j.currency,j.description,j.status,j.created_by,j.created_at,EXISTS(SELECT 1 FROM public.finance_journal_reversals rv WHERE rv.source_journal_id=j.id) AS is_reversed,COALESCE(json_agg(json_build_object('id',l.id,'account_id',a.id,'account_code',a.code,'account_name',a.name,'description',l.description,'debit',l.debit,'credit',l.credit)) FILTER(WHERE l.id IS NOT NULL),'[]'::json) AS lines FROM public.finance_journals j LEFT JOIN public.finance_journal_lines l ON l.journal_id=j.id LEFT JOIN public.finance_accounts a ON a.id=l.account_id GROUP BY j.id ORDER BY j.entry_date DESC,j.journal_number DESC LIMIT 250`;
   return response({journals:rows},200,origin);
