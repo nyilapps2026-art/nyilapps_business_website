@@ -55,6 +55,7 @@ jobs:
           const taxes = fs.readFileSync('database/migrations/20261227_finance_invoice_taxes.sql','utf8');
           const refunds = fs.readFileSync('database/migrations/20261228_finance_invoice_refunds.sql','utf8');
           const creditNotes = fs.readFileSync('database/migrations/20261229_finance_credit_notes.sql','utf8');
+          const partialCreditNotes = fs.readFileSync('database/migrations/20261230_finance_partial_credit_notes.sql','utf8');
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
           const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
           const required = [
@@ -117,6 +118,8 @@ jobs:
             [creditNotes, 'finance_invoice_credit_notes', 'Invoice credit note schema'],
             [creditNotes, 'nyil_create_finance_credit_note', 'Invoice credit note posting function'],
             [creditNotes, 'Full credit note is only available for an unpaid invoice', 'Credit note eligibility guard'],
+            [partialCreditNotes, 'Credit note exceeds the unpaid invoice balance', 'Partial credit note balance guard'],
+            [partialCreditNotes, 'v_noncontrol_count', 'Credit note journal allocation'],
             [companyGuards, 'finance_journals_company_fk', 'Company referential integrity'],
             [companyGuards, 'nyil_finance_require_active_company', 'Active company guard'],
             [ui, 'openLedger', 'General ledger drill-down UI'],
