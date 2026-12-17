@@ -8,7 +8,7 @@ The finance module is an authenticated workspace inside the existing NYIL admin 
 - Company-scoped chart of accounts with account types and active/inactive state.
 - Double-entry journal posting with debit/credit balance checks at the API and database layers.
 - Posted journal immutability; corrections use a linked reversal journal.
-- Audit-log records for account, journal, reversal, bank, period, budget and exchange-rate actions.
+- Audit-log records for accounts, journals, reversals, bank operations, invoices, payments, refunds, credit notes, tax codes, periods, budgets, exchange rates and expenses; finance audit events are visible in the admin console.
 - Bank account register linked to asset ledger accounts.
 - Bank opening balances post a corresponding opening journal.
 - Bank statement transaction capture and reconciliation against a posted journal, checking company, currency, ledger account and amount.
@@ -80,7 +80,7 @@ Apply migrations in chronological order. Test on a Neon branch copied from the p
 
 ## Production readiness gaps
 This is a working accounting foundation, not yet the complete finance scope described for NYIL. The following must be implemented and tested before the module can be called complete:
-- Jurisdiction-specific tax filing rules, exemptions, compound taxes, withholding, partial credit notes, credit notes against already-paid invoices and refund/credit reconciliation; full credit notes for unpaid invoices are implemented.
+- Jurisdiction-specific tax filing rules, exemptions, compound taxes and withholding; credit notes against already-paid portions of invoices and automated reconciliation between those credits and customer/supplier refunds.
 - Income receipt workflows outside receivable invoices, receipt-file upload integration and expense receipt-file linking to the media library.
 - Payment vouchers, approval limits and maker-checker approval workflows.
 - Automated tie-out tests that reconcile cash-flow movements, bank activity, trial balance and balance-sheet totals across multiple companies and currencies.
