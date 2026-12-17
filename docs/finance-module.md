@@ -1,0 +1,56 @@
+# NYIL Global Platform — Finance Module
+
+## Purpose
+The finance module is an authenticated workspace inside the existing NYIL admin console. It uses the shared Neon/Postgres database and the existing admin authentication gate. It is not a standalone demo or a separate application.
+
+## Implemented foundations
+- Company-scoped chart of accounts with account types and active/inactive state.
+- Double-entry journal posting with debit/credit balance checks at the API and database layers.
+- Posted journal immutability; corrections use a linked reversal journal.
+- Audit-log records for account, journal, reversal, bank, period, budget and exchange-rate actions.
+- Bank account register linked to asset ledger accounts.
+- Bank opening balances post a corresponding opening journal.
+- Bank statement transaction capture and reconciliation against a posted journal, checking company, currency, ledger account and amount.
+- Fiscal periods with overlap prevention and database enforcement that journals can only post into an open period.
+- Effective-dated exchange-rate records that cannot be edited or deleted; a new rate is recorded for a new effective date.
+- Account budgets linked to an open fiscal period, with draft/approved state and actual-activity aggregation.
+- English and Pashto finance workspace labels.
+
+## API routes
+All routes below are protected by the existing admin authentication check:
+- GET|POST /admin/finance/accounts
+- PATCH /admin/finance/accounts/:id
+- GET|POST /admin/finance/journals
+- POST /admin/finance/journals/:id/reverse
+- GET /admin/finance/reports
+- GET|POST /admin/finance/bank-accounts
+- GET|POST /admin/finance/bank-transactions
+- POST /admin/finance/bank-transactions/:id/match
+- GET|POST /admin/finance/fiscal-periods
+- POST /admin/finance/fiscal-periods/:id/close
+- GET|POST /admin/finance/exchange-rates
+- GET|POST /admin/finance/budgets
+- POST /admin/finance/budgets/:id/approve
+
+## Database migration order
+1. 20261217_global_finance.sql
+2. 20261218_finance_integrity.sql
+3. 20261219_finance_reversals.sql
+4. 20261220_finance_banking.sql
+5. 20261221_finance_bank_opening.sql
+6. 20261222_finance_periods_budgets_fx.sql
+
+Apply migrations in chronological order. Test on a Neon branch copied from the production branch before applying to production. The validation branch used during development is nyil-finance-validation.
+
+## Production readiness gaps
+This is a working accounting foundation, not yet the complete finance scope described for NYIL. The following must be implemented and tested before the module can be called complete:
+- Accounts receivable/payable invoices, invoice lines, due dates, partial payments and allocations.
+- Income and expense workflows with receipt/document attachments and posting to the correct ledger accounts.
+- Payment vouchers, approval limits and maker-checker approval workflows.
+- Full financial statements: trial balance, general ledger detail, balance sheet, profit and loss, cash flow and aged receivables/payables.
+- Base-currency consolidation and FX conversion using effective-dated exchange rates.
+- Multi-company administration and company-level finance permissions.
+- Budget-vs-actual reports by account, period and company, plus budget revision controls.
+- Export/print support, period-close checklist, audit review and end-to-end tests against a production-like database.
+
+Do not deploy the finance module to production until the gaps above are implemented or explicitly removed from the agreed scope, all checks pass, and the production migrations have been reviewed.
