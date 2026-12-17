@@ -20,7 +20,7 @@ The finance module is an authenticated workspace inside the existing NYIL admin 
 - Accounts receivable and payable invoices, with immutable issued invoice details and journal posting.
 - Partial and full invoice payment allocation, with payment journals, outstanding balances and paid/partially-paid status.
 - Partial payment refunds with immutable refund records, balanced reversal-side journals, refund limits per original payment and audit logging.
-- Full credit notes for unpaid invoices, reversing the complete original tax-aware journal and marking the invoice fully credited.
+- Partial and full credit notes against the unpaid invoice balance, reversing the corresponding portion of the original tax-aware journal; paid portions are refunded through the separate refund workflow.
 - Direct expense vouchers with category and payment ledger accounts, receipt reference and automatic double-entry posting.
 - Trial balance, profit and loss, balance sheet with accumulated earnings, bank cash activity and receivables/payables aging views.
 - Account-level general-ledger drill-down with opening balances and running balances.
@@ -73,6 +73,7 @@ All routes below are protected by the existing admin authentication check:
 11. 20261227_finance_invoice_taxes.sql
 12. 20261228_finance_invoice_refunds.sql
 13. 20261229_finance_credit_notes.sql
+14. 20261230_finance_partial_credit_notes.sql
 
 Apply migrations in chronological order. Test on a Neon branch copied from the production branch before applying to production. The validation branch used during development is nyil-finance-validation.
 
