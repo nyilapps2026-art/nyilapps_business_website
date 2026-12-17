@@ -20,7 +20,18 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.account.status',${JSON.stringify({account_id:row.id,is_active:row.is_active})}::jsonb)`;
   return response({account:row},200,origin);
  }
- const reversalMatch=path.match(/^\/admin\/finance\/journals\/([a-f0-9-]{36})\/reverse$/i);\n if(reversalMatch&&request.method==='POST'){\n  try{\n   const [created]=await sql`SELECT public.nyil_reverse_finance_journal(${reversalMatch[1]}::uuid,${email}) AS id`;\n   return response({journal:{id:created.id},message:'Reversal posted.'},201,origin);\n  }catch(error){\n   const message=String(error?.message||'Could not reverse journal.');\n   const status=message.includes('already been reversed')?409:message.includes('Journal not found')?404:message.includes('Only posted journals')?409:500;\n   return response({error:status===500?'Could not reverse journal.':message},status,origin);\n  }\n }\n if(request.method==='GET'&&path==='/admin/finance/journals'){
+ const reversalMatch=path.match(/^\/admin\/finance\/journals\/([a-f0-9-]{36})\/reverse$/i);
+ if(reversalMatch&&request.method==='POST'){
+  try{
+   const [created]=await sql`SELECT public.nyil_reverse_finance_journal(${reversalMatch[1]}::uuid,${email}) AS id`;
+   return response({journal:{id:created.id},message:'Reversal posted.'},201,origin);
+  }catch(error){
+   const message=String(error?.message||'Could not reverse journal.');
+   const status=message.includes('already been reversed')?409:message.includes('Journal not found')?404:message.includes('Only posted journals')?409:500;
+   return response({error:status===500?'Could not reverse journal.':message},status,origin);
+  }
+ }
+ if(request.method==='GET'&&path==='/admin/finance/journals'){
   const rows=await sql`SELECT j.id,j.journal_number,j.company_code,j.reference,j.entry_date,j.currency,j.description,j.status,j.created_by,j.created_at,EXISTS(SELECT 1 FROM public.finance_journal_reversals rv WHERE rv.source_journal_id=j.id) AS is_reversed,COALESCE(json_agg(json_build_object('id',l.id,'account_id',a.id,'account_code',a.code,'account_name',a.name,'description',l.description,'debit',l.debit,'credit',l.credit)) FILTER(WHERE l.id IS NOT NULL),'[]'::json) AS lines FROM public.finance_journals j LEFT JOIN public.finance_journal_lines l ON l.journal_id=j.id LEFT JOIN public.finance_accounts a ON a.id=l.account_id GROUP BY j.id ORDER BY j.entry_date DESC,j.journal_number DESC LIMIT 250`;
   return response({journals:rows},200,origin);
  }
