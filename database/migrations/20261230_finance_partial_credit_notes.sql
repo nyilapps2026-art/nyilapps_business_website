@@ -78,10 +78,6 @@ BEGIN
   'lines',v_lines
  ),p_actor);
 
- UPDATE public.finance_invoice_credit_notes
- SET total_credit=p_amount,subtotal_credit=v_subtotal_credit,tax_credit=v_tax_credit
- WHERE false;
-
  INSERT INTO public.finance_invoice_credit_notes(
   id,company_code,invoice_id,credit_note_number,credit_date,reason,subtotal_credit,tax_credit,total_credit,journal_id,created_by
  ) VALUES (
