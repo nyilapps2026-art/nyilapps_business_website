@@ -230,6 +230,7 @@ BEGIN
  SELECT id INTO v_control FROM public.finance_accounts
  WHERE company_code=v_invoice.company_code AND code=CASE WHEN v_invoice.direction='receivable' THEN '1200' ELSE '2000' END
  AND is_active;
+ IF v_control IS NULL THEN RAISE EXCEPTION 'Required receivable/payable control account is missing'; END IF;
 
  v_journal:=public.nyil_create_finance_journal(jsonb_build_object(
   'company_code',v_invoice.company_code,
