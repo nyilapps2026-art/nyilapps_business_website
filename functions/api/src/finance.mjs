@@ -212,16 +212,41 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  if(request.method==='GET'&&path==='/admin/finance/reports/statements'){
   const from=safeText(url.searchParams.get('from')||new Date().toISOString().slice(0,4)+'-01-01',10),to=safeText(url.searchParams.get('to')||new Date().toISOString().slice(0,10),10);
   if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)||to<from)return response({error:'Invalid reporting date range.'},400,origin);
-  const [trial,profit,position,cash,aging,earnings]=await Promise.all([
+  const [trial,profit,position,cash,aging,earnings,companyRows,rateRows]=await Promise.all([
    sql`SELECT a.company_code,a.code,a.name,a.account_type,j.currency,COALESCE(sum(l.debit) FILTER (WHERE j.status='posted'),0) AS debits,COALESCE(sum(l.credit) FILTER (WHERE j.status='posted'),0) AS credits,COALESCE(sum(l.debit-l.credit) FILTER (WHERE j.status='posted'),0) AS net_debit FROM public.finance_accounts a LEFT JOIN public.finance_journal_lines l ON l.account_id=a.id LEFT JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' AND j.entry_date BETWEEN ${from}::date AND ${to}::date GROUP BY a.id,j.currency ORDER BY a.company_code,a.code,j.currency`,
    sql`SELECT a.company_code,a.code,a.name,a.account_type,j.currency,CASE WHEN a.account_type='revenue' THEN COALESCE(sum(l.credit-l.debit),0) ELSE COALESCE(sum(l.debit-l.credit),0) END AS amount FROM public.finance_accounts a JOIN public.finance_journal_lines l ON l.account_id=a.id JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' AND j.entry_date BETWEEN ${from}::date AND ${to}::date WHERE a.account_type IN ('revenue','expense') GROUP BY a.id,j.currency ORDER BY a.company_code,a.account_type,a.code,j.currency`,
    sql`SELECT a.company_code,a.code,a.name,a.account_type,j.currency,CASE WHEN a.account_type='asset' THEN COALESCE(sum(l.debit-l.credit) FILTER (WHERE j.status='posted'),0) ELSE COALESCE(sum(l.credit-l.debit) FILTER (WHERE j.status='posted'),0) END AS balance FROM public.finance_accounts a LEFT JOIN public.finance_journal_lines l ON l.account_id=a.id LEFT JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' AND j.entry_date<=${to}::date WHERE a.account_type IN ('asset','liability','equity') GROUP BY a.id,j.currency ORDER BY a.company_code,a.account_type,a.code,j.currency`,
    sql`SELECT b.company_code,b.bank_name,b.account_name,b.currency,COALESCE(sum(l.debit) FILTER (WHERE j.status='posted'),0) AS inflows,COALESCE(sum(l.credit) FILTER (WHERE j.status='posted'),0) AS outflows,COALESCE(sum(l.debit-l.credit) FILTER (WHERE j.status='posted'),0) AS net_movement FROM public.finance_bank_accounts b LEFT JOIN public.finance_journal_lines l ON l.account_id=b.ledger_account_id LEFT JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' AND j.entry_date BETWEEN ${from}::date AND ${to}::date GROUP BY b.id ORDER BY b.company_code,b.bank_name`,
    sql`SELECT company_code,direction,currency,CASE WHEN due_date>=CURRENT_DATE THEN 'current' WHEN CURRENT_DATE-due_date<=30 THEN '1-30 days' WHEN CURRENT_DATE-due_date<=60 THEN '31-60 days' WHEN CURRENT_DATE-due_date<=90 THEN '61-90 days' ELSE 'over 90 days' END AS aging_bucket,COALESCE(sum(total_amount-paid_amount),0) AS outstanding,count(*)::int AS invoice_count FROM public.finance_invoices WHERE status IN ('issued','partially_paid') AND total_amount>paid_amount GROUP BY company_code,direction,currency,aging_bucket ORDER BY company_code,direction,currency,aging_bucket`,
-   sql`SELECT a.company_code,j.currency,COALESCE(sum(l.credit-l.debit),0) AS balance FROM public.finance_accounts a JOIN public.finance_journal_lines l ON l.account_id=a.id JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' AND j.entry_date<=${to}::date WHERE a.account_type IN ('revenue','expense') GROUP BY a.company_code,j.currency`
+   sql`SELECT a.company_code,j.currency,COALESCE(sum(l.credit-l.debit),0) AS balance FROM public.finance_accounts a JOIN public.finance_journal_lines l ON l.account_id=a.id JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' AND j.entry_date<=${to}::date WHERE a.account_type IN ('revenue','expense') GROUP BY a.company_code,j.currency`,
+   sql`SELECT company_code,base_currency FROM public.finance_companies WHERE is_active=true`,
+   sql`SELECT from_currency,to_currency,effective_date,rate FROM public.finance_exchange_rates WHERE effective_date<=${to}::date ORDER BY effective_date DESC`
   ]);
   for(const e of earnings)position.push({company_code:e.company_code,code:'CURRENT-EARNINGS',name:'Accumulated earnings',account_type:'equity',currency:e.currency,balance:e.balance});
-  return response({period:{from,to},trial_balance:trial,profit_and_loss:profit,balance_sheet:position,cash_activity:cash,receivables_payables_aging:aging},200,origin);
+  const baseCurrency=new Map(companyRows.map(c=>[c.company_code,c.base_currency]));
+  const fxRate=(from,toCurrency)=>{
+   if(!from||!toCurrency)return null;
+   if(from===toCurrency)return 1;
+   const direct=rateRows.find(r=>r.from_currency===from&&r.to_currency===toCurrency);
+   if(direct)return Number(direct.rate);
+   const inverse=rateRows.find(r=>r.from_currency===toCurrency&&r.to_currency===from);
+   return inverse?1/Number(inverse.rate):null;
+  };
+  const convert=(rows,fields)=>rows.map(row=>{
+   const base=baseCurrency.get(row.company_code)||row.currency;
+   const rate=fxRate(row.currency,base);
+   const next={...row,base_currency:base,fx_rate:rate};
+   for(const [source,target] of fields)next[target]=rate===null||row[source]===null?null:Number(row[source]||0)*rate;
+   return next;
+  });
+  return response({
+   period:{from,to},
+   trial_balance:convert(trial,[['debits','base_debits'],['credits','base_credits'],['net_debit','base_net_debit']]),
+   profit_and_loss:convert(profit,[['amount','base_amount']]),
+   balance_sheet:convert(position,[['balance','base_balance']]),
+   cash_activity:convert(cash,[['inflows','base_inflows'],['outflows','base_outflows'],['net_movement','base_net_movement']]),
+   receivables_payables_aging:convert(aging,[['outstanding','base_outstanding']])
+  },200,origin);
  }
  if(request.method==='GET'&&path==='/admin/finance/reports'){
   const totals=await sql`SELECT currency,sum(l.debit) AS total_debits,sum(l.credit) AS total_credits,count(DISTINCT j.id) AS posted_journals FROM public.finance_journals j JOIN public.finance_journal_lines l ON l.journal_id=j.id WHERE j.status='posted' GROUP BY currency ORDER BY currency`;
