@@ -39,7 +39,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  const ledgerMatch=path.match(/^\/admin\/finance\/accounts\/([a-f0-9-]{36})\/ledger$/i);
  if(ledgerMatch&&request.method==='GET'){
   const from=safeText(url.searchParams.get('from')||'1900-01-01',10),to=safeText(url.searchParams.get('to')||new Date().toISOString().slice(0,10),10);
-  if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^d{4}-d{2}-d{2}$/.test(to)||to<from)return response({error:'Invalid ledger date range.'},400,origin);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^\d{4}-\d{2}-\d{2}$/.test(to)||to<from)return response({error:'Invalid ledger date range.'},400,origin);
   const [account]=await sql`SELECT id,company_code,code,name,account_type FROM public.finance_accounts WHERE id=${ledgerMatch[1]}`;
   if(!account)return response({error:'Account not found.'},404,origin);
   const [opening,entries]=await Promise.all([
@@ -87,7 +87,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  }
  if(request.method==='POST'&&path==='/admin/finance/bank-transactions'){
   const b=await request.json(),bankId=String(b.bank_account_id||''),date=safeText(b.transaction_date,10),reference=safeText(b.external_reference,100),description=safeText(b.description,500),direction=safeText(b.direction,10),amount=Number(b.amount);
-  if(!/^[0-9a-f-]{36}$/i.test(bankId)||!/^d{4}-d{2}-d{2}$/.test(date)||!description||!['inflow','outflow'].includes(direction)||!Number.isFinite(amount)||amount<=0)return response({error:'Invalid bank transaction details.'},400,origin);
+  if(!/^[0-9a-f-]{36}$/i.test(bankId)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!description||!['inflow','outflow'].includes(direction)||!Number.isFinite(amount)||amount<=0)return response({error:'Invalid bank transaction details.'},400,origin);
   const [bank]=await sql`SELECT id FROM public.finance_bank_accounts WHERE id=${bankId} AND is_active=true`;
   if(!bank)return response({error:'Active bank account not found.'},404,origin);
   if(reference){const [duplicate]=await sql`SELECT id FROM public.finance_bank_transactions WHERE bank_account_id=${bankId} AND external_reference=${reference} LIMIT 1`;if(duplicate)return response({error:'This bank statement reference already exists.'},409,origin);}
@@ -132,7 +132,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  }
  if(request.method==='POST'&&path==='/admin/finance/expenses'){
   const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),date=safeText(b.expense_date,10),vendor=safeText(b.vendor_name,160),description=safeText(b.description,500),category=String(b.category_account_id||''),payment=String(b.payment_account_id||''),currency=safeText(b.currency||'USD',3).toUpperCase(),amount=Number(b.amount),receipt=safeText(b.receipt_reference,300);
-  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!/^d{4}-d{2}-d{2}$/.test(date)||!description||!/^[0-9a-f-]{36}$/i.test(category)||!/^[0-9a-f-]{36}$/i.test(payment)||!/^[A-Z]{3}$/.test(currency)||!Number.isFinite(amount)||amount<=0)return response({error:'Invalid expense details.'},400,origin);
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!description||!/^[0-9a-f-]{36}$/i.test(category)||!/^[0-9a-f-]{36}$/i.test(payment)||!/^[A-Z]{3}$/.test(currency)||!Number.isFinite(amount)||amount<=0)return response({error:'Invalid expense details.'},400,origin);
   const payload={company_code:company,expense_date:date,vendor_name:vendor,description,category_account_id:category,payment_account_id:payment,currency,amount,receipt_reference:receipt};
   const [created]=await sql`SELECT public.nyil_create_finance_expense(${JSON.stringify(payload)}::jsonb,${email}) AS id`;
   const [row]=await sql`SELECT * FROM public.finance_expenses WHERE id=${created.id}`;
@@ -144,7 +144,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  }
  if(request.method==='POST'&&path==='/admin/finance/invoices'){
   const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),direction=safeText(b.direction,16),number=safeText(b.invoice_number,80),contact=safeText(b.contact_name,160),issue=safeText(b.issue_date,10),due=safeText(b.due_date,10),currency=safeText(b.currency||'USD',3).toUpperCase(),lines=Array.isArray(b.lines)?b.lines:[];
-  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!['receivable','payable'].includes(direction)||!number||!contact||!/^d{4}-d{2}-d{2}$/.test(issue)||!/^d{4}-d{2}-d{2}$/.test(due)||due<issue||!/^[A-Z]{3}$/.test(currency)||!lines.length||lines.length>100)return response({error:'Invalid invoice details.'},400,origin);
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!['receivable','payable'].includes(direction)||!number||!contact||!/^\d{4}-\d{2}-\d{2}$/.test(issue)||!/^\d{4}-\d{2}-\d{2}$/.test(due)||due<issue||!/^[A-Z]{3}$/.test(currency)||!lines.length||lines.length>100)return response({error:'Invalid invoice details.'},400,origin);
   for(const line of lines){if(!/^[0-9a-f-]{36}$/i.test(String(line.account_id||''))||!String(line.description||'').trim()||!Number.isFinite(Number(line.quantity||1))||Number(line.quantity||1)<=0||!Number.isFinite(Number(line.unit_price))||Number(line.unit_price)<=0)return response({error:'Invalid invoice line.'},400,origin);}
   const payload={company_code:company,direction,invoice_number:number,contact_name:contact,issue_date:issue,due_date:due,currency,lines};
   const [created]=await sql`SELECT public.nyil_create_finance_invoice(${JSON.stringify(payload)}::jsonb,${email}) AS id`;
@@ -158,7 +158,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  const invoicePayment=path.match(/^\/admin\/finance\/invoices\/([a-f0-9-]{36})\/payments$/i);
  if(invoicePayment&&request.method==='POST'){
   const b=await request.json(),amount=Number(b.amount),account=String(b.payment_account_id||''),date=safeText(b.payment_date,10);
-  if(!Number.isFinite(amount)||amount<=0||!/^[0-9a-f-]{36}$/i.test(account)||!/^d{4}-d{2}-d{2}$/.test(date))return response({error:'Invalid invoice payment details.'},400,origin);
+  if(!Number.isFinite(amount)||amount<=0||!/^[0-9a-f-]{36}$/i.test(account)||!/^\d{4}-\d{2}-\d{2}$/.test(date))return response({error:'Invalid invoice payment details.'},400,origin);
   try{
    const [created]=await sql`SELECT public.nyil_record_finance_invoice_payment(${invoicePayment[1]}::uuid,${amount},${account}::uuid,${date}::date,${email}) AS id`;
    return response({payment:{id:created.id},message:'Payment posted and allocated.'},201,origin);
@@ -174,7 +174,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  }
  if(request.method==='POST'&&path==='/admin/finance/fiscal-periods'){
   const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),name=safeText(b.period_name,80),start=safeText(b.start_date,10),end=safeText(b.end_date,10);
-  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!name||!/^d{4}-d{2}-d{2}$/.test(start)||!/^d{4}-d{2}-d{2}$/.test(end)||end<start)return response({error:'Invalid fiscal period details.'},400,origin);
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!name||!/^\d{4}-\d{2}-\d{2}$/.test(start)||!/^\d{4}-\d{2}-\d{2}$/.test(end)||end<start)return response({error:'Invalid fiscal period details.'},400,origin);
   const [row]=await sql`INSERT INTO public.finance_fiscal_periods(company_code,period_name,start_date,end_date,created_by) VALUES(${company},${name},${start},${end},${email}) RETURNING *`;
   await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.period.create',${JSON.stringify({period_id:row.id,company_code:company,period_name:name})}::jsonb)`;
   return response({period:row},201,origin);
@@ -198,7 +198,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  }
  if(request.method==='POST'&&path==='/admin/finance/exchange-rates'){
   const b=await request.json(),from=safeText(b.from_currency,3).toUpperCase(),to=safeText(b.to_currency,3).toUpperCase(),date=safeText(b.effective_date,10),rate=Number(b.rate);
-  if(!/^[A-Z]{3}$/.test(from)||!/^[A-Z]{3}$/.test(to)||from===to||!/^d{4}-d{2}-d{2}$/.test(date)||!Number.isFinite(rate)||rate<=0)return response({error:'Invalid exchange rate details.'},400,origin);
+  if(!/^[A-Z]{3}$/.test(from)||!/^[A-Z]{3}$/.test(to)||from===to||!/^\d{4}-\d{2}-\d{2}$/.test(date)||!Number.isFinite(rate)||rate<=0)return response({error:'Invalid exchange rate details.'},400,origin);
   const [row]=await sql`INSERT INTO public.finance_exchange_rates(from_currency,to_currency,effective_date,rate,created_by) VALUES(${from},${to},${date},${rate},${email}) RETURNING *`;
   await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.exchange_rate.create',${JSON.stringify({rate_id:row.id,from,to,date,rate})}::jsonb)`;
   return response({exchange_rate:row},201,origin);
