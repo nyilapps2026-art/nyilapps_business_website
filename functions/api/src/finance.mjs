@@ -35,6 +35,19 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.account.create',${JSON.stringify({account_id:row.id,company,code})}::jsonb)`;
   return response({account:row},201,origin);
  }
+
+ const ledgerMatch=path.match(/^\/admin\/finance\/accounts\/([a-f0-9-]{36})\/ledger$/i);
+ if(ledgerMatch&&request.method==='GET'){
+  const from=safeText(url.searchParams.get('from')||'1900-01-01',10),to=safeText(url.searchParams.get('to')||new Date().toISOString().slice(0,10),10);
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(from)||!/^d{4}-d{2}-d{2}$/.test(to)||to<from)return response({error:'Invalid ledger date range.'},400,origin);
+  const [account]=await sql`SELECT id,company_code,code,name,account_type FROM public.finance_accounts WHERE id=${ledgerMatch[1]}`;
+  if(!account)return response({error:'Account not found.'},404,origin);
+  const [opening,entries]=await Promise.all([
+   sql`SELECT j.currency,COALESCE(sum(l.debit-l.credit),0) AS opening_balance FROM public.finance_journal_lines l JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' WHERE l.account_id=${ledgerMatch[1]} AND j.entry_date<${from}::date GROUP BY j.currency`,
+   sql`WITH entries AS (SELECT j.id,j.journal_number,j.entry_date,j.reference,j.description,j.currency,j.created_by,l.description AS line_description,l.debit,l.credit,l.created_at FROM public.finance_journal_lines l JOIN public.finance_journals j ON j.id=l.journal_id WHERE l.account_id=${ledgerMatch[1]} AND j.status='posted' AND j.entry_date BETWEEN ${from}::date AND ${to}::date), opening AS (SELECT j.currency,COALESCE(sum(l.debit-l.credit),0) AS balance FROM public.finance_journal_lines l JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' WHERE l.account_id=${ledgerMatch[1]} AND j.entry_date<${from}::date GROUP BY j.currency) SELECT e.*,COALESCE(o.balance,0)+sum(e.debit-e.credit) OVER(PARTITION BY e.currency ORDER BY e.entry_date,e.journal_number,e.created_at ROWS BETWEEN UNBOUNDED PRECEDING AND CURRENT ROW) AS running_balance FROM entries e LEFT JOIN opening o ON o.currency=e.currency ORDER BY e.entry_date,e.journal_number,e.created_at`
+  ]);
+  return response({account,period:{from,to},opening_balances:opening,entries},200,origin);
+ }
  const am=path.match(/^\/admin\/finance\/accounts\/([a-f0-9-]{36})$/i);
  if(am&&request.method==='PATCH'){
   const b=await request.json(); if(typeof b.is_active!=='boolean') return response({error:'Invalid account status.'},400,origin);
