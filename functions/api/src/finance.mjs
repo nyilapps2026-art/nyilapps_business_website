@@ -232,6 +232,21 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.period.create',${JSON.stringify({period_id:row.id,company_code:company,period_name:name})}::jsonb)`;
   return response({period:row},201,origin);
  }
+ const closeParts=path.split('/');
+ const closeChecklist=closeParts.length===6&&closeParts[1]==='admin'&&closeParts[2]==='finance'&&closeParts[3]==='fiscal-periods'&&/^[a-f0-9-]{36}$/i.test(closeParts[4])&&closeParts[5]==='close-checklist'?[path,closeParts[4]]:null;
+ if(closeChecklist&&request.method==='GET'){
+  const [period]=await sql`SELECT id,company_code,period_name,start_date,end_date,status FROM public.finance_fiscal_periods WHERE id=${closeChecklist[1]}`;
+  if(!period)return response({error:'Fiscal period not found.'},404,origin);
+  const [unmatched]=await sql`SELECT count(*)::int AS count FROM public.finance_bank_transactions t JOIN public.finance_bank_accounts b ON b.id=t.bank_account_id WHERE b.company_code=${period.company_code} AND t.transaction_date BETWEEN ${period.start_date} AND ${period.end_date} AND t.status='unmatched'`;
+  const [draftBudgets]=await sql`SELECT count(*)::int AS count FROM public.finance_budgets WHERE fiscal_period_id=${period.id} AND status='draft'`;
+  const [unbalanced]=await sql`SELECT count(*)::int AS count FROM (SELECT j.id FROM public.finance_journals j JOIN public.finance_journal_lines l ON l.journal_id=j.id WHERE j.company_code=${period.company_code} AND j.entry_date BETWEEN ${period.start_date} AND ${period.end_date} AND j.status='posted' GROUP BY j.id HAVING round(sum(l.debit),2)<>round(sum(l.credit),2)) q`;
+  const checks=[
+   {key:'bank_reconciliation',label:'All bank statement transactions reconciled',count:Number(unmatched.count)},
+   {key:'budget_approval',label:'All budgets approved or closed',count:Number(draftBudgets.count)},
+   {key:'journal_balance',label:'All posted journals balanced',count:Number(unbalanced.count)}
+  ];
+  return response({period,checks,ready:period.status==='open'&&checks.every(c=>c.count===0)},200,origin);
+ }
  const closePeriod=path.match(/^\/admin\/finance\/fiscal-periods\/([a-f0-9-]{36})\/close$/i);
  if(closePeriod&&request.method==='POST'){
   const [period]=await sql`SELECT id,company_code,start_date,end_date FROM public.finance_fiscal_periods WHERE id=${closePeriod[1]} AND status='open'`;
