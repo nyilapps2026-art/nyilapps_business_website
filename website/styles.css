@@ -1668,3 +1668,6 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
 
 /* Images and PDF documents uploaded through the NYIL admin media library. */
 .cms-media-gallery{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin:22px 0}.cms-media-gallery img{width:min(100%,240px);max-height:170px;object-fit:cover;border:1px solid #d9b65d66;border-radius:12px}.cms-media-gallery a{display:inline-flex;align-items:center;gap:8px;padding:10px 14px;border:1px solid #d9b65d88;border-radius:8px;color:#d9b65d;font-size:12px;font-weight:700;background:#0b1e3d}
+/* Product See More destination link */
+.product-section-link{margin-top:10px;align-self:flex-start;display:inline-flex;width:max-content}
+.featured-copy .product-section-link{margin-top:12px}
