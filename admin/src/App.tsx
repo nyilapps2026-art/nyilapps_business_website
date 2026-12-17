@@ -99,7 +99,7 @@ export default function App(){
   catch(error){setNotice((error as Error).message||'Advertisement settings could not be saved.')}
   finally{setBusy(false)}
  }
- const freshKnowledgeForm=()=>({slug:'',type:'article' as 'article'|'news',category:'General',title:EMPTY(),summary:EMPTY(),body:EMPTY(),image_url:'',tags:'',seo_title:'',seo_description:'',status:'draft' as Status})
+ const freshKnowledgeForm=()=>({slug:'',type:'article' as 'article'|'news',category:EMPTY(),title:EMPTY(),summary:EMPTY(),body:EMPTY(),image_url:'',tags:'',seo_title:'',seo_description:'',status:'draft' as Status})
  const openKnowledgeEditor=(article?:KnowledgeArticle)=>{
   const fill=(value:Localized|string|undefined)=>Object.fromEntries(LANGUAGES.map(l=>[l.code,typeof value==='string'?(l.code==='en'?value:''):(value?.[l.code]??'')])) as Localized
   setKnowledgeEditingId(article?.id??null)
