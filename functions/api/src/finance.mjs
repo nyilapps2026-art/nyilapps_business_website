@@ -337,7 +337,6 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  }
  return response({error:'Finance endpoint not found.'},404,origin);
 }
-,'i'));
  if(invoiceRefund&&request.method==='POST'){
   const b=await request.json(),amount=Number(b.amount),account=String(b.refund_account_id||''),date=safeText(b.refund_date,10);
   if(!Number.isFinite(amount)||amount<=0||!/^[0-9a-f-]{36}$/i.test(account)||!isIsoDate(date))return response({error:'Invalid invoice refund details.'},400,origin);
