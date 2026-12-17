@@ -53,6 +53,8 @@ jobs:
           const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
           const required = [
             [api, '/admin/finance/accounts', 'Finance account API'],
+            [api, '/ledger', 'General ledger drill-down API'],
+            [api, 'base_currency', 'Base currency statement conversion'],
             [api, '/admin/finance/companies', 'Finance company API'],
             [api, 'nyil_create_finance_company', 'Company bootstrap API'],
             [api, '/admin/finance/journals', 'Finance journal API'],
@@ -96,6 +98,7 @@ jobs:
             [expenses, 'Posted expense vouchers are immutable', 'Expense voucher immutability'],
             [companies, 'finance_companies', 'Company master schema'],
             [companies, 'nyil_create_finance_company', 'Company bootstrap function'],
+            [ui, 'openLedger', 'General ledger drill-down UI'],
             [ui, "['overview','companies','accounts','bank','invoices','expenses','periods','budgets','rates','statements','journals','reports']", 'Finance module navigation'],
           ];
           for (const [source, token, label] of required) {
