@@ -43,7 +43,7 @@ const translations=node('div','nyil-hadith-translations');[['ps',labels.pashto,h
 const footer=node('div','nyil-hadith-footer');const narrator=node('span','nyil-hadith-meta');narrator.append(node('b','',labels.narrator+': '),document.createTextNode(h.n));const source=node('a','nyil-hadith-source',h.r);source.href=h.u;source.target='_blank';source.rel='noopener noreferrer';source.setAttribute('aria-label',labels.source+': '+h.r);footer.append(narrator,source);section.append(footer);section.append(node('p','nyil-hadith-note',labels.note));
 const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',section);else{const main=document.querySelector('main');if(main)main.insertAdjacentElement('beforebegin',section);else document.body.prepend(section);}
 function keepAboveAds(){const ad=document.querySelector('.nyil-ad-carousel');if(ad&&section.nextElementSibling!==ad)ad.insertAdjacentElement('beforebegin',section);}
-keepAboveAds();const observer=new MutationObserver(keepAboveAds);observer.observe(document.body,{childList:true,subtree:true});window.setTimeout(()=>observer.disconnect(),10000);
+keepAboveAds();const observer=new MutationObserver(keepAboveAds);observer.observe(document.body,{childList:true,subtree:true});window.setTimeout(()=>observer.disconnect(),30000);
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
