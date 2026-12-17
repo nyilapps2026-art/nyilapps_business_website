@@ -13,3 +13,5 @@
 @keyframes nyilAdReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
 @media(max-width:640px){.nyil-ad-carousel{width:calc(100% - 24px);margin:16px auto 24px}.nyil-ad-frame{min-height:145px;aspect-ratio:16/8;border-radius:12px}.nyil-ad-frame:after{height:4px}.nyil-ad-shell{border-radius:12px}.nyil-ad-counter{right:9px;bottom:14px;font-size:10px}.nyil-ad-controls{padding-top:10px}}
 @media(prefers-reduced-motion:reduce){.nyil-ad-carousel{animation:none}.nyil-ad-image,.nyil-ad-dot,.nyil-ad-arrow{transition:none}}
+
+.nyil-ad-arrow:focus-visible,.nyil-ad-dot:focus-visible{outline:2px solid #ffe6a0;outline-offset:4px}
