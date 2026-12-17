@@ -32,18 +32,24 @@ const hadiths=[
 {a:'مَنْ غَشَّنَا فَلَيْسَ مِنَّا',ps:'څوک چې له موږ سره دوکه کوي، له موږ څخه نه دی.',fa:'هرکس با ما فریب‌کاری کند، از ما نیست.',en:'Whoever cheats us is not one of us.',n:'ابوهریره رضي الله عنه',r:'صحیح مسلم، حدیث ۱۰۱',u:'https://sunnah.com/muslim:101'},
 {a:'إِنَّ اللَّهَ كَتَبَ الْإِحْسَانَ عَلَى كُلِّ شَيْءٍ',ps:'الله په هر کار کې نېکي او ښه چلند لازم کړی دی.',fa:'الله نیکوکاری و رفتار شایسته را در هر کاری مقرر کرده است.',en:'Allah has prescribed excellence in all things.',n:'شداد بن اوس رضي الله عنه',r:'صحیح مسلم، حدیث ۱۹۵۵',u:'https://sunnah.com/muslim:1955'}
 ];
-const labels={title:'د ورځې حدیث · Hadith of the Day · حدیث روز',today:'د نن ورځې حدیث',number:'حدیث',narrator:'راوي',source:'ماخذ',arabic:'عربي',pashto:'پښتو',dari:'دري',english:'English',note:'د حدیث متن او حواله د صحیح حدیث له معتبرو سرچینو څخه اخیستل شوي؛ ژباړې د لوستلو لپاره برابرې شوې دي.'};
+const labels={title:'د ورځې حدیث',today:'د نن ورځې حدیث',number:'حدیث',narrator:'راوي',source:'ماخذ',arabic:'عربي',pashto:'پښتو',dari:'دري',english:'English',note:'د حدیث متن او حواله د صحیح حدیث له معتبرو سرچینو څخه اخیستل شوي؛ ژباړې د لوستلو لپاره برابرې شوې دي.'};
 function kabulDate(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Kabul',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const v={};parts.forEach(p=>{v[p.type]=p.value});return v.year+'-'+v.month+'-'+v.day;}
 function getIndex(){const now=kabulDate().split('-').map(Number),start=START.split('-').map(Number);const day=Math.floor((Date.UTC(now[0],now[1]-1,now[2])-Date.UTC(start[0],start[1]-1,start[2]))/86400000);return ((day%hadiths.length)+hadiths.length)%hadiths.length;}
 function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.className=cls;if(txt!==undefined)el.textContent=txt;return el;}
-function init(){if(document.querySelector('.nyil-daily-hadith'))return;const h=hadiths[getIndex()],index=getIndex()+1;const section=node('section','nyil-daily-hadith');section.setAttribute('aria-labelledby','nyilHadithTitle');section.setAttribute('aria-live','polite');
-const top=node('div','nyil-hadith-top');const emblem=node('span','nyil-hadith-emblem','۞');const heading=node('div','nyil-hadith-heading');const title=node('h2','nyil-hadith-title',labels.today);title.id='nyilHadithTitle';heading.append(node('span','nyil-hadith-kicker',labels.title),title);const badge=node('span','nyil-hadith-count',String(index).padStart(2,'0')+' / 30');top.append(emblem,heading,badge);section.append(top);
-const arab=node('div','nyil-hadith-arabic');arab.append(node('span','nyil-hadith-label',labels.arabic),node('p','nyil-hadith-arabic-text',h.a));section.append(arab);
-const translations=node('div','nyil-hadith-translations');[['ps',labels.pashto,h.ps],['fa',labels.dari,h.fa],['en',labels.english,h.en]].forEach(([lang,label,text])=>{const item=node('div','nyil-hadith-translation nyil-hadith-'+lang);item.append(node('span','nyil-hadith-label',label),node('p','',text));item.setAttribute('lang',lang==='ps'?'ps':lang==='fa'?'fa':'en');item.setAttribute('dir',lang==='ps'||lang==='fa'?'rtl':'ltr');translations.append(item);});section.append(translations);
-const footer=node('div','nyil-hadith-footer');const narrator=node('span','nyil-hadith-meta');narrator.append(node('b','',labels.narrator+': '),document.createTextNode(h.n));const source=node('a','nyil-hadith-source',h.r);source.href=h.u;source.target='_blank';source.rel='noopener noreferrer';source.setAttribute('aria-label',labels.source+': '+h.r);footer.append(narrator,source);section.append(footer);section.append(node('p','nyil-hadith-note',labels.note));
-const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',section);else{const main=document.querySelector('main');if(main)main.insertAdjacentElement('beforebegin',section);else document.body.prepend(section);}
-function keepAboveAds(){const ad=document.querySelector('.nyil-ad-carousel');if(ad&&section.nextElementSibling!==ad)ad.insertAdjacentElement('beforebegin',section);}
-keepAboveAds();const observer=new MutationObserver(keepAboveAds);observer.observe(document.body,{childList:true,subtree:true});window.setTimeout(()=>observer.disconnect(),30000);
+function init(){
+ if(document.querySelector('.nyil-daily-hadith'))return;
+ const h=hadiths[getIndex()],section=node('section','nyil-daily-hadith');section.setAttribute('aria-label',labels.title);
+ const ticker=node('div','nyil-hadith-ticker');ticker.append(node('span','nyil-hadith-ticker-label',labels.title));
+ const language=node('span','nyil-hadith-ticker-language','عربي'),windowBox=node('div','nyil-hadith-ticker-window');
+ const text=node('span','nyil-hadith-ticker-text',h.a);text.lang='ar';text.dir='rtl';windowBox.append(text);ticker.append(language,windowBox);
+ const meta=node('span','nyil-hadith-meta');meta.append(node('b','',labels.narrator+': '),document.createTextNode(h.n));
+ const source=node('a','nyil-hadith-source',h.r);source.href=h.u;source.target='_blank';source.rel='noopener noreferrer';source.setAttribute('aria-label',labels.source+': '+h.r);ticker.append(meta,source);section.append(ticker);
+ const translations=[{label:'عربي',value:h.a,lang:'ar',dir:'rtl'},{label:'پښتو',value:h.ps,lang:'ps',dir:'rtl'},{label:'دري',value:h.fa,lang:'fa',dir:'rtl'},{label:'English',value:h.en,lang:'en',dir:'ltr'}];let active=0,timer=null;
+ function showTranslation(){const item=translations[active];language.textContent=item.label;text.textContent=item.value;text.lang=item.lang;text.dir=item.dir;text.classList.remove('is-entering');void text.offsetWidth;text.classList.add('is-entering');const speed=Math.max(12,Math.min(27,Math.round(item.value.length/7)));text.style.setProperty('--ticker-duration',speed+'s');active=(active+1)%translations.length;timer=window.setTimeout(showTranslation,6500);}
+ showTranslation();
+ const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',section);else{const main=document.querySelector('main');if(main)main.insertAdjacentElement('beforebegin',section);else document.body.prepend(section);}
+ function keepAboveAds(){const ad=document.querySelector('.nyil-ad-carousel');if(ad&&section.nextElementSibling!==ad)ad.insertAdjacentElement('beforebegin',section);}
+ keepAboveAds();const observer=new MutationObserver(keepAboveAds);observer.observe(document.body,{childList:true,subtree:true});window.addEventListener('pagehide',()=>{if(timer)window.clearTimeout(timer);observer.disconnect();},{once:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
