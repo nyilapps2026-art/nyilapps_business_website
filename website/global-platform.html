@@ -10,14 +10,15 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/global-platform.css?v=20261217-2">
-  <script defer src="/global-platform.js?v=20261217-2"></script>
+  <link rel="stylesheet" href="/global-platform.css?v=20261217-3">
+  <script defer src="/global-platform.js?v=20261217-3"></script>
 </head>
 <body>
   <div class="topline"><span class="live-dot"></span><span data-i18n="topline">A unified digital foundation for global operations</span></div>
   <header class="gp-header">
     <a class="brand" href="/" aria-label="NYIL home"><img src="/nyil-mark-white.png" alt="NYIL"><span>NYIL<small>GLOBAL PLATFORM</small></span></a>
-    <nav aria-label="Global Platform navigation">
+    <button class="mobile-menu-toggle" id="globalMobileMenuButton" type="button" aria-label="Open navigation menu" aria-controls="globalPlatformNavigation" aria-expanded="false"><span></span><span></span><span></span></button>
+    <nav id="globalPlatformNavigation" aria-label="Global Platform navigation">
       <a href="#overview" data-i18n="navOverview">Overview</a>
       <a href="#modules" data-i18n="navModules">Modules</a>
       <a href="#workflow" data-i18n="navWorkflow">How it works</a>
