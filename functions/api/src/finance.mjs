@@ -1,6 +1,29 @@
 export async function handleFinanceRoute({request,url,sql,email,origin,response,safeText}) {
  const path=url.pathname;
  if(!path.startsWith('/admin/finance/')) return null;
+
+ if(request.method==='GET'&&path==='/admin/finance/companies'){
+  const rows=await sql`SELECT company_code,company_name,legal_name,country_code,base_currency,is_active,created_by,created_at FROM public.finance_companies ORDER BY company_code`;
+  return response({companies:rows},200,origin);
+ }
+ if(request.method==='POST'&&path==='/admin/finance/companies'){
+  const b=await request.json(),company=safeText(b.company_code,24).toUpperCase(),name=safeText(b.company_name,160),legal=safeText(b.legal_name,200),country=safeText(b.country_code,2).toUpperCase(),currency=safeText(b.base_currency||'USD',3).toUpperCase();
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!name||!/^[A-Z]{3}$/.test(currency)||(country&&!/^[A-Z]{2}$/.test(country)))return response({error:'Invalid company details.'},400,origin);
+  const [exists]=await sql`SELECT company_code FROM public.finance_companies WHERE company_code=${company}`;
+  if(exists)return response({error:'Company code already exists.'},409,origin);
+  await sql`SELECT public.nyil_create_finance_company(${JSON.stringify({company_code:company,company_name:name,legal_name:legal,country_code:country,base_currency:currency})}::jsonb,${email}) AS company_code`;
+  const [row]=await sql`SELECT * FROM public.finance_companies WHERE company_code=${company}`;
+  return response({company:row},201,origin);
+ }
+ const companyMatch=path.match(/^\/admin\/finance\/companies\/([A-Z0-9_-]{2,24})$/);
+ if(companyMatch&&request.method==='PATCH'){
+  const b=await request.json(),name=safeText(b.company_name,160),legal=safeText(b.legal_name,200),currency=safeText(b.base_currency,3).toUpperCase();
+  if(!name||!/^[A-Z]{3}$/.test(currency))return response({error:'Invalid company details.'},400,origin);
+  const [row]=await sql`UPDATE public.finance_companies SET company_name=${name},legal_name=${legal},base_currency=${currency} WHERE company_code=${companyMatch[1]} RETURNING *`;
+  if(!row)return response({error:'Company not found.'},404,origin);
+  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.company.update',${JSON.stringify({company_code:row.company_code,base_currency:currency})}::jsonb)`;
+  return response({company:row},200,origin);
+ }
  if(request.method==='GET'&&path==='/admin/finance/accounts'){
   const rows=await sql`SELECT id,company_code,code,name,account_type,is_active,created_at,updated_at FROM public.finance_accounts ORDER BY company_code,code`;
   return response({accounts:rows},200,origin);
