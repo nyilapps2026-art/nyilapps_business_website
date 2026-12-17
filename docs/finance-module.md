@@ -14,6 +14,8 @@ The finance module is an authenticated workspace inside the existing NYIL admin 
 - Fiscal periods with overlap prevention and database enforcement that journals can only post into an open period.
 - Effective-dated exchange-rate records that cannot be edited or deleted; a new rate is recorded for a new effective date.
 - Account budgets linked to an open fiscal period, with draft/approved state and actual-activity aggregation.
+- Accounts receivable and payable invoices, with immutable issued invoice details and journal posting.
+- Partial and full invoice payment allocation, with payment journals, outstanding balances and paid/partially-paid status.
 - English and Pashto finance workspace labels.
 
 ## API routes
@@ -31,6 +33,9 @@ All routes below are protected by the existing admin authentication check:
 - GET|POST /admin/finance/exchange-rates
 - GET|POST /admin/finance/budgets
 - POST /admin/finance/budgets/:id/approve
+- GET|POST /admin/finance/invoices
+- GET /admin/finance/invoice-payments
+- POST /admin/finance/invoices/:id/payments
 
 ## Database migration order
 1. 20261217_global_finance.sql
@@ -39,13 +44,14 @@ All routes below are protected by the existing admin authentication check:
 4. 20261220_finance_banking.sql
 5. 20261221_finance_bank_opening.sql
 6. 20261222_finance_periods_budgets_fx.sql
+7. 20261223_finance_receivables_payables.sql
 
 Apply migrations in chronological order. Test on a Neon branch copied from the production branch before applying to production. The validation branch used during development is nyil-finance-validation.
 
 ## Production readiness gaps
 This is a working accounting foundation, not yet the complete finance scope described for NYIL. The following must be implemented and tested before the module can be called complete:
-- Accounts receivable/payable invoices, invoice lines, due dates, partial payments and allocations.
-- Income and expense workflows with receipt/document attachments and posting to the correct ledger accounts.
+- Tax calculation and jurisdiction-specific invoice rules, credit notes, refunds and invoice cancellation.
+- Expense and income workflows with receipt/document attachments and posting to the correct ledger accounts.
 - Payment vouchers, approval limits and maker-checker approval workflows.
 - Full financial statements: trial balance, general ledger detail, balance sheet, profit and loss, cash flow and aged receivables/payables.
 - Base-currency consolidation and FX conversion using effective-dated exchange rates.
