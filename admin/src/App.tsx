@@ -93,7 +93,6 @@ export default function App(){
   const active=ads.filter(ad=>ad.enabled&&ad.image_url)
   if(adsEnabled&&active.length<3){setNotice('Add at least 3 images and enable them before turning the advertisement carousel on.');return}
   if(adsEnabled&&ads.some(ad=>ad.enabled&&!ad.image_url)){setNotice('Upload an image for every enabled advertisement.');return}
-  for(const ad of ads){if(ad.link_url&& !/^https:\/\//i.test(ad.link_url)){setNotice('Advertisement links must start with https://');return}}
   setBusy(true);setNotice('Saving advertisement settings…')
   try{const content={enabled:adsEnabled,ads:ads.map((ad,index)=>({...ad,title:ad.title.trim(),alt:ad.alt.trim()||ad.title.trim()||'NYIL featured advertisement',duration_seconds:Math.min(60,Math.max(1,Number(ad.duration_seconds)||3)),enabled:Boolean(ad.enabled),sort_order:index})).filter(ad=>ad.image_url)};await request('/admin/content/ads',{method:'PUT',body:JSON.stringify({content,published:true})});setAds(content.ads);setSitePages(pages=>{const old=pages.find(page=>page.page_key==='ads');const row:SitePage={page_key:'ads',content, published:true,updated_at:new Date().toISOString()};return old?pages.map(page=>page.page_key==='ads'?row:page):[...pages,row]});setNotice('Advertisement settings saved. The public website will display the carousel on its next load.')}
   catch(error){setNotice((error as Error).message||'Advertisement settings could not be saved.')}
