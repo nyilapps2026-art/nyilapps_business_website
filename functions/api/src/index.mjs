@@ -148,9 +148,23 @@ export default {
         const [page] = await sql`SELECT page_key, content, published, updated_at FROM public.site_content WHERE page_key = ${pageKey} AND published = true LIMIT 1`
         return response({content:page || null}, 200, origin)
       }
+      if (request.method === 'POST' && url.pathname === '/knowledge-center/views') {
+        const body = await request.json().catch(() => ({}))
+        const slug = safeText(body.slug, 100)
+        const visitorHash = safeText(body.visitor_hash, 64).toLowerCase()
+        if (!validSlug(slug) || !/^[a-f0-9]{64}$/.test(visitorHash)) return response({error:'Invalid article view data'},400,origin)
+        const [published] = await sql`SELECT 1 FROM public.site_content page, jsonb_array_elements(COALESCE(page.content->'articles','[]'::jsonb)) article WHERE page.page_key='knowledge-center' AND page.published=true AND article->>'slug'=${slug} AND article->>'status'='published' LIMIT 1`
+        if (!published) return response({error:'Published article not found'},404,origin)
+        const [inserted] = await sql`INSERT INTO public.knowledge_article_views (article_slug, visitor_hash) VALUES (${slug},${visitorHash}) ON CONFLICT (article_slug,visitor_hash,viewed_on) DO NOTHING RETURNING id`
+        return response({counted:Boolean(inserted)},202,origin)
+      }
       if (url.pathname.startsWith('/admin/')) {
         const email = await admin(request)
         if (!email) return response({error:'Unauthorized'}, 401, origin)
+        if (request.method === 'GET' && url.pathname === '/admin/knowledge-analytics') {
+          const rows = await sql`SELECT article_slug, COUNT(*)::int AS total_views, COUNT(*) FILTER (WHERE viewed_on=CURRENT_DATE)::int AS today_views, COUNT(*) FILTER (WHERE viewed_on>=CURRENT_DATE-6)::int AS last_7_days, COUNT(*) FILTER (WHERE viewed_on>=date_trunc('month',CURRENT_DATE)::date)::int AS this_month, MAX(created_at) AS last_viewed_at FROM public.knowledge_article_views GROUP BY article_slug ORDER BY total_views DESC, last_viewed_at DESC LIMIT 500`
+          return response({articles:rows},200,origin)
+        }
         if (request.method === 'GET' && url.pathname === '/admin/content') {
           const rows = await sql`SELECT page_key, content, published, updated_at FROM public.site_content ORDER BY page_key ASC`
           return response({pages:rows}, 200, origin)
