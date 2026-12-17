@@ -34,12 +34,37 @@ jobs:
           node --check website/app-orders.js
           node --check website/app-orders-i18n.js
           node --check website/knowledge-center.js
+          node --check website/ads-widget.js
+          test -s website/ads-widget.css
+          test -s website/ads-widget.js
           test -s website/knowledge-center.html
           test -s website/knowledge-center.css
           test -s website/sitemap.xml
           test -s website/robots.txt
           test -s database/migrations/20261217_knowledge_article_views.sql
           node --check functions/api/src/index.mjs
+      - name: Validate site-wide advertisements and knowledge translations
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const path = require('node:path');
+          const pages = fs.readdirSync('website').filter(file => file.endsWith('.html'));
+          for (const file of pages) {
+            const html = fs.readFileSync(path.join('website',file),'utf8');
+            if (!html.includes('/ads-widget.css')) throw new Error(file+' is missing the site-wide advertisement stylesheet.');
+            if (!html.includes('/ads-widget.js')) throw new Error(file+' is missing the site-wide advertisement carousel.');
+          }
+          const admin = fs.readFileSync('admin/src/App.tsx','utf8');
+          const api = fs.readFileSync('functions/api/src/index.mjs','utf8');
+          const knowledge = fs.readFileSync('website/knowledge-center.js','utf8');
+          const languages = ['en','ps','fa','ar','de','fr','es','it','pt','nl','sv','no','da'];
+          for (const lang of languages) {
+            if (!admin.includes("code:'"+lang+"'")) throw new Error('Admin translation editor is missing '+lang+'.');
+            if (!knowledge.includes(lang+':{')) throw new Error('Knowledge Center interface is missing '+lang+'.');
+          }
+          if (!admin.includes("'/admin/content/ads'") || !admin.includes('const saveAds') || !api.includes("'knowledge-center','ads'") || !api.includes("'image/gif'") || !knowledge.includes("language==='en'?value:''")) throw new Error('Advertisement management, GIF uploads, or translation safeguards are incomplete.');
+          console.log('Validated site-wide ads on '+pages.length+' pages, 13 admin translation languages, 13 Knowledge Center dictionaries, GIF upload support and translation safeguards.');
+          NODE
       - name: Validate app development request flow
         run: |
           node <<'NODE'
