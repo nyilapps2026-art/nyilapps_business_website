@@ -1,0 +1,44 @@
+export async function handleFinanceRoute({request,url,sql,email,origin,response,safeText}) {
+ const path=url.pathname;
+ if(!path.startsWith('/admin/finance/')) return null;
+ if(request.method==='GET'&&path==='/admin/finance/accounts'){
+  const rows=await sql`SELECT id,company_code,code,name,account_type,is_active,created_at,updated_at FROM public.finance_accounts ORDER BY company_code,code`;
+  return response({accounts:rows},200,origin);
+ }
+ if(request.method==='POST'&&path==='/admin/finance/accounts'){
+  const b=await request.json(), company=safeText(b.company_code||'MAIN',24).toUpperCase(), code=safeText(b.code,24).toUpperCase(), name=safeText(b.name,120), type=safeText(b.account_type,20);
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!/^[A-Z0-9_-]{2,24}$/.test(code)||!name||!['asset','liability','equity','revenue','expense'].includes(type)) return response({error:'Invalid account details.'},400,origin);
+  const [row]=await sql`INSERT INTO public.finance_accounts(company_code,code,name,account_type) VALUES(${company},${code},${name},${type}) RETURNING id,company_code,code,name,account_type,is_active`;
+  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.account.create',${JSON.stringify({account_id:row.id,company,code})}::jsonb)`;
+  return response({account:row},201,origin);
+ }
+ const am=path.match(/^\/admin\/finance\/accounts\/([a-f0-9-]{36})$/i);
+ if(am&&request.method==='PATCH'){
+  const b=await request.json(); if(typeof b.is_active!=='boolean') return response({error:'Invalid account status.'},400,origin);
+  const [row]=await sql`UPDATE public.finance_accounts SET is_active=${b.is_active},updated_at=now() WHERE id=${am[1]} RETURNING id,company_code,code,name,account_type,is_active`;
+  if(!row)return response({error:'Account not found.'},404,origin);
+  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.account.status',${JSON.stringify({account_id:row.id,is_active:row.is_active})}::jsonb)`;
+  return response({account:row},200,origin);
+ }
+ if(request.method==='GET'&&path==='/admin/finance/journals'){
+  const rows=await sql`SELECT j.id,j.journal_number,j.company_code,j.reference,j.entry_date,j.currency,j.description,j.status,j.created_by,j.created_at,COALESCE(json_agg(json_build_object('id',l.id,'account_id',a.id,'account_code',a.code,'account_name',a.name,'description',l.description,'debit',l.debit,'credit',l.credit)) FILTER(WHERE l.id IS NOT NULL),'[]'::json) AS lines FROM public.finance_journals j LEFT JOIN public.finance_journal_lines l ON l.journal_id=j.id LEFT JOIN public.finance_accounts a ON a.id=l.account_id GROUP BY j.id ORDER BY j.entry_date DESC,j.journal_number DESC LIMIT 250`;
+  return response({journals:rows},200,origin);
+ }
+ if(request.method==='POST'&&path==='/admin/finance/journals'){
+  const b=await request.json(), lines=Array.isArray(b.lines)?b.lines:[];
+  if(lines.length<2||lines.length>50)return response({error:'A journal needs 2–50 lines.'},400,origin);
+  let d=0,c=0;
+  for(const l of lines){const x=Number(l.debit||0),y=Number(l.credit||0);if(!/^[0-9a-f-]{36}$/i.test(String(l.account_id||''))||!Number.isFinite(x)||!Number.isFinite(y)||x<0||y<0||(x>0&&y>0)||(x===0&&y===0))return response({error:'Each line needs an account and either debit or credit.'},400,origin);d+=x;c+=y;}
+  if(d<=0||Math.round(d*100)!==Math.round(c*100))return response({error:'Debits and credits must balance.'},400,origin);
+  const payload={company_code:safeText(b.company_code||'MAIN',24).toUpperCase(),currency:safeText(b.currency||'USD',3).toUpperCase(),entry_date:safeText(b.entry_date,10),reference:safeText(b.reference,80),description:safeText(b.description,500),lines:lines.map(l=>({account_id:String(l.account_id),description:safeText(l.description,250),debit:Number(l.debit||0),credit:Number(l.credit||0)}))};
+  if(!/^[A-Z0-9_-]{2,24}$/.test(payload.company_code)||!/^[A-Z]{3}$/.test(payload.currency)||!/^\d{4}-\d{2}-\d{2}$/.test(payload.entry_date)||!payload.description)return response({error:'Invalid company, currency, date or description.'},400,origin);
+  const [created]=await sql`SELECT public.nyil_create_finance_journal(${JSON.stringify(payload)}::jsonb,${email}) AS id`;
+  return response({journal:{id:created.id},message:'Journal posted.'},201,origin);
+ }
+ if(request.method==='GET'&&path==='/admin/finance/reports'){
+  const totals=await sql`SELECT currency,sum(l.debit) AS total_debits,sum(l.credit) AS total_credits,count(DISTINCT j.id) AS posted_journals FROM public.finance_journals j JOIN public.finance_journal_lines l ON l.journal_id=j.id WHERE j.status='posted' GROUP BY currency ORDER BY currency`;
+  const accounts=await sql`SELECT a.id,a.company_code,a.code,a.name,a.account_type,a.is_active,j.currency,COALESCE(sum(l.debit),0) AS debits,COALESCE(sum(l.credit),0) AS credits FROM public.finance_accounts a LEFT JOIN public.finance_journal_lines l ON l.account_id=a.id LEFT JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' GROUP BY a.id,j.currency ORDER BY a.company_code,a.code`;
+  return response({totals,accounts},200,origin);
+ }
+ return response({error:'Finance endpoint not found.'},404,origin);
+}
