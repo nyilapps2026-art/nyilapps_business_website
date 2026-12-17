@@ -84,8 +84,7 @@ jobs:
             [invoices, 'nyil_create_finance_invoice', 'Invoice posting function'],
             [invoices, 'nyil_record_finance_invoice_payment', 'Invoice payment posting function'],
             [invoices, 'Issued invoice details are immutable', 'Invoice immutability'],
-            [ui, "['overview','accounts','bank','invoices','periods','budgets','rates','journals','reports']", 'Finance module navigation']
-            [ui, "['overview','accounts','bank','periods','budgets','rates','journals','reports']", 'Finance module navigation']
+            [ui, "['overview','accounts','bank','invoices','periods','budgets','rates','journals','reports']", 'Finance module navigation'],
           ];
           for (const [source, token, label] of required) {
             if (!source.includes(token)) throw new Error(label + ' is missing');
