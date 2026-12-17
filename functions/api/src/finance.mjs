@@ -88,6 +88,37 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   return response({journal:{id:created.id},message:'Journal posted.'},201,origin);
  }
 
+
+ if(request.method==='GET'&&path==='/admin/finance/invoices'){
+  const rows=await sql`SELECT i.id,i.company_code,i.direction,i.invoice_number,i.contact_name,i.issue_date,i.due_date,i.currency,i.subtotal,i.total_amount,i.paid_amount,i.total_amount-i.paid_amount AS outstanding,i.status,CASE WHEN i.status IN ('issued','partially_paid') AND i.due_date<CURRENT_DATE THEN 'overdue' ELSE i.status END AS display_status,i.journal_id,j.journal_number,i.created_by,i.created_at FROM public.finance_invoices i JOIN public.finance_journals j ON j.id=i.journal_id ORDER BY i.issue_date DESC,i.created_at DESC LIMIT 500`;
+  return response({invoices:rows},200,origin);
+ }
+ if(request.method==='POST'&&path==='/admin/finance/invoices'){
+  const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),direction=safeText(b.direction,16),number=safeText(b.invoice_number,80),contact=safeText(b.contact_name,160),issue=safeText(b.issue_date,10),due=safeText(b.due_date,10),currency=safeText(b.currency||'USD',3).toUpperCase(),lines=Array.isArray(b.lines)?b.lines:[];
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!['receivable','payable'].includes(direction)||!number||!contact||!/^d{4}-d{2}-d{2}$/.test(issue)||!/^d{4}-d{2}-d{2}$/.test(due)||due<issue||!/^[A-Z]{3}$/.test(currency)||!lines.length||lines.length>100)return response({error:'Invalid invoice details.'},400,origin);
+  for(const line of lines){if(!/^[0-9a-f-]{36}$/i.test(String(line.account_id||''))||!String(line.description||'').trim()||!Number.isFinite(Number(line.quantity||1))||Number(line.quantity||1)<=0||!Number.isFinite(Number(line.unit_price))||Number(line.unit_price)<=0)return response({error:'Invalid invoice line.'},400,origin);}
+  const payload={company_code:company,direction,invoice_number:number,contact_name:contact,issue_date:issue,due_date:due,currency,lines};
+  const [created]=await sql`SELECT public.nyil_create_finance_invoice(${JSON.stringify(payload)}::jsonb,${email}) AS id`;
+  const [row]=await sql`SELECT * FROM public.finance_invoices WHERE id=${created.id}`;
+  return response({invoice:row},201,origin);
+ }
+ if(request.method==='GET'&&path==='/admin/finance/invoice-payments'){
+  const rows=await sql`SELECT p.id,p.invoice_id,p.payment_date,p.amount,p.payment_account_id,p.journal_id,j.journal_number,i.invoice_number,i.direction,i.contact_name,i.currency,p.created_by,p.created_at FROM public.finance_invoice_payments p JOIN public.finance_invoices i ON i.id=p.invoice_id JOIN public.finance_journals j ON j.id=p.journal_id ORDER BY p.payment_date DESC,p.created_at DESC LIMIT 500`;
+  return response({payments:rows},200,origin);
+ }
+ const invoicePayment=path.match(/^\/admin\/finance\/invoices\/([a-f0-9-]{36})\/payments$/i);
+ if(invoicePayment&&request.method==='POST'){
+  const b=await request.json(),amount=Number(b.amount),account=String(b.payment_account_id||''),date=safeText(b.payment_date,10);
+  if(!Number.isFinite(amount)||amount<=0||!/^[0-9a-f-]{36}$/i.test(account)||!/^d{4}-d{2}-d{2}$/.test(date))return response({error:'Invalid invoice payment details.'},400,origin);
+  try{
+   const [created]=await sql`SELECT public.nyil_record_finance_invoice_payment(${invoicePayment[1]}::uuid,${amount},${account}::uuid,${date}::date,${email}) AS id`;
+   return response({payment:{id:created.id},message:'Payment posted and allocated.'},201,origin);
+  }catch(error){
+   const message=String(error?.message||'Could not post invoice payment.');
+   const status=message.includes('Invoice not found')?404:message.includes('exceeds outstanding')||message.includes('already settled')||message.includes('must be an active')||message.includes('currency does not match')?409:500;
+   return response({error:status===500?'Could not post invoice payment.':message},status,origin);
+  }
+ }
  if(request.method==='GET'&&path==='/admin/finance/fiscal-periods'){
   const rows=await sql`SELECT id,company_code,period_name,start_date,end_date,status,created_by,created_at,closed_by,closed_at FROM public.finance_fiscal_periods ORDER BY start_date DESC,company_code`;
   return response({periods:rows},200,origin);
