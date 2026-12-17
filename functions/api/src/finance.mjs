@@ -169,8 +169,25 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   return response({invoice:row},201,origin);
  }
  if(request.method==='GET'&&path==='/admin/finance/invoice-payments'){
-  const rows=await sql`SELECT p.id,p.invoice_id,p.payment_date,p.amount,p.payment_account_id,p.journal_id,j.journal_number,i.invoice_number,i.direction,i.contact_name,i.currency,p.created_by,p.created_at FROM public.finance_invoice_payments p JOIN public.finance_invoices i ON i.id=p.invoice_id JOIN public.finance_journals j ON j.id=p.journal_id ORDER BY p.payment_date DESC,p.created_at DESC LIMIT 500`;
+  const rows=await sql`SELECT p.id,p.invoice_id,p.payment_date,p.amount,p.amount-COALESCE(r.refunded,0) AS refundable,p.payment_account_id,p.journal_id,j.journal_number,i.invoice_number,i.direction,i.contact_name,i.currency,p.created_by,p.created_at FROM public.finance_invoice_payments p JOIN public.finance_invoices i ON i.id=p.invoice_id JOIN public.finance_journals j ON j.id=p.journal_id LEFT JOIN (SELECT invoice_payment_id,sum(amount) AS refunded FROM public.finance_invoice_refunds GROUP BY invoice_payment_id) r ON r.invoice_payment_id=p.id ORDER BY p.payment_date DESC,p.created_at DESC LIMIT 500`;
   return response({payments:rows},200,origin);
+ }
+ if(request.method==='GET'&&path==='/admin/finance/invoice-refunds'){
+  const rows=await sql`SELECT r.id,r.invoice_payment_id,r.invoice_id,r.refund_date,r.amount,r.refund_account_id,r.journal_id,j.journal_number,i.invoice_number,i.direction,i.contact_name,i.currency,r.created_by,r.created_at FROM public.finance_invoice_refunds r JOIN public.finance_invoices i ON i.id=r.invoice_id JOIN public.finance_journals j ON j.id=r.journal_id ORDER BY r.refund_date DESC,r.created_at DESC LIMIT 500`;
+  return response({refunds:rows},200,origin);
+ }
+ const invoiceRefund=path.match(/^\\/admin\\/finance\\/invoice-payments\\/([a-f0-9-]{36})\\/refunds$/i);
+ if(invoiceRefund&&request.method==='POST'){
+  const b=await request.json(),amount=Number(b.amount),account=String(b.refund_account_id||''),date=safeText(b.refund_date,10);
+  if(!Number.isFinite(amount)||amount<=0||!/^[0-9a-f-]{36}$/i.test(account)||!isIsoDate(date))return response({error:'Invalid invoice refund details.'},400,origin);
+  try{
+   const [created]=await sql`SELECT public.nyil_record_finance_invoice_refund(${invoiceRefund[1]}::uuid,${amount},${account}::uuid,${date}::date,${email}) AS id`;
+   return response({refund:{id:created.id},message:'Refund posted and allocated.'},201,origin);
+  }catch(error){
+   const message=String(error?.message||'Could not post invoice refund.');
+   const status=message.includes('not found')?404:message.includes('exceeds')||message.includes('must be an active')||message.includes('currency does not match')?409:500;
+   return response({error:status===500?'Could not post invoice refund.':message},status,origin);
+  }
  }
  const invoicePayment=path.match(/^\/admin\/finance\/invoices\/([a-f0-9-]{36})\/payments$/i);
  if(invoicePayment&&request.method==='POST'){
