@@ -10,8 +10,8 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/global-platform.css?v=20261216-7">
-  <script defer src="/global-platform.js?v=20261216-7"></script>
+  <link rel="stylesheet" href="/global-platform.css?v=20261217-1">
+  <script defer src="/global-platform.js?v=20261217-1"></script>
 </head>
 <body>
   <div class="topline"><span class="live-dot"></span><span data-i18n="topline">A unified digital foundation for global operations</span></div>
@@ -23,11 +23,9 @@
       <a href="#workflow" data-i18n="navWorkflow">How it works</a>
       <a href="#register" class="nav-cta" data-i18n="navRegister">Register interest</a>
     </nav>
-    <label class="language-control"><span class="sr-only" data-i18n="languageLabel">Language</span>
-      <select id="globalLanguage" aria-label="Choose language">
-        <option value="en">English</option><option value="ps">پښتو</option><option value="fa">دری</option><option value="ar">العربية</option><option value="de">Deutsch</option><option value="fr">Français</option><option value="es">Español</option><option value="it">Italiano</option><option value="pt">Português</option><option value="nl">Nederlands</option>
-      </select>
-    </label>
+    <div class="language-control">
+      <button class="language-trigger" id="globalLanguageButton" type="button" aria-haspopup="dialog" aria-controls="globalLanguageDialog" aria-expanded="false"><span class="language-trigger-icon" aria-hidden="true">文</span><span id="globalLanguageCurrent">English</span><span class="language-trigger-chevron" aria-hidden="true">⌄</span></button>
+    </div>
   </header>
 
   <main>
@@ -74,6 +72,7 @@
         <article class="fact-card"><span class="fact-number">01</span><h3 data-i18n="factIntroTitle">Platform introduction</h3><p id="platformIntroduction">NYIL Global Platform is an integrated environment designed to connect the core activities of an organization in one coordinated system.</p></article>
         <article class="fact-card"><span class="fact-number">02</span><h3 data-i18n="factImportanceTitle">Importance and value</h3><p id="platformImportance">It helps organizations reduce disconnected workflows, improve oversight and make informed decisions using consistent information.</p></article>
       </div>
+      <div class="overview-media-gallery" id="overviewMediaGallery" aria-label="Platform introduction images" hidden></div>
       <div class="use-cases-panel"><div class="use-cases-heading"><div><p class="eyebrow" data-i18n="useCasesEyebrow">PRACTICAL APPLICATION</p><h3 data-i18n="factUseCasesTitle">Where can the platform be used?</h3></div><p data-i18n="useCasesText">Examples of organizations and operating environments that can benefit from connected workflows.</p></div>
         <div class="table-wrap"><table class="use-cases-table"><thead><tr><th data-i18n="useCasePlace">Use environment</th><th data-i18n="useCaseValue">How it helps</th></tr></thead><tbody id="useCaseRows"><tr><td>Companies and enterprises</td><td>Coordinate departments, people, sales, finance and inventory.</td></tr><tr><td>International organizations</td><td>Support multiple entities, countries, currencies and reporting views.</td></tr><tr><td>Retail and distribution</td><td>Connect stock, procurement, suppliers, sales and payments.</td></tr><tr><td>Service providers</td><td>Manage customers, projects, teams, documents and approvals.</td></tr></tbody></table></div>
       </div>
@@ -113,8 +112,8 @@
     <section class="access-section section-wrap">
       <div class="section-heading"><div><p class="eyebrow" data-i18n="accessEyebrow">ACCESS WHERE YOU WORK</p><h2 data-i18n="accessTitle">Web access, with a Windows desktop direction.</h2></div><p data-i18n="accessText">The platform is planned around a responsive web experience and a Windows installer edition, with shared organization data and controlled user access.</p></div>
       <div class="access-grid">
-        <article class="access-card"><div class="access-visual web-visual"><div class="browser-bar"><i></i><i></i><i></i></div><div class="browser-layout"><span></span><div><b></b><b></b><b></b></div></div></div><h3 data-i18n="webTitle">Web platform</h3><p data-i18n="webText">Access the organization workspace through a modern browser on supported devices.</p><span class="tag" data-i18n="webTag">WEB EXPERIENCE</span></article>
-        <article class="access-card"><div class="access-visual desktop-visual"><div class="desktop-window"><div class="desktop-side"></div><div class="desktop-content"><b></b><b></b><b></b><i></i></div></div></div><h3 data-i18n="desktopTitle">Windows installer</h3><p data-i18n="desktopText">A planned desktop edition for teams that prefer an installed Windows application.</p><span class="tag" data-i18n="desktopTag">PLANNED EDITION</span></article>
+        <article class="access-card"><div class="access-visual access-photo web-visual"><img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=1400&q=88" alt="Business analytics dashboard displayed on a laptop" loading="lazy"><span class="access-photo-label" data-i18n="webPhotoLabel">BROWSER-BASED WORKSPACE</span></div><h3 data-i18n="webTitle">Web platform</h3><p data-i18n="webText">Access the organization workspace through a modern browser on supported devices.</p><span class="tag" data-i18n="webTag">WEB EXPERIENCE</span></article>
+        <article class="access-card"><div class="access-visual access-photo desktop-visual"><img src="https://images.unsplash.com/photo-1593642632823-8f785ba67e45?auto=format&fit=crop&w=1400&q=88" alt="Desktop computer setup for a Windows application workspace" loading="lazy"><span class="access-photo-label" data-i18n="desktopPhotoLabel">WINDOWS DESKTOP EDITION</span></div><h3 data-i18n="desktopTitle">Windows installer</h3><p data-i18n="desktopText">A planned desktop edition for teams that prefer an installed Windows application.</p><span class="tag" data-i18n="desktopTag">PLANNED EDITION</span></article>
       </div>
     </section>
 
@@ -161,6 +160,30 @@
       </form>
     </section>
   </main>
+  <div class="gp-dialog-backdrop" id="globalLanguageDialog" role="dialog" aria-modal="true" aria-labelledby="globalLanguageTitle" hidden>
+    <section class="gp-language-panel">
+      <div class="gp-dialog-head"><div><span class="eyebrow" data-i18n="languageDialogEyebrow">PERSONALIZE YOUR EXPERIENCE</span><h2 id="globalLanguageTitle" data-i18n="languageDialogTitle">Choose your language</h2><p data-i18n="languageDialogText">Select your preferred language for the NYIL Global Platform.</p></div><button class="gp-dialog-close" id="globalLanguageClose" type="button" aria-label="Close language dialog">×</button></div>
+      <div class="gp-language-grid" id="globalLanguageOptions">
+        <button type="button" data-language="en"><span class="gp-language-native">English</span><span class="gp-language-english">English</span><span class="gp-language-check">✓</span></button>
+        <button type="button" data-language="ps"><span class="gp-language-native">پښتو</span><span class="gp-language-english">Pashto</span><span class="gp-language-check">✓</span></button>
+        <button type="button" data-language="fa"><span class="gp-language-native">دری</span><span class="gp-language-english">Persian</span><span class="gp-language-check">✓</span></button>
+        <button type="button" data-language="ar"><span class="gp-language-native">العربية</span><span class="gp-language-english">Arabic</span><span class="gp-language-check">✓</span></button>
+        <button type="button" data-language="de"><span class="gp-language-native">Deutsch</span><span class="gp-language-english">German</span><span class="gp-language-check">✓</span></button>
+        <button type="button" data-language="fr"><span class="gp-language-native">Français</span><span class="gp-language-english">French</span><span class="gp-language-check">✓</span></button>
+        <button type="button" data-language="es"><span class="gp-language-native">Español</span><span class="gp-language-english">Spanish</span><span class="gp-language-check">✓</span></button>
+        <button type="button" data-language="it"><span class="gp-language-native">Italiano</span><span class="gp-language-english">Italian</span><span class="gp-language-check">✓</span></button>
+        <button type="button" data-language="pt"><span class="gp-language-native">Português</span><span class="gp-language-english">Portuguese</span><span class="gp-language-check">✓</span></button>
+        <button type="button" data-language="nl"><span class="gp-language-native">Nederlands</span><span class="gp-language-english">Dutch</span><span class="gp-language-check">✓</span></button>
+      </div>
+    </section>
+  </div>
+  <div class="gp-lightbox" id="platformImageLightbox" role="dialog" aria-modal="true" aria-label="Full-screen platform image" hidden>
+    <button class="gp-lightbox-close" id="platformLightboxClose" type="button" aria-label="Close image">×</button>
+    <button class="gp-lightbox-nav previous" id="platformLightboxPrevious" type="button" aria-label="Previous image">‹</button>
+    <figure><img id="platformLightboxImage" alt=""><figcaption id="platformLightboxCaption"></figcaption></figure>
+    <button class="gp-lightbox-nav next" id="platformLightboxNext" type="button" aria-label="Next image">›</button>
+    <span class="gp-lightbox-count" id="platformLightboxCount"></span>
+  </div>
   <footer class="gp-footer"><a class="brand" href="/"><img src="/nyil-mark-white.png" alt=""><span>NYIL<small>GLOBAL PLATFORM</small></span></a><p data-i18n="footerText">NYIL Global Platform — a unified vision for connected organizations.</p><a href="mailto:nyilapps2026@gmail.com">nyilapps2026@gmail.com</a><span>© <span id="year"></span> NYIL</span></footer>
 </body>
 </html>
