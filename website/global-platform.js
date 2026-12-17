@@ -169,7 +169,37 @@
   };
   Object.entries(extendedTranslations).forEach(([code,values])=>Object.assign(languages[code],values));
 
-  const langSelect=document.getElementById('globalLanguage');
+  const galleryTranslations={
+    en:{galleryEyebrow:'PLATFORM GALLERY',galleryTitle:'Explore the platform',galleryText:'Images shared by the NYIL team.'},
+    ps:{galleryEyebrow:'د سیسټم انځوریزه ټولګه',galleryTitle:'د سیسټم انځورونه وګورئ',galleryText:'هغه انځورونه چې د NYIL ټیم شریک کړي دي.'},
+    fa:{galleryEyebrow:'گالری پلتفرم',galleryTitle:'تصاویر سیستم را ببینید',galleryText:'تصاویری که تیم NYIL به اشتراک گذاشته است.'},
+    ar:{galleryEyebrow:'معرض المنصة',galleryTitle:'استكشف صور النظام',galleryText:'الصور التي يشاركها فريق NYIL.'},
+    de:{galleryEyebrow:'PLATTFORM-GALERIE',galleryTitle:'Plattform entdecken',galleryText:'Bilder, die das NYIL-Team bereitgestellt hat.'},
+    fr:{galleryEyebrow:'GALERIE DE LA PLATEFORME',galleryTitle:'Découvrez la plateforme',galleryText:'Images partagées par l’équipe NYIL.'},
+    es:{galleryEyebrow:'GALERÍA DE LA PLATAFORMA',galleryTitle:'Explora la plataforma',galleryText:'Imágenes compartidas por el equipo NYIL.'},
+    it:{galleryEyebrow:'GALLERIA DELLA PIATTAFORMA',galleryTitle:'Esplora la piattaforma',galleryText:'Immagini condivise dal team NYIL.'},
+    pt:{galleryEyebrow:'GALERIA DA PLATAFORMA',galleryTitle:'Explore a plataforma',galleryText:'Imagens partilhadas pela equipa NYIL.'},
+    nl:{galleryEyebrow:'PLATFORMGALERIJ',galleryTitle:'Ontdek het platform',galleryText:'Afbeeldingen gedeeld door het NYIL-team.'}
+  };
+  Object.entries(galleryTranslations).forEach(([code,values])=>Object.assign(languages[code],values));
+  const langButton=document.getElementById('globalLanguageButton');
+  const langDialog=document.getElementById('globalLanguageDialog');
+  const langClose=document.getElementById('globalLanguageClose');
+  const langOptions=document.getElementById('globalLanguageOptions');
+  const langCurrent=document.getElementById('globalLanguageCurrent');
+  const languageNames={en:'English',ps:'پښتو',fa:'دری',ar:'العربية',de:'Deutsch',fr:'Français',es:'Español',it:'Italiano',pt:'Português',nl:'Nederlands'};
+  const languageDialogCopy={
+    en:['PERSONALIZE YOUR EXPERIENCE','Choose your language','Select your preferred language for the NYIL Global Platform.'],
+    ps:['خپله تجربه تنظیم کړئ','خپله ژبه وټاکئ','د NYIL نړیوال سیسټم لپاره خپله خوښه ژبه وټاکئ.'],
+    fa:['شخصی‌سازی تجربه شما','زبان خود را انتخاب کنید','زبان دلخواه خود را برای سیستم جهانی NYIL انتخاب کنید.'],
+    ar:['خصص تجربتك','اختر لغتك','اختر لغتك المفضلة لاستخدام منصة NYIL العالمية.'],
+    de:['IHRE ERFAHRUNG ANPASSEN','Sprache auswählen','Wählen Sie Ihre bevorzugte Sprache für die NYIL Global Platform.'],
+    fr:['PERSONNALISEZ VOTRE EXPÉRIENCE','Choisissez votre langue','Sélectionnez votre langue préférée pour la plateforme mondiale NYIL.'],
+    es:['PERSONALIZA TU EXPERIENCIA','Elige tu idioma','Selecciona tu idioma preferido para la plataforma global NYIL.'],
+    it:['PERSONALIZZA LA TUA ESPERIENZA','Scegli la lingua','Seleziona la lingua preferita per la piattaforma globale NYIL.'],
+    pt:['PERSONALIZE A SUA EXPERIÊNCIA','Escolha o seu idioma','Selecione o idioma preferido para a plataforma global NYIL.'],
+    nl:['PERSONALISEER UW ERVARING','Kies uw taal','Selecteer uw voorkeurstaal voor het NYIL Global Platform.']
+  };
   const form=document.getElementById('globalInterestForm');
   const status=document.getElementById('formStatus');
   const placeholderNodes=[...document.querySelectorAll('[data-placeholder-index]')];
@@ -179,9 +209,14 @@
   const safeText=value=>String(value??'').replace(/[&<>"']/g,char=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
   const localizedValue=(value,lang)=>typeof value==='string'?value:(value&&typeof value[lang]==='string'&&value[lang])||(value&&typeof value.en==='string'?value.en:'');
   function renderModuleDetails(index,lang){const t=languages[lang]||languages.en;const module=platformContent?.modules?.[index]||{};const title=localizedValue(module.title,lang)||t.moduleTitles[index]||('Module '+(index+1));const summary=localizedValue(module.summary,lang)||t.moduleTexts[index]||'';const description=localizedValue(module.description,lang)||summary+'\n\n'+t.moduleDescriptionFallback;const usage=localizedValue(module.usage,lang)||t.moduleUsageFallback;const image=typeof module.image_url==='string'&&/^https:\/\//i.test(module.image_url)?'<img src="'+safeText(module.image_url)+'" alt="'+safeText(title)+'" loading="lazy">':'<span class="image-placeholder">NYIL '+String(index+1).padStart(2,'0')+'</span>';const target=document.getElementById('moduleDetailContent');if(target)target.innerHTML='<div class="module-detail-image">'+image+'</div><div class="module-detail-copy"><span class="module-detail-number">MODULE '+String(index+1).padStart(2,'0')+' / 10</span><h3>'+safeText(title)+'</h3><p class="module-detail-summary">'+safeText(summary)+'</p><h4>'+safeText(t.moduleDescriptionHeading)+'</h4><p>'+safeText(description)+'</p><h4>'+safeText(t.moduleUsageHeading)+'</h4><p class="module-usage">'+safeText(usage)+'</p></div>';}
+  let overviewGalleryImages=[];
+  function openPlatformImage(index){const box=document.getElementById('platformImageLightbox');if(!box||!overviewGalleryImages.length)return;activeGalleryImage=(index+overviewGalleryImages.length)%overviewGalleryImages.length;const item=overviewGalleryImages[activeGalleryImage];const img=document.getElementById('platformLightboxImage'),caption=document.getElementById('platformLightboxCaption'),count=document.getElementById('platformLightboxCount');img.src=item.url;img.alt=item.name||'NYIL Global Platform';caption.textContent=item.name||'';count.textContent=(activeGalleryImage+1)+' / '+overviewGalleryImages.length;box.hidden=false;document.body.classList.add('gp-dialog-open');document.getElementById('platformLightboxClose')?.focus();}
+  let activeGalleryImage=0;
+  function renderOverviewGallery(images,lang){const gallery=document.getElementById('overviewMediaGallery');if(!gallery)return;overviewGalleryImages=images;if(!images.length){gallery.hidden=true;gallery.innerHTML='';return;}const t=languages[lang]||languages.en;gallery.hidden=false;gallery.innerHTML='<div class="overview-gallery-heading"><span class="eyebrow">'+safeText(t.galleryEyebrow||'PLATFORM GALLERY')+'</span><h3>'+safeText(t.galleryTitle||'Explore the platform')+'</h3><p>'+safeText(t.galleryText||'Images shared by the NYIL team.')+'</p></div><div class="overview-gallery-grid">'+images.map((item,index)=>'<button class="overview-gallery-item" type="button" data-overview-image="'+index+'" aria-label="'+safeText((item.name||'Platform image')+' — open full screen')+'"><img src="'+safeText(item.url)+'" alt="'+safeText(item.name||'NYIL Global Platform image')+'" loading="lazy"><span class="overview-gallery-zoom" aria-hidden="true">⤢</span>'+(item.name?'<span class="overview-gallery-caption">'+safeText(item.name)+'</span>':'')+'</button>').join('')+'</div>';gallery.querySelectorAll('[data-overview-image]').forEach(button=>button.addEventListener('click',()=>openPlatformImage(Number(button.dataset.overviewImage))));}
   function renderPlatformContent(content,lang){const t=languages[lang]||languages.en;const intro=document.getElementById('platformIntroduction'),importance=document.getElementById('platformImportance');if(intro)intro.textContent=localizedValue(content?.introduction,lang)||t.platformIntroReport||t.platformIntroFallback;if(importance)importance.textContent=localizedValue(content?.importance,lang)||t.platformImportanceFallback;
     const useRows=document.getElementById('useCaseRows');if(useRows){const custom=localizedValue(content?.useCases,lang);const rows=custom?custom.split(/\r?\n/).map(line=>line.trim()).filter(Boolean).map(line=>{const parts=line.split('|');return [parts[0].trim(),parts.slice(1).join('|').trim()||t.useCaseItems[0][1]];}):t.useCaseItems;useRows.innerHTML=rows.map(row=>'<tr><td>'+safeText(row[0])+'</td><td>'+safeText(row[1])+'</td></tr>').join('');}
     const cards=[...document.querySelectorAll('#moduleGrid .module-card')];cards.forEach((card,index)=>{const module=content?.modules?.[index]||{};const title=localizedValue(module.title,lang)||t.moduleTitles[index]||'';const summary=localizedValue(module.summary,lang)||t.moduleTexts[index]||'';const description=localizedValue(module.description,lang)||t.moduleDescriptions?.[index]||summary+'\\n\\n'+t.moduleDescriptionFallback;const usage=localizedValue(module.usage,lang)||t.moduleUsageDetail||t.moduleUsageFallback;const moduleKey=module.key||['administration','commerce','finance','banking','hr','inventory','projects','documents','reports','security'][index];const media=content?.nyil_media?.[moduleKey]||{};const imageUrl=(Array.isArray(media.images)?media.images[0]?.url:'')||module.image_url||'';const pdfs=Array.isArray(media.pdfs)?media.pdfs:[];const heading=card.querySelector('h3'),paragraph=card.querySelector('p'),link=card.querySelector('[data-module-link]');if(heading)heading.textContent=title;if(paragraph)paragraph.textContent=summary;if(link)link.textContent=t.moduleReadMore;const detail=card.querySelector('.module-card-detail');if(detail)detail.innerHTML='<h4>'+safeText(t.moduleDescriptionHeading)+'</h4><p>'+safeText(description)+'</p><h4>'+safeText(t.moduleUsageHeading)+'</h4><p>'+safeText(usage)+'</p>'+(pdfs.length?'<div class=\"module-card-pdfs\">'+pdfs.filter(item=>typeof item.url==='string'&&String(item.url).startsWith('https://')).map(item=>'<a href=\"'+safeText(item.url)+'\" target=\"_blank\" rel=\"noopener\">PDF · '+safeText(item.name||t.pdfDownload)+' ↗</a>').join('')+'</div>':'');const existing=card.querySelector('.module-card-image');if(imageUrl&&/^https:\/\//i.test(imageUrl)){if(existing)existing.src=imageUrl;else{const img=document.createElement('img');img.className='module-card-image';img.src=imageUrl;img.alt=title;img.loading='lazy';card.insertBefore(img,card.firstChild);}}else if(existing)existing.remove();});
+    const overviewImages=Array.isArray(content?.nyil_media?.overview?.images)?content.nyil_media.overview.images.filter(item=>item&&typeof item.url==='string'&&/^https:\/\//i.test(item.url)):[];renderOverviewGallery(overviewImages,lang);
     const pdfLink=document.getElementById('platformPdfLink'),unavailable=document.getElementById('platformPdfUnavailable');const overviewPdfs=Array.isArray(content?.nyil_media?.overview?.pdfs)?content.nyil_media.overview.pdfs:[];const overviewPdf=overviewPdfs.find(item=>typeof item.url==='string'&&/^https:\/\//i.test(item.url));const pdf=(overviewPdf?.url)||(typeof content?.pdf_url==='string'&&/^https:\/\//i.test(content.pdf_url)?content.pdf_url:'');if(pdfLink){pdfLink.hidden=!pdf;pdfLink.href=pdf;pdfLink.textContent=t.pdfDownload;pdfLink.setAttribute('download',overviewPdf?.name||localizedValue(content?.pdf_name,lang)||'NYIL-Global-Platform-Guide.pdf');}if(unavailable)unavailable.hidden=Boolean(pdf);
     renderModuleDetails(activeModule,lang);
   }
@@ -203,13 +238,25 @@
     document.querySelectorAll('[data-module-text]').forEach((node,i)=>{node.textContent=t.moduleTexts[i]||'';});
     placeholderNodes.forEach(node=>{const i=Number(node.dataset.placeholderIndex);node.placeholder=t.placeholders[i]||'';});
     renderPlatformContent(platformContent||{},code);
-    if(langSelect)langSelect.value=code;
+    if(langCurrent)langCurrent.textContent=languageNames[code]||languageNames.en;
+    if(langOptions){langOptions.querySelectorAll('[data-language]').forEach(button=>{const selected=button.dataset.language===code;button.classList.toggle('selected',selected);button.setAttribute('aria-pressed',String(selected));});}
+    const dialogCopy=languageDialogCopy[code]||languageDialogCopy.en;const kicker=langDialog?.querySelector('[data-i18n="languageDialogEyebrow"]'),title=langDialog?.querySelector('#globalLanguageTitle'),description=langDialog?.querySelector('[data-i18n="languageDialogText"]');if(kicker)kicker.textContent=dialogCopy[0];if(title)title.textContent=dialogCopy[1];if(description)description.textContent=dialogCopy[2];
     try{localStorage.setItem('nyil-language',code);}catch{}
   }
   let initial='en';
   try{const stored=localStorage.getItem('nyil-language');if(stored&&languages[stored])initial=stored;}catch{}
   applyLanguage(initial);
-  if(langSelect)langSelect.addEventListener('change',e=>applyLanguage(e.target.value));
+  const closeLanguageDialog=()=>{if(langDialog){langDialog.hidden=true;document.body.classList.remove('gp-dialog-open');}langButton?.setAttribute('aria-expanded','false');langButton?.focus();};
+  langButton?.addEventListener('click',()=>{if(langDialog){langDialog.hidden=false;document.body.classList.add('gp-dialog-open');langButton.setAttribute('aria-expanded','true');langClose?.focus();}});
+  langClose?.addEventListener('click',closeLanguageDialog);
+  langDialog?.addEventListener('click',event=>{if(event.target===langDialog)closeLanguageDialog();});
+  langOptions?.querySelectorAll('[data-language]').forEach(button=>button.addEventListener('click',()=>{applyLanguage(button.dataset.language);closeLanguageDialog();}));
+  document.getElementById('platformLightboxClose')?.addEventListener('click',closePlatformLightbox);
+  document.getElementById('platformLightboxPrevious')?.addEventListener('click',()=>openPlatformImage(activeGalleryImage-1));
+  document.getElementById('platformLightboxNext')?.addEventListener('click',()=>openPlatformImage(activeGalleryImage+1));
+  document.getElementById('platformImageLightbox')?.addEventListener('click',event=>{if(event.target.id==='platformImageLightbox')closePlatformLightbox();});
+  function closePlatformLightbox(){const box=document.getElementById('platformImageLightbox');if(box){box.hidden=true;document.body.classList.remove('gp-dialog-open');}document.querySelector('.overview-gallery-item[data-overview-image="'+activeGalleryImage+'"]')?.focus();}
+  document.addEventListener('keydown',event=>{if(event.key==='Escape'){if(langDialog&&!langDialog.hidden)closeLanguageDialog();else if(!document.getElementById('platformImageLightbox')?.hidden)closePlatformLightbox();}if(!document.getElementById('platformImageLightbox')?.hidden){if(event.key==='ArrowLeft')openPlatformImage(activeGalleryImage-1);if(event.key==='ArrowRight')openPlatformImage(activeGalleryImage+1);}});
   const year=document.getElementById('year');if(year)year.textContent=String(new Date().getFullYear());
   document.querySelectorAll('[data-module-link]').forEach(link=>link.addEventListener('click',event=>{event.preventDefault();const card=link.closest('.module-card');const detail=card?.querySelector('.module-card-detail');if(detail){detail.hidden=!detail.hidden;link.setAttribute('aria-expanded',String(!detail.hidden));if(!detail.hidden)detail.scrollIntoView({behavior:'smooth',block:'nearest'});}}));
   void loadPlatformContent();
