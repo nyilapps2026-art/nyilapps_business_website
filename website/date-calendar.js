@@ -14,9 +14,8 @@ function dateText(date,kind,locale,key){
 }
 function init(){
  const brands=document.querySelectorAll('header .brand,header .kc-brand');if(!brands.length)return;
- const key=(document.documentElement.lang||'en').toLowerCase().split('-')[0],locale=localeMap[key]||'en-US',names=labels[key]||labels.en;
  brands.forEach(brand=>{
-  if(brand.dataset.calendarReady)return;brand.dataset.calendarReady='true';
+  if(brand.dataset.calendarReady)return;brand.dataset.calendarReady='true';brand.classList.add('nyil-calendar-brand');
   const original=document.createElement('span');original.className='nyil-brand-original';
   while(brand.firstChild)original.append(brand.firstChild);
   const date=document.createElement('span');date.className='nyil-brand-date';date.hidden=true;
@@ -26,6 +25,7 @@ function init(){
   let phase=0;
   const show=()=>{
    const isLogo=phase===3;original.hidden=!isLogo;date.hidden=isLogo;
+   const key=(document.documentElement.lang||'en').toLowerCase().split('-')[0],locale=localeMap[key]||'en-US',names=labels[key]||labels.en;
    if(!isLogo){const now=new Date();label.textContent=names[phase];value.textContent=dateText(now,phase,locale,key);date.setAttribute('aria-label',label.textContent+' '+value.textContent);}
    brand.setAttribute('aria-label',isLogo?'NYIL home':label.textContent+' '+value.textContent);
    phase=(phase+1)%4;
