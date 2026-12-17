@@ -156,7 +156,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   return response({tax_code:row},201,origin);
  }
  if(request.method==='GET'&&path==='/admin/finance/invoices'){
-  const rows=await sql`SELECT i.id,i.company_code,i.direction,i.invoice_number,i.contact_name,i.issue_date,i.due_date,i.currency,i.subtotal,i.tax_code_id,i.tax_rate,i.tax_amount,i.total_amount,i.paid_amount,i.total_amount-i.paid_amount AS outstanding,i.status,CASE WHEN i.status IN ('issued','partially_paid') AND i.due_date<CURRENT_DATE THEN 'overdue' ELSE i.status END AS display_status,i.journal_id,j.journal_number,i.created_by,i.created_at FROM public.finance_invoices i JOIN public.finance_journals j ON j.id=i.journal_id ORDER BY i.issue_date DESC,i.created_at DESC LIMIT 500`;
+  const rows=await sql`SELECT i.id,i.company_code,i.direction,i.invoice_number,i.contact_name,i.issue_date,i.due_date,i.currency,i.subtotal,i.tax_code_id,i.tax_rate,i.tax_amount,i.total_amount,i.paid_amount,i.credited_amount,i.total_amount-i.paid_amount-i.credited_amount AS outstanding,i.status,CASE WHEN i.status IN ('issued','partially_paid') AND i.due_date<CURRENT_DATE THEN 'overdue' ELSE i.status END AS display_status,i.journal_id,j.journal_number,i.created_by,i.created_at FROM public.finance_invoices i JOIN public.finance_journals j ON j.id=i.journal_id ORDER BY i.issue_date DESC,i.created_at DESC LIMIT 500`;
   return response({invoices:rows},200,origin);
  }
  if(request.method==='POST'&&path==='/admin/finance/invoices'){
@@ -167,6 +167,24 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   const [created]=await sql`SELECT public.nyil_create_finance_invoice(${JSON.stringify(payload)}::jsonb,${email}) AS id`;
   const [row]=await sql`SELECT * FROM public.finance_invoices WHERE id=${created.id}`;
   return response({invoice:row},201,origin);
+ }
+ if(request.method==='GET'&&path==='/admin/finance/credit-notes'){
+  const rows=await sql`SELECT c.id,c.company_code,c.invoice_id,c.credit_note_number,c.credit_date,c.reason,c.total_credit,c.journal_id,j.journal_number,i.invoice_number,i.direction,i.contact_name,i.currency,c.created_by,c.created_at FROM public.finance_invoice_credit_notes c JOIN public.finance_invoices i ON i.id=c.invoice_id JOIN public.finance_journals j ON j.id=c.journal_id ORDER BY c.credit_date DESC,c.created_at DESC LIMIT 500`;
+  return response({credit_notes:rows},200,origin);
+ }
+ const creditParts=path.split('/');
+ const creditInvoice=creditParts.length===6&&creditParts[1]==='admin'&&creditParts[2]==='finance'&&creditParts[3]==='invoices'&&/^[a-f0-9-]{36}$/i.test(creditParts[4])&&creditParts[5]==='credit-notes'?[path,creditParts[4]]:null;
+ if(creditInvoice&&request.method==='POST'){
+  const b=await request.json(),number=safeText(b.credit_note_number,80),date=safeText(b.credit_date,10),reason=safeText(b.reason,500);
+  if(!number||!isIsoDate(date)||!reason)return response({error:'Invalid credit note details.'},400,origin);
+  try{
+   const [created]=await sql`SELECT public.nyil_create_finance_credit_note(${creditInvoice[1]}::uuid,${number},${date}::date,${reason},${email}) AS id`;
+   return response({credit_note:{id:created.id},message:'Credit note posted and invoice reversed.'},201,origin);
+  }catch(error){
+   const message=String(error?.message||'Could not post credit note.');
+   const status=message.includes('not found')?404:message.includes('only available')||message.includes('already exists')||message.includes('Invalid')?409:500;
+   return response({error:status===500?'Could not post credit note.':message},status,origin);
+  }
  }
  if(request.method==='GET'&&path==='/admin/finance/invoice-payments'){
   const rows=await sql`SELECT p.id,p.invoice_id,p.payment_date,p.amount,p.amount-COALESCE(r.refunded,0) AS refundable,p.payment_account_id,p.journal_id,j.journal_number,i.invoice_number,i.direction,i.contact_name,i.currency,p.created_by,p.created_at FROM public.finance_invoice_payments p JOIN public.finance_invoices i ON i.id=p.invoice_id JOIN public.finance_journals j ON j.id=p.journal_id LEFT JOIN (SELECT invoice_payment_id,sum(amount) AS refunded FROM public.finance_invoice_refunds GROUP BY invoice_payment_id) r ON r.invoice_payment_id=p.id ORDER BY p.payment_date DESC,p.created_at DESC LIMIT 500`;
@@ -271,7 +289,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
    sql`SELECT a.company_code,a.code,a.name,a.account_type,j.currency,CASE WHEN a.account_type='revenue' THEN COALESCE(sum(l.credit-l.debit),0) ELSE COALESCE(sum(l.debit-l.credit),0) END AS amount FROM public.finance_accounts a JOIN public.finance_journal_lines l ON l.account_id=a.id JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' AND j.entry_date BETWEEN ${from}::date AND ${to}::date WHERE a.account_type IN ('revenue','expense') GROUP BY a.id,j.currency ORDER BY a.company_code,a.account_type,a.code,j.currency`,
    sql`SELECT a.company_code,a.code,a.name,a.account_type,j.currency,CASE WHEN a.account_type='asset' THEN COALESCE(sum(l.debit-l.credit) FILTER (WHERE j.status='posted'),0) ELSE COALESCE(sum(l.credit-l.debit) FILTER (WHERE j.status='posted'),0) END AS balance FROM public.finance_accounts a LEFT JOIN public.finance_journal_lines l ON l.account_id=a.id LEFT JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' AND j.entry_date<=${to}::date WHERE a.account_type IN ('asset','liability','equity') GROUP BY a.id,j.currency ORDER BY a.company_code,a.account_type,a.code,j.currency`,
    sql`SELECT b.company_code,b.bank_name,b.account_name,b.currency,COALESCE(sum(l.debit) FILTER (WHERE j.status='posted'),0) AS inflows,COALESCE(sum(l.credit) FILTER (WHERE j.status='posted'),0) AS outflows,COALESCE(sum(l.debit-l.credit) FILTER (WHERE j.status='posted'),0) AS net_movement FROM public.finance_bank_accounts b LEFT JOIN public.finance_journal_lines l ON l.account_id=b.ledger_account_id LEFT JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' AND j.entry_date BETWEEN ${from}::date AND ${to}::date GROUP BY b.id ORDER BY b.company_code,b.bank_name`,
-   sql`SELECT company_code,direction,currency,CASE WHEN due_date>=CURRENT_DATE THEN 'current' WHEN CURRENT_DATE-due_date<=30 THEN '1-30 days' WHEN CURRENT_DATE-due_date<=60 THEN '31-60 days' WHEN CURRENT_DATE-due_date<=90 THEN '61-90 days' ELSE 'over 90 days' END AS aging_bucket,COALESCE(sum(total_amount-paid_amount),0) AS outstanding,count(*)::int AS invoice_count FROM public.finance_invoices WHERE status IN ('issued','partially_paid') AND total_amount>paid_amount GROUP BY company_code,direction,currency,aging_bucket ORDER BY company_code,direction,currency,aging_bucket`,
+   sql`SELECT company_code,direction,currency,CASE WHEN due_date>=CURRENT_DATE THEN 'current' WHEN CURRENT_DATE-due_date<=30 THEN '1-30 days' WHEN CURRENT_DATE-due_date<=60 THEN '31-60 days' WHEN CURRENT_DATE-due_date<=90 THEN '61-90 days' ELSE 'over 90 days' END AS aging_bucket,COALESCE(sum(total_amount-paid_amount-credited_amount),0) AS outstanding,count(*)::int AS invoice_count FROM public.finance_invoices WHERE status IN ('issued','partially_paid') AND total_amount>paid_amount+credited_amount GROUP BY company_code,direction,currency,aging_bucket ORDER BY company_code,direction,currency,aging_bucket`,
    sql`SELECT a.company_code,j.currency,COALESCE(sum(l.credit-l.debit),0) AS balance FROM public.finance_accounts a JOIN public.finance_journal_lines l ON l.account_id=a.id JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' AND j.entry_date<=${to}::date WHERE a.account_type IN ('revenue','expense') GROUP BY a.company_code,j.currency`,
    sql`SELECT company_code,base_currency FROM public.finance_companies WHERE is_active=true`,
    sql`SELECT from_currency,to_currency,effective_date,rate FROM public.finance_exchange_rates WHERE effective_date<=${to}::date ORDER BY effective_date DESC`,
