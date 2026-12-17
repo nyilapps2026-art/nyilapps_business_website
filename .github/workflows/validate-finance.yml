@@ -56,6 +56,7 @@ jobs:
           const refunds = fs.readFileSync('database/migrations/20261228_finance_invoice_refunds.sql','utf8');
           const creditNotes = fs.readFileSync('database/migrations/20261229_finance_credit_notes.sql','utf8');
           const partialCreditNotes = fs.readFileSync('database/migrations/20261230_finance_partial_credit_notes.sql','utf8');
+          const partialCreditNotes = fs.readFileSync('database/migrations/20261230_finance_partial_credit_notes.sql','utf8');
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
           const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
           const required = [
@@ -116,6 +117,8 @@ jobs:
             [refunds, 'nyil_record_finance_invoice_refund', 'Invoice refund posting function'],
             [refunds, 'Refund exceeds the unrefunded payment amount', 'Refund limit enforcement'],
             [creditNotes, 'finance_invoice_credit_notes', 'Invoice credit note schema'],
+            [partialCreditNotes, 'v_noncontrol_count', 'Partial credit note allocation'],
+            [partialCreditNotes, 'Credit note exceeds the unpaid invoice balance', 'Partial credit note balance guard'],
             [creditNotes, 'nyil_create_finance_credit_note', 'Invoice credit note posting function'],
             [creditNotes, 'Full credit note is only available for an unpaid invoice', 'Credit note eligibility guard'],
             [partialCreditNotes, 'Credit note exceeds the unpaid invoice balance', 'Partial credit note balance guard'],
@@ -128,6 +131,7 @@ jobs:
             [ui, 'taxSummary', 'Tax summary report UI'],
             [ui, 'recordRefund', 'Invoice refund UI'],
             [ui, 'createCreditNote', 'Invoice credit note UI'],
+            [ui, 'auditEvents', 'Finance audit review UI'],
             [ui, 'tax_code_id', 'Invoice tax selector'],
             [ui, "['overview','companies','accounts','bank','invoices','taxes','expenses','periods','budgets','rates','statements','journals','reports']", 'Finance module navigation'],
           ];
