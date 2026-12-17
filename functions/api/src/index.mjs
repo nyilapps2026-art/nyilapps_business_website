@@ -148,6 +148,31 @@ export default {
         const [page] = await sql`SELECT page_key, content, published, updated_at FROM public.site_content WHERE page_key = ${pageKey} AND published = true LIMIT 1`
         return response({content:page || null}, 200, origin)
       }
+      if (request.method === 'GET' && url.pathname.startsWith('/knowledge-center/feedback/')) {
+        const slug = safeText(url.pathname.split('/').pop(),100)
+        if (!validSlug(slug)) return response({error:'Invalid article slug'},400,origin)
+        const [rating] = await sql`SELECT COALESCE(ROUND(AVG(rating)::numeric,1),0)::float AS average, COUNT(*)::int AS count FROM public.knowledge_article_ratings WHERE article_slug=${slug}`
+        const comments = await sql`SELECT id, author_name, comment, created_at FROM public.knowledge_article_comments WHERE article_slug=${slug} AND status='approved' ORDER BY created_at DESC LIMIT 50`
+        return response({rating:rating || {average:0,count:0},comments},200,origin)
+      }
+      if (request.method === 'POST' && url.pathname === '/knowledge-center/comments') {
+        const body = await request.json().catch(() => ({})), slug = safeText(body.slug,100), visitorHash = safeText(body.visitor_hash,64).toLowerCase()
+        const author = safeText(body.author_name,80), comment = safeText(body.comment,2000)
+        if (!validSlug(slug) || !/^[a-f0-9]{64}$/.test(visitorHash) || author.length<2 || comment.length<5) return response({error:'Please enter a name and a comment of at least 5 characters.'},400,origin)
+        const [published] = await sql`SELECT 1 FROM public.site_content page, jsonb_array_elements(COALESCE(page.content->'articles','[]'::jsonb)) article WHERE page.page_key='knowledge-center' AND page.published=true AND article->>'slug'=${slug} AND article->>'status'='published' LIMIT 1`
+        if (!published) return response({error:'Published article not found'},404,origin)
+        const [row] = await sql`INSERT INTO public.knowledge_article_comments (article_slug,visitor_hash,author_name,comment) VALUES (${slug},${visitorHash},${author},${comment}) ON CONFLICT (article_slug,visitor_hash,created_on) DO NOTHING RETURNING id`
+        if (!row) return response({error:'You have already submitted feedback for this article today.'},409,origin)
+        return response({submitted:true,moderation:'pending'},202,origin)
+      }
+      if (request.method === 'POST' && url.pathname === '/knowledge-center/ratings') {
+        const body = await request.json().catch(() => ({})), slug = safeText(body.slug,100), visitorHash = safeText(body.visitor_hash,64).toLowerCase(), rating = Number(body.rating)
+        if (!validSlug(slug) || !/^[a-f0-9]{64}$/.test(visitorHash) || !Number.isInteger(rating) || rating<1 || rating>5) return response({error:'Choose a rating from 1 to 5.'},400,origin)
+        const [published] = await sql`SELECT 1 FROM public.site_content page, jsonb_array_elements(COALESCE(page.content->'articles','[]'::jsonb)) article WHERE page.page_key='knowledge-center' AND page.published=true AND article->>'slug'=${slug} AND article->>'status'='published' LIMIT 1`
+        if (!published) return response({error:'Published article not found'},404,origin)
+        await sql`INSERT INTO public.knowledge_article_ratings (article_slug,visitor_hash,rating) VALUES (${slug},${visitorHash},${rating}) ON CONFLICT (article_slug,visitor_hash) DO UPDATE SET rating=EXCLUDED.rating,updated_at=now()`
+        return response({saved:true},200,origin)
+      }
       if (request.method === 'POST' && url.pathname === '/knowledge-center/views') {
         const body = await request.json().catch(() => ({}))
         const slug = safeText(body.slug, 100)
@@ -161,6 +186,19 @@ export default {
       if (url.pathname.startsWith('/admin/')) {
         const email = await admin(request)
         if (!email) return response({error:'Unauthorized'}, 401, origin)
+        if (request.method === 'GET' && url.pathname === '/admin/knowledge-comments') {
+          const rows = await sql`SELECT id, article_slug, author_name, comment, status, created_at FROM public.knowledge_article_comments ORDER BY CASE WHEN status='pending' THEN 0 ELSE 1 END, created_at DESC LIMIT 300`
+          return response({comments:rows},200,origin)
+        }
+        const commentModeration = url.pathname.match(/^\/admin\/knowledge-comments\/(\d+)$/)
+        if (commentModeration && request.method === 'PATCH') {
+          const body = await request.json().catch(() => ({}))
+          if (!['approved','rejected'].includes(body.status)) return response({error:'Invalid moderation status'},400,origin)
+          const [row] = await sql`UPDATE public.knowledge_article_comments SET status=${body.status}, moderated_at=now() WHERE id=${Number(commentModeration[1])} RETURNING id, status`
+          if (!row) return response({error:'Comment not found'},404,origin)
+          await sql`INSERT INTO public.admin_audit_log (admin_email,action,details) VALUES (${email},'knowledge.comment.moderate',${JSON.stringify({comment_id:row.id,status:row.status})}::jsonb)`
+          return response({comment:row},200,origin)
+        }
         if (request.method === 'GET' && url.pathname === '/admin/knowledge-analytics') {
           const rows = await sql`SELECT article_slug, COUNT(*)::int AS total_views, COUNT(*) FILTER (WHERE viewed_on=CURRENT_DATE)::int AS today_views, COUNT(*) FILTER (WHERE viewed_on>=CURRENT_DATE-6)::int AS last_7_days, COUNT(*) FILTER (WHERE viewed_on>=date_trunc('month',CURRENT_DATE)::date)::int AS this_month, MAX(created_at) AS last_viewed_at FROM public.knowledge_article_views GROUP BY article_slug ORDER BY total_views DESC, last_viewed_at DESC LIMIT 500`
           return response({articles:rows},200,origin)
