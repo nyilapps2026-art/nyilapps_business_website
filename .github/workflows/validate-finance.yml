@@ -49,6 +49,7 @@ jobs:
           const invoices = fs.readFileSync('database/migrations/20261223_finance_receivables_payables.sql','utf8');
           const expenses = fs.readFileSync('database/migrations/20261224_finance_expenses.sql','utf8');
           const companies = fs.readFileSync('database/migrations/20261225_finance_companies.sql','utf8');
+          const companyGuards = fs.readFileSync('database/migrations/20261226_finance_company_guards.sql','utf8');
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
           const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
           const required = [
@@ -72,6 +73,7 @@ jobs:
             [api, '/admin/finance/reports', 'Finance reports API'],
             [api, '/admin/finance/reports/statements', 'Financial statements API'],
             [api, 'cash_flow_statement', 'Cash flow statement API'],
+            [api, "a.code IN ('1200','2000')", 'Receivables/payables cash-flow classification'],
             [router, 'handleFinanceRoute', 'Finance router integration'],
             [router, 'const email = await admin(request)', 'Admin authentication gate'],
             [admin, "import Finance from './Finance'", 'Finance dashboard import'],
@@ -99,6 +101,8 @@ jobs:
             [expenses, 'Posted expense vouchers are immutable', 'Expense voucher immutability'],
             [companies, 'finance_companies', 'Company master schema'],
             [companies, 'nyil_create_finance_company', 'Company bootstrap function'],
+            [companyGuards, 'finance_journals_company_fk', 'Company referential integrity'],
+            [companyGuards, 'nyil_finance_require_active_company', 'Active company guard'],
             [ui, 'openLedger', 'General ledger drill-down UI'],
             [ui, 'cashFlowStatement', 'Cash flow statement UI'],
             [ui, "['overview','companies','accounts','bank','invoices','expenses','periods','budgets','rates','statements','journals','reports']", 'Finance module navigation'],
@@ -107,7 +111,7 @@ jobs:
             if (!source.includes(token)) throw new Error(label + ' is missing');
           }
           if (!api.includes("FILTER (WHERE j.status='posted')")) throw new Error('Reports must exclude non-posted journal lines');
-          console.log('Finance API, accounting, bank reconciliation, periods, budgets, FX, invoices, expenses and statements checks passed.');
+          console.log('Finance API, company controls, journals, bank reconciliation, periods, budgets, FX, invoices, expenses, statements and cash-flow checks passed.');
           NODE
       - name: Build and type-check admin dashboard
         working-directory: admin
