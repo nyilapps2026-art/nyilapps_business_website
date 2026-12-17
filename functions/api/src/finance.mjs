@@ -38,8 +38,9 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  if(request.method==='POST'&&path==='/admin/finance/bank-accounts'){
   const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),ledger=String(b.ledger_account_id||''),bank=safeText(b.bank_name,120),name=safeText(b.account_name,120),currency=safeText(b.currency||'USD',3).toUpperCase(),number=safeText(b.account_number_masked,40),opening=Number(b.opening_balance||0);
   if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!/^[0-9a-f-]{36}$/i.test(ledger)||!bank||!name||!/^[A-Z]{3}$/.test(currency)||!Number.isFinite(opening))return response({error:'Invalid bank account details.'},400,origin);
-  const [row]=await sql`INSERT INTO public.finance_bank_accounts(company_code,ledger_account_id,bank_name,account_name,account_number_masked,currency,opening_balance) VALUES(${company},${ledger},${bank},${name},${number||null},${currency},${opening}) RETURNING *`;
-  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.bank_account.create',${JSON.stringify({bank_account_id:row.id,company_code:company,currency})}::jsonb)`;
+  const payload={company_code:company,ledger_account_id:ledger,bank_name:bank,account_name:name,account_number_masked:number,currency,opening_balance:opening};
+  const [created]=await sql`SELECT public.nyil_create_finance_bank_account(${JSON.stringify(payload)}::jsonb,${email}) AS id`;
+  const [row]=await sql`SELECT * FROM public.finance_bank_accounts WHERE id=${created.id}`;
   return response({bank_account:row},201,origin);
  }
  if(request.method==='GET'&&path==='/admin/finance/bank-transactions'){
