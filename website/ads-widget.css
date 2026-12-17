@@ -21,3 +21,16 @@
 @media(max-width:900px){.nyil-calendar-brand{min-width:140px;max-width:185px}}
 @media(max-width:640px){.nyil-calendar-brand{min-width:116px;max-width:148px;min-height:42px}.nyil-calendar-card{padding:5px 8px 6px;border-radius:9px;gap:2px}.nyil-calendar-name{font-size:7px;letter-spacing:.12em}.nyil-calendar-weekday{font-size:10px}.nyil-calendar-date{font-size:9px}}
 @media(prefers-reduced-motion:reduce){.nyil-calendar-card.is-visible{animation:none}}
+
+/* Matching slow golden light sweep on the rotating calendar/date card */
+.nyil-calendar-card{isolation:isolate}
+.nyil-calendar-card::after{
+ content:"";position:absolute;z-index:0;top:-35%;bottom:-35%;left:-70%;width:38%;pointer-events:none;
+ transform:translateX(-180%) skewX(-22deg);
+ background:linear-gradient(90deg,transparent 0%,rgba(198,145,42,.08) 22%,rgba(255,211,112,.88) 50%,rgba(255,238,183,.22) 78%,transparent 100%);
+ filter:blur(1.5px);animation:nyilCalendarGoldSweep 6s ease-in-out infinite;
+}
+.nyil-calendar-card>*{position:relative;z-index:1}
+.nyil-calendar-card:before{z-index:2;pointer-events:none}
+@keyframes nyilCalendarGoldSweep{0%,8%{transform:translateX(-180%) skewX(-22deg);opacity:0}16%{opacity:1}34%{transform:translateX(460%) skewX(-22deg);opacity:.95}35%,100%{transform:translateX(460%) skewX(-22deg);opacity:0}}
+@media(prefers-reduced-motion:reduce){.nyil-calendar-card::after{animation:none;display:none}}
