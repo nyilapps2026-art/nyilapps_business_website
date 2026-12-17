@@ -42,11 +42,13 @@ jobs:
           const router = fs.readFileSync('functions/api/src/index.mjs','utf8');
           const schema = fs.readFileSync('database/migrations/20261217_global_finance.sql','utf8');
           const hardening = fs.readFileSync('database/migrations/20261218_finance_integrity.sql','utf8');
+          const reversals = fs.readFileSync('database/migrations/20261219_finance_reversals.sql','utf8');
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
           const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
           const required = [
             [api, '/admin/finance/accounts', 'Finance account API'],
             [api, '/admin/finance/journals', 'Finance journal API'],
+            [api, '/reverse', 'Journal reversal API'],
             [api, '/admin/finance/reports', 'Finance reports API'],
             [router, 'handleFinanceRoute', 'Finance router integration'],
             [router, 'const email = await admin(request)', 'Admin authentication gate'],
@@ -56,7 +58,9 @@ jobs:
             [schema, 'nyil_create_finance_journal', 'Atomic journal function'],
             [hardening, 'DEFERRABLE INITIALLY DEFERRED', 'Deferred journal balance validation'],
             [hardening, 'Posted journals are immutable', 'Posted journal immutability'],
-            [hardening, 'create a reversing journal instead', 'Reversal accounting policy']
+            [hardening, 'create a reversing journal instead', 'Reversal accounting policy'],
+            [reversals, 'nyil_reverse_finance_journal', 'Database reversal function'],
+            [reversals, 'source_journal_id uuid NOT NULL UNIQUE', 'One reversal per source journal']
           ];
           for (const [source, token, label] of required) {
             if (!source.includes(token)) throw new Error(label + ' is missing');
