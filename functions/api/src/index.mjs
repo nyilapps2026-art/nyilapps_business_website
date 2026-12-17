@@ -210,7 +210,7 @@ export default {
         const contentAdminMatch = url.pathname.match(/^\/admin\/content\/([a-z0-9-]{1,60})$/)
         if (contentAdminMatch && request.method === 'PUT') {
           const pageKey = contentAdminMatch[1]
-          const allowedPages = new Set(['home','about','solutions','technology','payment','footer','privacy','terms','global-platform','knowledge-center'])
+          const allowedPages = new Set(['home','about','solutions','technology','payment','footer','privacy','terms','global-platform','knowledge-center','ads'])
           if (!allowedPages.has(pageKey)) return response({error:'Unsupported page key'},400,origin)
           const body = await request.json()
           const content = jsonObject(body.content)
@@ -240,7 +240,7 @@ export default {
         }
         if (request.method === 'POST' && url.pathname === '/admin/uploads') {
           const contentType = (request.headers.get('content-type') || '').toLowerCase().split(';')[0].trim()
-          const imageTypes = new Set(['image/jpeg','image/png','image/webp','image/avif'])
+          const imageTypes = new Set(['image/jpeg','image/png','image/webp','image/avif','image/gif'])
           const videoTypes = new Set(['video/mp4','video/webm','video/quicktime','video/x-m4v'])
           const isVideo = videoTypes.has(contentType)
           const isPdf = contentType === 'application/pdf'
@@ -278,8 +278,10 @@ export default {
             const isPng = bytes[0] === 0x89 && bytes[1] === 0x50 && bytes[2] === 0x4e && bytes[3] === 0x47
             const isWebp = String.fromCharCode(...bytes.slice(0,4)) === 'RIFF' && String.fromCharCode(...bytes.slice(8,12)) === 'WEBP'
             const isAvif = String.fromCharCode(...bytes.slice(4,12)).includes('ftypavif') || String.fromCharCode(...bytes.slice(4,16)).includes('ftypavis')
-            if (!isPdf && !(contentType === 'image/jpeg' && isJpeg) && !(contentType === 'image/png' && isPng) && !(contentType === 'image/webp' && isWebp) && !(contentType === 'image/avif' && isAvif)) return response({error:'The uploaded file content does not match its image type.'},415,origin)
-            if (!isPdf) extension = ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif'})[contentType]
+            const gifHeader = String.fromCharCode(...bytes.slice(0,6))
+            const isGif = gifHeader === 'GIF87a' || gifHeader === 'GIF89a'
+            if (!isPdf && !(contentType === 'image/jpeg' && isJpeg) && !(contentType === 'image/png' && isPng) && !(contentType === 'image/webp' && isWebp) && !(contentType === 'image/avif' && isAvif) && !(contentType === 'image/gif' && isGif)) return response({error:'The uploaded file content does not match its image type.'},415,origin)
+            if (!isPdf) extension = ({'image/jpeg':'jpg','image/png':'png','image/webp':'webp','image/avif':'avif','image/gif':'gif'})[contentType]
             body = bytes
           }
           if (!R2_ENDPOINT || !process.env.R2_ACCESS_KEY_ID || !process.env.R2_SECRET_ACCESS_KEY || !R2_PUBLIC_BASE_URL) {
