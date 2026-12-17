@@ -242,7 +242,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
     GROUP BY j.id,j.company_code,j.currency
    ), categories AS (
     SELECT j.id,j.company_code,j.currency,
-     CASE WHEN bool_or(a.account_type IN ('revenue','expense')) THEN 'operating'
+     CASE WHEN bool_or(a.account_type IN ('revenue','expense') OR a.code IN ('1200','2000')) THEN 'operating'
           WHEN bool_or(a.account_type='asset') THEN 'investing'
           WHEN bool_or(a.account_type IN ('liability','equity')) THEN 'financing'
           ELSE 'unclassified' END AS activity
