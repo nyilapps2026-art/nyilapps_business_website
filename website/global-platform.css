@@ -94,3 +94,37 @@ body.gp-dialog-open{overflow:hidden}
 .access-photo:after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,#07162fdd);pointer-events:none}
 .access-photo-label{position:absolute;z-index:1;bottom:15px;inset-inline-start:16px;color:#f2f0e8;font-size:9px;font-weight:800;letter-spacing:.14em}
 @media(max-width:620px){.gp-language-grid{grid-template-columns:1fr}.gp-language-panel{padding:21px}.overview-media-gallery{padding:17px}.overview-gallery-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.gp-lightbox{grid-template-columns:36px minmax(0,1fr) 36px;gap:5px;padding-inline:8px}.gp-lightbox-nav{width:34px;height:34px;font-size:23px}.access-visual.access-photo{height:185px}}
+
+/* Platform access previews: purpose-built web workspace and Windows installer illustrations */
+.access-visual.platform-preview{height:250px;min-height:250px;display:grid;place-items:center;overflow:hidden;padding:20px;background:radial-gradient(ellipse at 50% 15%,#244a78 0,#10284b 56%,#081a35 100%);border:1px solid #d9b65d55;border-radius:10px}
+.preview-browser{width:min(100%,440px);overflow:hidden;border:1px solid #8ca6c755;border-radius:9px;background:#0a1830;box-shadow:0 18px 40px #0007;transform:perspective(900px) rotateY(-5deg) rotateX(2deg)}
+.preview-browser-bar{height:26px;display:flex;align-items:center;gap:5px;padding:0 9px;background:#dce4ef;color:#34445c}
+.preview-browser-bar>span{width:6px;height:6px;border-radius:50%;background:#8b9bb0}.preview-browser-bar>b{margin:auto;font-size:7px;font-weight:700;color:#47566c}.preview-browser-bar>i{font-style:normal;font-size:9px}
+.preview-workspace{display:grid;grid-template-columns:46px 1fr;min-height:170px}
+.preview-sidebar{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 7px;background:#0b1c35;border-inline-end:1px solid #ffffff12}
+.preview-sidebar strong{font-size:10px;color:#e2c67e;margin-bottom:5px}.preview-sidebar span{width:18px;height:5px;border-radius:5px;background:#516781}.preview-sidebar span.active{background:#d9b65d;width:24px}
+.preview-main{padding:12px 14px;background:#f0f3f8;color:#172941}.preview-topline{display:flex;justify-content:space-between;align-items:center;font-size:8px}.preview-topline span{font-size:6px;color:#51745e}.preview-welcome{display:flex;flex-direction:column;gap:3px;margin:12px 0 9px}.preview-welcome b{font-size:12px}.preview-welcome small,.preview-chart small{font-size:7px;color:#718096}
+.preview-kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}.preview-kpis span{display:flex;flex-direction:column;gap:3px;padding:7px;border:1px solid #dce3ed;border-radius:5px;background:#fff}.preview-kpis i{font-size:6px;color:#718096;font-style:normal}.preview-kpis b{font-size:13px}.preview-kpis em{font-size:6px;color:#287b58;font-style:normal}
+.preview-chart{margin-top:8px;padding:7px 9px;border:1px solid #dce3ed;border-radius:5px;background:#fff}.preview-chart>div{display:flex;justify-content:space-between;font-size:7px}.preview-chart svg{display:block;width:100%;height:34px;margin-top:3px}
+.windows-frame{width:min(100%,390px);overflow:hidden;border:1px solid #8da4c4;border-radius:8px;background:#edf2f8;color:#1b2b42;box-shadow:0 18px 40px #0007;transform:perspective(900px) rotateY(5deg) rotateX(2deg)}
+.windows-titlebar{height:28px;display:flex;align-items:center;gap:8px;padding:0 10px;background:#dce5f0;font-size:8px}.windows-titlebar>span:last-child{margin-inline-start:auto;color:#63758d}.windows-appmark,.installer-logo{display:grid;place-items:center;background:#173d68;color:#e6c778;font-weight:900}
+.windows-appmark{width:16px;height:16px;border-radius:4px;font-size:10px}
+.windows-installer{min-height:170px;display:grid;grid-template-columns:110px 1fr;grid-template-rows:1fr auto;padding:17px 17px 12px;background:linear-gradient(120deg,#f8fafc,#e8eef6)}
+.installer-brand{grid-row:1/3;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;border-inline-end:1px solid #d3dce8;margin-inline-end:14px;padding-inline-end:12px;color:#173d68;font-size:13px;letter-spacing:.1em}
+.installer-logo{width:44px;height:44px;border-radius:12px;font-size:25px;box-shadow:0 7px 18px #183c6828}.installer-brand small{display:block;font-size:6px;letter-spacing:.17em;color:#6d7e91;margin-top:3px}
+.installer-copy{align-self:center}.installer-copy strong{font-size:11px}.installer-copy p{font-size:8px;color:#697a90;margin:6px 0 12px}.installer-progress{display:flex;gap:4px;margin-bottom:6px}.installer-progress i{height:4px;width:25%;border-radius:4px;background:#c4d0df}.installer-progress i:first-child{background:#d9b65d}.installer-copy>small{font-size:7px;color:#718096}
+.installer-actions{grid-column:2;display:flex;justify-content:flex-end;align-items:center;gap:12px;margin-top:10px;font-size:8px;color:#718096}.installer-actions b{padding:7px 16px;border-radius:4px;background:#173d68;color:white;font-size:8px}
+.gp-language-panel{position:relative}.gp-language-panel:before{content:"";display:block;width:54px;height:3px;border-radius:9px;background:linear-gradient(90deg,var(--gp-gold),#fff0);margin-bottom:22px}
+.gp-language-count{display:inline-flex;align-items:center;gap:7px;margin-top:13px;padding:7px 10px;border:1px solid #d9b65d44;border-radius:30px;background:#d9b65d12;color:#e5d3a4;font-size:9px;font-weight:700;letter-spacing:.02em}
+.gp-language-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.gp-language-grid button{position:relative;min-height:76px;padding:13px 14px 13px 52px;border-radius:13px;background:linear-gradient(145deg,#ffffff0b,#ffffff04);box-shadow:inset 0 1px #ffffff0a}
+.gp-language-grid button:before{content:attr(data-language);position:absolute;inset-inline-start:14px;top:50%;transform:translateY(-50%);display:grid;place-items:center;width:27px;height:27px;border:1px solid #d9b65d55;border-radius:8px;background:#d9b65d12;color:var(--gp-gold);font-size:9px;font-weight:900;text-transform:uppercase;letter-spacing:.04em}
+.gp-language-grid button:hover,.gp-language-grid button.selected{transform:translateY(-1px);box-shadow:0 9px 20px #0003,inset 0 1px #ffffff15}
+.gp-language-grid button.selected:before{background:var(--gp-gold);color:#10213c}
+.gp-language-native{font-size:15px}.gp-language-english{font-size:9px;letter-spacing:.03em}
+.gp-lightbox{grid-template-columns:54px minmax(0,1fr) 54px;grid-template-rows:minmax(0,1fr) auto;gap:10px;padding:58px 18px 28px}
+.gp-lightbox figure{width:100%;height:100%;max-height:calc(100vh - 105px);overflow:hidden}
+.gp-lightbox figure img{width:100%;height:100%;max-width:96vw;max-height:calc(100vh - 125px);object-fit:contain}
+.gp-lightbox-count{bottom:9px}
+.overview-gallery-item:focus-visible,.gp-lightbox button:focus-visible,.gp-language-grid button:focus-visible{outline:2px solid var(--gp-gold);outline-offset:3px}
+@media(max-width:620px){.access-visual.platform-preview{height:210px;min-height:210px;padding:12px}.preview-workspace{min-height:145px}.windows-installer{min-height:145px;padding:12px}.installer-brand{width:85px;font-size:10px}.gp-language-grid button{min-height:68px}.gp-lightbox{grid-template-columns:34px minmax(0,1fr) 34px;padding:56px 6px 28px;gap:3px}.gp-lightbox figure{max-height:calc(100vh - 100px)}.gp-lightbox figure img{max-width:98vw;max-height:calc(100vh - 125px)}}
