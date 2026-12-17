@@ -52,6 +52,7 @@ jobs:
           const expenses = fs.readFileSync('database/migrations/20261224_finance_expenses.sql','utf8');
           const companies = fs.readFileSync('database/migrations/20261225_finance_companies.sql','utf8');
           const companyGuards = fs.readFileSync('database/migrations/20261226_finance_company_guards.sql','utf8');
+          const taxes = fs.readFileSync('database/migrations/20261227_finance_invoice_taxes.sql','utf8');
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
           const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
           const required = [
@@ -69,6 +70,7 @@ jobs:
             [api, '/admin/finance/budgets', 'Budget API'],
             [api, '/admin/finance/exchange-rates', 'Exchange rate API'],
             [api, '/admin/finance/invoices', 'Receivables and payables API'],
+            [api, '/admin/finance/tax-codes', 'Tax code API'],
             [api, '/admin/finance/expenses', 'Expense voucher API'],
             [api, 'nyil_create_finance_expense', 'Expense posting API'],
             [api, 'nyil_record_finance_invoice_payment', 'Invoice payment allocation API'],
@@ -103,10 +105,15 @@ jobs:
             [expenses, 'Posted expense vouchers are immutable', 'Expense voucher immutability'],
             [companies, 'finance_companies', 'Company master schema'],
             [companies, 'nyil_create_finance_company', 'Company bootstrap function'],
+            [taxes, 'finance_tax_codes', 'Company tax code schema'],
+            [taxes, 'nyil_create_finance_invoice', 'Tax-aware invoice posting function'],
+            [taxes, 'v_tax_amount:=round(v_subtotal*v_tax_rate/100,4)', 'Invoice tax calculation'],
             [companyGuards, 'finance_journals_company_fk', 'Company referential integrity'],
             [companyGuards, 'nyil_finance_require_active_company', 'Active company guard'],
             [ui, 'openLedger', 'General ledger drill-down UI'],
             [ui, 'cashFlowStatement', 'Cash flow statement UI'],
+            [ui, 'createTaxCode', 'Tax code management UI'],
+            [ui, 'tax_code_id', 'Invoice tax selector'],
             [ui, "['overview','companies','accounts','bank','invoices','expenses','periods','budgets','rates','statements','journals','reports']", 'Finance module navigation'],
           ];
           for (const [source, token, label] of required) {
