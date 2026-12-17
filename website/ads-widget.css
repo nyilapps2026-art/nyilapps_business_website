@@ -34,3 +34,36 @@
 .nyil-calendar-card:before{z-index:2;pointer-events:none}
 @keyframes nyilCalendarGoldSweep{0%,8%{transform:translateX(-180%) skewX(-22deg);opacity:0}16%{opacity:1}34%{transform:translateX(460%) skewX(-22deg);opacity:.95}35%,100%{transform:translateX(460%) skewX(-22deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.nyil-calendar-card::after{animation:none;display:none}}
+
+
+/* Daily Sahih Hadith — editorial/news-card layout with a warm gold signature */
+.nyil-daily-hadith{width:min(1240px,calc(100% - 40px));margin:22px auto 16px;padding:clamp(18px,2.5vw,30px);position:relative;overflow:hidden;isolation:isolate;border:1px solid rgba(211,173,91,.42);border-radius:18px;background:linear-gradient(132deg,#0a1b35 0%,#102b4d 52%,#08172e 100%);box-shadow:0 16px 38px rgba(0,0,0,.18),inset 0 1px rgba(255,255,255,.06);color:#f6f1e4}
+.nyil-daily-hadith:before{content:"";position:absolute;inset:0 auto 0 0;width:4px;background:linear-gradient(180deg,#fff0b5,#d6ad60 48%,#8c6824);box-shadow:0 0 18px rgba(224,189,103,.4)}
+.nyil-daily-hadith:after{content:"";position:absolute;z-index:-1;inset:auto -8% -70% 35%;height:100%;background:radial-gradient(ellipse,rgba(214,173,96,.12),transparent 68%);pointer-events:none}
+.nyil-hadith-top{display:flex;align-items:center;gap:14px;padding-bottom:16px;border-bottom:1px solid rgba(214,173,96,.28)}
+.nyil-hadith-emblem{width:42px;height:42px;flex:0 0 42px;display:grid;place-items:center;border:1px solid rgba(224,189,103,.65);border-radius:13px;color:#f2d58e;background:linear-gradient(145deg,rgba(214,173,96,.2),rgba(214,173,96,.04));font-size:25px}
+.nyil-hadith-heading{min-width:0;flex:1}
+.nyil-hadith-kicker{display:block;color:#d8b86b;font-size:9px;font-weight:800;letter-spacing:.11em;line-height:1.5}
+.nyil-hadith-title{margin:3px 0 0;color:#fff8e8;font-size:clamp(18px,2.3vw,24px);font-weight:800;line-height:1.25}
+.nyil-hadith-count{flex:0 0 auto;padding:7px 10px;border:1px solid rgba(224,189,103,.38);border-radius:9px;color:#f0d58a;font:800 11px/1 Manrope,sans-serif;letter-spacing:.06em}
+.nyil-hadith-arabic{padding:19px 4px 17px;text-align:center}
+.nyil-hadith-label{display:block;margin-bottom:8px;color:#d9b65d;font-size:9px;font-weight:850;letter-spacing:.13em;text-transform:uppercase}
+.nyil-hadith-arabic-text{margin:0 auto;max-width:1040px;color:#fff4d6;font-family:"Noto Sans Arabic",serif;font-size:clamp(20px,3vw,29px);font-weight:650;line-height:1.95;direction:rtl;text-align:center}
+.nyil-hadith-translations{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.nyil-hadith-translation{min-width:0;padding:14px 15px;border:1px solid rgba(214,173,96,.2);border-radius:12px;background:rgba(255,255,255,.045)}
+.nyil-hadith-translation p{margin:0;color:#e4eaf2;font-size:13px;line-height:1.85}
+.nyil-hadith-ps p,.nyil-hadith-fa p{font-family:"Noto Sans Arabic",sans-serif;font-size:14px}
+.nyil-hadith-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:15px;padding-top:13px;border-top:1px solid rgba(214,173,96,.24)}
+.nyil-hadith-meta{color:#dce4ef;font-size:11px;line-height:1.7}
+.nyil-hadith-meta b{color:#d9b65d}
+.nyil-hadith-source{display:inline-flex;align-items:center;justify-content:center;padding:8px 12px;border:1px solid rgba(224,189,103,.55);border-radius:9px;color:#f2d58e;background:rgba(214,173,96,.08);font-size:11px;font-weight:750;text-decoration:none;white-space:nowrap}
+.nyil-hadith-source:hover,.nyil-hadith-source:focus-visible{color:#10213b;background:#f0d58a;outline:2px solid #f0d58a;outline-offset:2px}
+.nyil-hadith-note{margin:10px 0 0;color:#9fb0c7;font-size:10px;line-height:1.6}
+:root[data-theme="light"] .nyil-daily-hadith{background:linear-gradient(132deg,#fffdf7,#f4f0e5 55%,#fff);color:#1d2d45;box-shadow:0 14px 34px rgba(34,49,69,.1)}
+:root[data-theme="light"] .nyil-hadith-title{color:#1c2d46}
+:root[data-theme="light"] .nyil-hadith-arabic-text{color:#263751}
+:root[data-theme="light"] .nyil-hadith-translation{background:rgba(255,255,255,.72);border-color:rgba(172,132,48,.24)}
+:root[data-theme="light"] .nyil-hadith-translation p,:root[data-theme="light"] .nyil-hadith-meta{color:#33445c}
+:root[data-theme="light"] .nyil-hadith-note{color:#64748b}
+@media(max-width:760px){.nyil-daily-hadith{width:calc(100% - 24px);margin:16px auto 12px;padding:17px 15px;border-radius:14px}.nyil-hadith-translations{grid-template-columns:1fr;gap:9px}.nyil-hadith-translation{padding:12px 13px}.nyil-hadith-footer{align-items:flex-start;flex-direction:column}.nyil-hadith-source{white-space:normal}.nyil-hadith-arabic{padding:16px 2px}.nyil-hadith-arabic-text{font-size:21px;line-height:1.9}}
+@media(prefers-reduced-motion:reduce){.nyil-daily-hadith{scroll-behavior:auto}}
