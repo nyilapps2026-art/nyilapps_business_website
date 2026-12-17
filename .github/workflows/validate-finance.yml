@@ -76,6 +76,7 @@ jobs:
             [api, 'nyil_record_finance_invoice_payment', 'Invoice payment allocation API'],
             [api, '/admin/finance/reports', 'Finance reports API'],
             [api, '/admin/finance/reports/statements', 'Financial statements API'],
+            [api, '/admin/finance/reports/tax', 'Tax summary report API'],
             [api, 'cash_flow_statement', 'Cash flow statement API'],
             [api, "a.code IN ('1200','2000')", 'Receivables/payables cash-flow classification'],
             [router, 'handleFinanceRoute', 'Finance router integration'],
@@ -113,6 +114,7 @@ jobs:
             [ui, 'openLedger', 'General ledger drill-down UI'],
             [ui, 'cashFlowStatement', 'Cash flow statement UI'],
             [ui, 'createTaxCode', 'Tax code management UI'],
+            [ui, 'taxSummary', 'Tax summary report UI'],
             [ui, 'tax_code_id', 'Invoice tax selector'],
             [ui, "['overview','companies','accounts','bank','invoices','taxes','expenses','periods','budgets','rates','statements','journals','reports']", 'Finance module navigation'],
           ];
