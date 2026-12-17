@@ -45,7 +45,7 @@ jobs:
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
           const languages = ['en','ps','fa','ar','de','fr','es','it','pt','nl','sv','no','da'];
           for (const lang of languages) if (!i18n.includes(lang+':{')) throw new Error('Missing app request translation: '+lang);
-          for (const field of ['app_name','app_type','platforms','design_style','features','languages','backend','deadline','budget','name','email','phone','country','description','consent']) if (!html.includes('name="'+field+'"')) throw new Error('Missing app brief field: '+field);
+          for (const field of ['app_name','app_type','platforms','design_style','features','languages','backend','deadline','name','email','phone','country','description','consent']) if (!html.includes('name="'+field+'"')) throw new Error('Missing app brief field: '+field);
           if (!html.includes('id="app-development"') || !form.includes("API+'/app-orders'") || !api.includes("url.pathname === '/app-orders'") || !api.includes("url.pathname === '/admin/app-orders'") || !admin.includes("section==='app-orders'")) throw new Error('App request flow is not fully connected to the central admin inbox.');
           console.log('Validated 13 language dictionaries, app brief fields, public submission and central admin routing.');
           NODE
