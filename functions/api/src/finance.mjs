@@ -89,6 +89,19 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  }
 
 
+
+ if(request.method==='GET'&&path==='/admin/finance/expenses'){
+  const rows=await sql`SELECT e.id,e.company_code,e.expense_date,e.vendor_name,e.description,e.currency,e.amount,e.receipt_reference,e.journal_id,j.journal_number,e.created_by,e.created_at,ca.code AS category_code,ca.name AS category_name,pa.code AS payment_code,pa.name AS payment_name FROM public.finance_expenses e JOIN public.finance_journals j ON j.id=e.journal_id JOIN public.finance_accounts ca ON ca.id=e.category_account_id JOIN public.finance_accounts pa ON pa.id=e.payment_account_id ORDER BY e.expense_date DESC,e.created_at DESC LIMIT 500`;
+  return response({expenses:rows},200,origin);
+ }
+ if(request.method==='POST'&&path==='/admin/finance/expenses'){
+  const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),date=safeText(b.expense_date,10),vendor=safeText(b.vendor_name,160),description=safeText(b.description,500),category=String(b.category_account_id||''),payment=String(b.payment_account_id||''),currency=safeText(b.currency||'USD',3).toUpperCase(),amount=Number(b.amount),receipt=safeText(b.receipt_reference,300);
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!/^d{4}-d{2}-d{2}$/.test(date)||!description||!/^[0-9a-f-]{36}$/i.test(category)||!/^[0-9a-f-]{36}$/i.test(payment)||!/^[A-Z]{3}$/.test(currency)||!Number.isFinite(amount)||amount<=0)return response({error:'Invalid expense details.'},400,origin);
+  const payload={company_code:company,expense_date:date,vendor_name:vendor,description,category_account_id:category,payment_account_id:payment,currency,amount,receipt_reference:receipt};
+  const [created]=await sql`SELECT public.nyil_create_finance_expense(${JSON.stringify(payload)}::jsonb,${email}) AS id`;
+  const [row]=await sql`SELECT * FROM public.finance_expenses WHERE id=${created.id}`;
+  return response({expense:row},201,origin);
+ }
  if(request.method==='GET'&&path==='/admin/finance/invoices'){
   const rows=await sql`SELECT i.id,i.company_code,i.direction,i.invoice_number,i.contact_name,i.issue_date,i.due_date,i.currency,i.subtotal,i.total_amount,i.paid_amount,i.total_amount-i.paid_amount AS outstanding,i.status,CASE WHEN i.status IN ('issued','partially_paid') AND i.due_date<CURRENT_DATE THEN 'overdue' ELSE i.status END AS display_status,i.journal_id,j.journal_number,i.created_by,i.created_at FROM public.finance_invoices i JOIN public.finance_journals j ON j.id=i.journal_id ORDER BY i.issue_date DESC,i.created_at DESC LIMIT 500`;
   return response({invoices:rows},200,origin);
