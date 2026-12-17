@@ -87,6 +87,6 @@ This is a working accounting foundation, not yet the complete finance scope desc
 - Cross-company consolidation, intercompany transactions and elimination journals; current company management and per-company base-currency reporting are implemented, but consolidation is not.
 - Company-level finance roles and permissions beyond the existing single-admin authentication gate.
 - Budget revision history, amendment approvals and variance drill-down; current budget records and account-level actual aggregation are implemented.
-- Export/print support, a formal period-close checklist, and comprehensive end-to-end tests against a production-like database.
+- A formal period-close checklist and comprehensive end-to-end tests against a production-like database; CSV export and print support are implemented.
 
 Do not deploy the finance module to production until the gaps above are implemented or explicitly removed from the agreed scope, all checks pass, and the production migrations have been reviewed.
