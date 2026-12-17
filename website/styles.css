@@ -1692,24 +1692,3 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
 @media(prefers-reduced-motion:reduce){
  .site-header .language-utility::after,.site-header .theme-button::after,.gp-header .language-utility::after,.gp-header .theme-button::after{animation:none;display:none}
 }
-
-
-/* Professional site footer */
-.site-footer{padding:54px max(7vw,24px) 22px;background:#07111f;border-top:1px solid var(--line);color:#f2f0e8}
-.footer-main{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:clamp(28px,6vw,84px);padding-bottom:38px}
-.footer-brand{max-width:390px}
-.footer-logo{display:inline-flex;align-items:center;gap:12px;color:#f2f0e8;text-decoration:none;font:800 22px Manrope, sans-serif;letter-spacing:.08em}
-.footer-logo img{width:42px;height:42px;object-fit:contain}
-.footer-logo small{display:block;margin-top:2px;color:var(--gold);font:700 8px "DM Sans",sans-serif;letter-spacing:.2em}
-.footer-brand p{max-width:360px;margin:18px 0 0;color:#a7afbd;font-size:12px;line-height:1.9}
-.footer-links,.footer-contact{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
-.footer-links h2,.footer-contact h2{margin:4px 0 8px;color:#f2f0e8;font-size:13px;font-weight:700;letter-spacing:.04em}
-.footer-links a,.footer-contact a{color:#a7afbd;font-size:11px;line-height:1.6;text-decoration:none;transition:color .2s}
-.footer-links a:hover,.footer-contact a:hover{color:var(--gold)}
-.footer-bottom{max-width:1240px;margin:0 auto;padding-top:20px;border-top:1px solid #ffffff1c;display:flex;align-items:center;justify-content:space-between;gap:18px;color:#8791a0;font-size:10px;line-height:1.7}
-.back-top{width:36px;height:36px;display:grid;place-items:center;border:1px solid #455060;border-radius:50%;color:var(--gold);font-size:19px;text-decoration:none;flex:0 0 auto;transition:background .2s,border-color .2s}
-.back-top:hover{background:#ffffff0c;border-color:var(--gold)}
-@media(max-width:700px){.site-footer{padding:42px 24px 18px}.footer-main{grid-template-columns:1fr 1fr;gap:30px 22px;padding-bottom:28px}.footer-brand{grid-column:1/-1}.footer-bottom{align-items:flex-start;font-size:9px}}
-@media(max-width:420px){.footer-main{grid-template-columns:1fr}.footer-brand{grid-column:auto}.footer-links,.footer-contact{gap:10px}}
-:root[data-content-direction="rtl"] .footer-main,:root[data-content-direction="rtl"] .footer-bottom{direction:rtl}
-:root[data-content-direction="rtl"] .footer-links,:root[data-content-direction="rtl"] .footer-contact{align-items:flex-start}
