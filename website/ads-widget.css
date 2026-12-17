@@ -1,4 +1,4 @@
-.nyil-ad-carousel{width:min(760px,calc(100% - 40px));margin:16px auto 22px;position:relative;z-index:2;animation:nyilAdReveal .55s ease both}
+.nyil-ad-carousel{width:min(860px,calc(100% - 40px));margin:16px auto 22px;position:relative;z-index:2;animation:nyilAdReveal .55s ease both}
 .nyil-ad-shell{overflow:visible;border:0;border-radius:18px;background:transparent;box-shadow:0 20px 34px -17px #000a,0 9px 18px -12px #0008;position:relative}
 .nyil-ad-frame{position:relative;display:block;width:100%;aspect-ratio:1/1;min-height:0;max-height:none;overflow:hidden;border-radius:14px;background:#08172e;isolation:isolate}
 .nyil-ad-frame:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#8f6b24 0%,#f9e6a0 24%,#c79a37 52%,#fff0b5 76%,#9b7428 100%);box-shadow:0 2px 12px #e0bd67aa,0 5px 18px #0009;pointer-events:none}
