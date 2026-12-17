@@ -4,6 +4,7 @@
 The finance module is an authenticated workspace inside the existing NYIL admin console. It uses the shared Neon/Postgres database and the existing admin authentication gate. It is not a standalone demo or a separate application.
 
 ## Implemented foundations
+- Company master with base currency, automatic starter chart of accounts and an initial fiscal period for each new company.
 - Company-scoped chart of accounts with account types and active/inactive state.
 - Double-entry journal posting with debit/credit balance checks at the API and database layers.
 - Posted journal immutability; corrections use a linked reversal journal.
@@ -22,6 +23,8 @@ The finance module is an authenticated workspace inside the existing NYIL admin 
 
 ## API routes
 All routes below are protected by the existing admin authentication check:
+- GET|POST /admin/finance/companies
+- PATCH /admin/finance/companies/:code
 - GET|POST /admin/finance/accounts
 - PATCH /admin/finance/accounts/:id
 - GET|POST /admin/finance/journals
@@ -50,6 +53,7 @@ All routes below are protected by the existing admin authentication check:
 6. 20261222_finance_periods_budgets_fx.sql
 7. 20261223_finance_receivables_payables.sql
 8. 20261224_finance_expenses.sql
+9. 20261225_finance_companies.sql
 
 Apply migrations in chronological order. Test on a Neon branch copied from the production branch before applying to production. The validation branch used during development is nyil-finance-validation.
 
