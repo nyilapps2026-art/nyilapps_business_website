@@ -48,10 +48,13 @@ jobs:
           const periods = fs.readFileSync('database/migrations/20261222_finance_periods_budgets_fx.sql','utf8');
           const invoices = fs.readFileSync('database/migrations/20261223_finance_receivables_payables.sql','utf8');
           const expenses = fs.readFileSync('database/migrations/20261224_finance_expenses.sql','utf8');
+          const companies = fs.readFileSync('database/migrations/20261225_finance_companies.sql','utf8');
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
           const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
           const required = [
             [api, '/admin/finance/accounts', 'Finance account API'],
+            [api, '/admin/finance/companies', 'Finance company API'],
+            [api, 'nyil_create_finance_company', 'Company bootstrap API'],
             [api, '/admin/finance/journals', 'Finance journal API'],
             [api, '/reverse', 'Journal reversal API'],
             [api, '/admin/finance/bank-accounts', 'Bank account API'],
@@ -91,7 +94,9 @@ jobs:
             [expenses, 'finance_expenses', 'Expense voucher schema'],
             [expenses, 'nyil_create_finance_expense', 'Expense posting function'],
             [expenses, 'Posted expense vouchers are immutable', 'Expense voucher immutability'],
-            [ui, "['overview','accounts','bank','invoices','expenses','periods','budgets','rates','statements','journals','reports']", 'Finance module navigation'],
+            [companies, 'finance_companies', 'Company master schema'],
+            [companies, 'nyil_create_finance_company', 'Company bootstrap function'],
+            [ui, "['overview','companies','accounts','bank','invoices','expenses','periods','budgets','rates','statements','journals','reports']", 'Finance module navigation'],
           ];
           for (const [source, token, label] of required) {
             if (!source.includes(token)) throw new Error(label + ' is missing');
