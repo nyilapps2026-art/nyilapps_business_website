@@ -1,0 +1,12 @@
+.nyil-brand-original{display:flex;align-items:center;gap:inherit;min-width:0}
+.nyil-brand-date{display:flex;flex-direction:column;justify-content:center;gap:4px;min-width:0;max-width:205px;padding-inline-start:13px;border-inline-start:1px solid #d9b65d88;position:relative;animation:nyilCalendarIn .45s ease both}
+.nyil-brand-date:before{content:"";position:absolute;inset-inline-start:0;top:50%;width:3px;height:24px;transform:translate(-50%,-50%);border-radius:3px;background:linear-gradient(180deg,#fff0b5,#d9b65d,#9c7428);box-shadow:0 0 10px #d9b65d66}
+.nyil-brand-date-label{font-size:8px;line-height:1.2;font-weight:800;letter-spacing:.16em;color:#e4c575;white-space:nowrap}
+.nyil-brand-date-value{font-size:11px;line-height:1.45;font-weight:650;letter-spacing:0;color:#f4f0e6;white-space:normal;max-width:190px}
+.nyil-brand-date[hidden],.nyil-brand-original[hidden]{display:none!important}
+@keyframes nyilCalendarIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.site-header .nyil-calendar-brand{gap:0;min-width:0}.gp-header .nyil-calendar-brand,.kc-header .nyil-calendar-brand{gap:0;min-width:0}
+.kc-header .nyil-brand-date-value{color:var(--text)}
+@media(max-width:760px){.nyil-brand-date{max-width:155px;padding-inline-start:10px}.nyil-brand-date-value{font-size:10px;max-width:145px}.nyil-brand-date-label{font-size:7px}}
+@media(max-width:420px){.site-header .nyil-brand-date,.gp-header .nyil-brand-date,.kc-header .nyil-brand-date{max-width:128px}.nyil-brand-date-value{font-size:9px;max-width:120px}.nyil-brand-date-label{letter-spacing:.1em}}
+@media(prefers-reduced-motion:reduce){.nyil-brand-date{animation:none}}
