@@ -34,6 +34,8 @@ jobs:
         run: |
           node --check functions/api/src/finance.mjs
           node --check functions/api/src/index.mjs
+      - name: Test finance calendar date validation
+        run: node --test functions/api/src/finance-date.test.mjs
       - name: Verify finance route, authentication and database protections
         run: |
           node <<'NODE'
@@ -110,6 +112,7 @@ jobs:
           for (const [source, token, label] of required) {
             if (!source.includes(token)) throw new Error(label + ' is missing');
           }
+          if (!api.includes('function isIsoDate(value)') || !api.includes('date.toISOString().slice(0,10)===value')) throw new Error('Calendar date validation is missing');
           if (!api.includes("FILTER (WHERE j.status='posted')")) throw new Error('Reports must exclude non-posted journal lines');
           console.log('Finance API, company controls, journals, bank reconciliation, periods, budgets, FX, invoices, expenses, statements and cash-flow checks passed.');
           NODE
