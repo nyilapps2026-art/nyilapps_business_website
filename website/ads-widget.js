@@ -17,8 +17,7 @@ async function init(){
   const controls=make('div','nyil-ad-controls'),prev=make('button','nyil-ad-arrow','‹'),next=make('button','nyil-ad-arrow','›'),dots=make('div','nyil-ad-dots');
   prev.type=next.type='button';prev.setAttribute('aria-label','Previous advertisement');next.setAttribute('aria-label','Next advertisement');
   const image=make('img','nyil-ad-image');image.decoding='async';image.loading='eager';
-  const link=make('a','nyil-ad-link');link.target='_blank';link.rel='noopener noreferrer';
-  const media=make('div','nyil-ad-media');media.append(image);link.append(media);
+  const link=make('a','nyil-ad-link');link.target='_blank';link.rel='noopener noreferrer';link.append(image);
   content.append(badge,title,counter);frame.append(link,content);controls.append(prev,dots,next);shell.append(frame,controls);section.append(shell);
   const header=document.querySelector('header');
   if(header)header.insertAdjacentElement('afterend',section);else{const main=document.querySelector('main');if(main)main.insertAdjacentElement('beforebegin',section);else document.body.prepend(section);}
@@ -29,8 +28,7 @@ async function init(){
    image.src=slide.image_url;image.alt=slide.alt||slide.title||'NYIL featured advertisement';
    title.textContent=slide.title||'';content.hidden=!slide.title;
    counter.textContent=(current+1)+' / '+slides.length;
-   if(destination){link.href=destination;link.hidden=false;}else{link.removeAttribute('href');link.hidden=true;media.replaceChildren(image);frame.insertBefore(media,content);}
-   if(destination){if(media.parentElement!==link)link.replaceChildren(media);if(frame.contains(media))frame.replaceChild(link,media);}
+   if(destination){link.href=destination;link.style.pointerEvents='auto';link.setAttribute('aria-label',slide.title||image.alt);}else{link.removeAttribute('href');link.style.pointerEvents='none';link.removeAttribute('aria-label');}
    dotButtons.forEach((dot,index)=>{dot.classList.toggle('active',index===current);dot.setAttribute('aria-current',index===current?'true':'false');});
    section.dataset.slide=String(current+1);
   }
