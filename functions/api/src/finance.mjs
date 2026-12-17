@@ -239,6 +239,12 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   return response({budget:row},200,origin);
  }
 
+ if(request.method==='GET'&&path==='/admin/finance/reports/tax'){
+  const from=safeText(url.searchParams.get('from')||new Date().toISOString().slice(0,4)+'-01-01',10),to=safeText(url.searchParams.get('to')||new Date().toISOString().slice(0,10),10),company=safeText(url.searchParams.get('company')||'',24).toUpperCase();
+  if(!isIsoDate(from)||!isIsoDate(to)||to<from)return response({error:'Invalid tax reporting date range.'},400,origin);
+  const rows=await sql`SELECT i.company_code,t.tax_code,t.name,t.jurisdiction,t.direction,i.currency,count(*) AS invoice_count,sum(i.subtotal) AS taxable_base,sum(i.tax_amount) AS tax_amount,sum(i.total_amount) AS gross_amount FROM public.finance_invoices i JOIN public.finance_tax_codes t ON t.id=i.tax_code_id WHERE i.status<>'cancelled' AND i.issue_date BETWEEN ${from}::date AND ${to}::date AND (${company}='' OR i.company_code=${company}) GROUP BY i.company_code,t.id,i.currency ORDER BY i.company_code,t.direction,t.tax_code,i.currency`;
+  return response({period:{from,to,company:company||null},tax_summary:rows},200,origin);
+ }
  if(request.method==='GET'&&path==='/admin/finance/reports/statements'){
   const from=safeText(url.searchParams.get('from')||new Date().toISOString().slice(0,4)+'-01-01',10),to=safeText(url.searchParams.get('to')||new Date().toISOString().slice(0,10),10);
   if(!isIsoDate(from)||!isIsoDate(to)||to<from)return response({error:'Invalid reporting date range.'},400,origin);
