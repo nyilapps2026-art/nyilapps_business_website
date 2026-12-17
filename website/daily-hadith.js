@@ -70,10 +70,9 @@ function init(){
    timer=window.setTimeout(showTranslation,(duration+1.25)*1000);
   });
  }
- showTranslation();
  const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',section);else{const main=document.querySelector('main');if(main)main.insertAdjacentElement('beforebegin',section);else document.body.prepend(section);}
  function keepAboveAds(){const ad=document.querySelector('.nyil-ad-carousel');if(ad&&section.nextElementSibling!==ad)ad.insertAdjacentElement('beforebegin',section);}
- keepAboveAds();const observer=new MutationObserver(keepAboveAds);observer.observe(document.body,{childList:true,subtree:true});
+ keepAboveAds();showTranslation();const observer=new MutationObserver(keepAboveAds);observer.observe(document.body,{childList:true,subtree:true});
  window.addEventListener('pagehide',()=>{if(timer)window.clearTimeout(timer);if(raf)window.cancelAnimationFrame(raf);observer.disconnect();},{once:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
