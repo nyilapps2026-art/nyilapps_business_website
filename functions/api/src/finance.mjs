@@ -101,6 +101,12 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  }
  const closePeriod=path.match(/^\/admin\/finance\/fiscal-periods\/([a-f0-9-]{36})\/close$/i);
  if(closePeriod&&request.method==='POST'){
+  const [period]=await sql`SELECT id,company_code,start_date,end_date FROM public.finance_fiscal_periods WHERE id=${closePeriod[1]} AND status='open'`;
+  if(!period)return response({error:'Open fiscal period not found.'},404,origin);
+  const [pending]=await sql`SELECT count(*)::int AS count FROM public.finance_bank_transactions t JOIN public.finance_bank_accounts b ON b.id=t.bank_account_id WHERE b.company_code=${period.company_code} AND t.transaction_date BETWEEN ${period.start_date} AND ${period.end_date} AND t.status='unmatched'`;
+  if(Number(pending.count)>0)return response({error:'Reconcile all bank statement transactions before closing this period.'},409,origin);
+  const [drafts]=await sql`SELECT count(*)::int AS count FROM public.finance_budgets WHERE fiscal_period_id=${period.id} AND status='draft'`;
+  if(Number(drafts.count)>0)return response({error:'Approve or remove draft budgets before closing this period.'},409,origin);
   const [row]=await sql`UPDATE public.finance_fiscal_periods SET status='closed',closed_by=${email},closed_at=now() WHERE id=${closePeriod[1]} AND status='open' RETURNING *`;
   if(!row)return response({error:'Open fiscal period not found.'},404,origin);
   await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.period.close',${JSON.stringify({period_id:row.id,company_code:row.company_code})}::jsonb)`;
