@@ -175,10 +175,10 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  const creditParts=path.split('/');
  const creditInvoice=creditParts.length===6&&creditParts[1]==='admin'&&creditParts[2]==='finance'&&creditParts[3]==='invoices'&&/^[a-f0-9-]{36}$/i.test(creditParts[4])&&creditParts[5]==='credit-notes'?[path,creditParts[4]]:null;
  if(creditInvoice&&request.method==='POST'){
-  const b=await request.json(),number=safeText(b.credit_note_number,80),date=safeText(b.credit_date,10),reason=safeText(b.reason,500);
-  if(!number||!isIsoDate(date)||!reason)return response({error:'Invalid credit note details.'},400,origin);
+  const b=await request.json(),number=safeText(b.credit_note_number,80),date=safeText(b.credit_date,10),reason=safeText(b.reason,500),amount=Number(b.amount);
+  if(!number||!isIsoDate(date)||!reason||!Number.isFinite(amount)||amount<=0)return response({error:'Invalid credit note details.'},400,origin);
   try{
-   const [created]=await sql`SELECT public.nyil_create_finance_credit_note(${creditInvoice[1]}::uuid,${number},${date}::date,${reason},${email}) AS id`;
+   const [created]=await sql`SELECT public.nyil_create_finance_credit_note(${creditInvoice[1]}::uuid,${number},${amount},${date}::date,${reason},${email}) AS id`;
    return response({credit_note:{id:created.id},message:'Credit note posted and invoice reversed.'},201,origin);
   }catch(error){
    const message=String(error?.message||'Could not post credit note.');
