@@ -33,6 +33,9 @@ jobs:
           node --check website/website-orders-i18n.js
           node --check website/app-orders.js
           node --check website/app-orders-i18n.js
+          node --check website/knowledge-center.js
+          test -s website/knowledge-center.html
+          test -s website/knowledge-center.css
           node --check functions/api/src/index.mjs
       - name: Validate app development request flow
         run: |
