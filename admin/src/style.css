@@ -82,3 +82,8 @@ body{background:radial-gradient(ellipse at 70% -15%,#173d70 0,transparent 42%),v
 .language-tabs button i{display:inline-grid;place-items:center;width:15px;height:15px;margin-left:4px;border-radius:50%;font-size:10px;font-style:normal}.language-tabs button i.complete{background:#1d6b4a;color:#d8ffea}.language-tabs button i.incomplete{background:#5c4824;color:#ffe2a1}
 .knowledge-editor-modal .language-editor .field-head span{font-weight:700;color:var(--gold)}
 @media(max-width:760px){.ads-manager-grid{grid-template-columns:1fr}.ads-settings,.ads-save-row{align-items:flex-start;flex-direction:column}.ads-rotation{width:100%;justify-content:space-between}}
+
+/* Refined advertisement manager controls */
+.ads-editor-preview{display:block;aspect-ratio:16/6;object-fit:cover;border:1px solid #c99e42;border-bottom:4px solid #e0bd67;box-shadow:0 12px 24px -12px #000c,0 3px 10px #d9b65d35}
+.ads-editor-card>label small{font-size:10px;font-weight:500;color:var(--muted);line-height:1.5}
+.ads-editor-card input[type=number]{max-width:180px}
