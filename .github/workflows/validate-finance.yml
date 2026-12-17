@@ -130,6 +130,8 @@ jobs:
             [ui, 'recordRefund', 'Invoice refund UI'],
             [ui, 'createCreditNote', 'Invoice credit note UI'],
             [ui, 'auditEvents', 'Finance audit review UI'],
+            [ui, 'exportCsv', 'Finance CSV export'],
+            [ui, 'printStatements', 'Finance print support'],
             [ui, 'tax_code_id', 'Invoice tax selector'],
             [ui, "['overview','companies','accounts','bank','invoices','taxes','expenses','periods','budgets','rates','statements','journals','reports','audit']", 'Finance module navigation'],
           ];
