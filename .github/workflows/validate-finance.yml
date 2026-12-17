@@ -45,6 +45,7 @@ jobs:
           const reversals = fs.readFileSync('database/migrations/20261219_finance_reversals.sql','utf8');
           const banking = fs.readFileSync('database/migrations/20261220_finance_banking.sql','utf8');
           const opening = fs.readFileSync('database/migrations/20261221_finance_bank_opening.sql','utf8');
+          const periods = fs.readFileSync('database/migrations/20261222_finance_periods_budgets_fx.sql','utf8');
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
           const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
           const required = [
@@ -54,6 +55,9 @@ jobs:
             [api, '/admin/finance/bank-accounts', 'Bank account API'],
             [api, '/admin/finance/bank-transactions', 'Bank statement API'],
             [api, 'nyil_match_bank_transaction', 'Bank reconciliation API'],
+            [api, '/admin/finance/fiscal-periods', 'Fiscal period API'],
+            [api, '/admin/finance/budgets', 'Budget API'],
+            [api, '/admin/finance/exchange-rates', 'Exchange rate API'],
             [api, '/admin/finance/reports', 'Finance reports API'],
             [router, 'handleFinanceRoute', 'Finance router integration'],
             [router, 'const email = await admin(request)', 'Admin authentication gate'],
@@ -68,7 +72,12 @@ jobs:
             [reversals, 'source_journal_id uuid NOT NULL UNIQUE', 'One reversal per source journal'],
             [banking, 'finance_bank_accounts', 'Bank ledger schema'],
             [banking, 'nyil_match_bank_transaction', 'Bank reconciliation integrity function'],
-            [opening, 'nyil_create_finance_bank_account', 'Bank opening balance journal function']
+            [opening, 'nyil_create_finance_bank_account', 'Bank opening balance journal function'],
+            [periods, 'finance_fiscal_periods', 'Fiscal period schema'],
+            [periods, 'nyil_finance_require_open_period', 'Open fiscal period enforcement'],
+            [periods, 'finance_budgets', 'Budget schema'],
+            [periods, 'finance_exchange_rates', 'Effective-dated FX rate schema'],
+            [ui, "['overview','accounts','bank','periods','budgets','rates','journals','reports']", 'Finance module navigation']
           ];
           for (const [source, token, label] of required) {
             if (!source.includes(token)) throw new Error(label + ' is missing');
