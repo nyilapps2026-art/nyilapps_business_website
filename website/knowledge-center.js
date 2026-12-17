@@ -21,8 +21,6 @@ const categoryText=(value)=>typeof value==='string'?(language==='en'?value:''):(
 const text=(key)=>((UI[language]||UI.en)[key]||UI.en[key]||key);
 const langSelect=document.getElementById('kcLanguage'),search=document.getElementById('kcSearch'),category=document.getElementById('kcCategory'),grid=document.getElementById('kcGrid'),status=document.getElementById('kcStatus'),count=document.getElementById('kcCount'),articleView=document.getElementById('kcArticle'),articleContent=document.getElementById('kcArticleContent');
 let articles=[],filter='all',language='en';
-const text=(key)=>((UI[language]||UI.en)[key]||(fallback[language]||{})[key]||UI.en[key]||key);
-const localized=(value)=>typeof value==='string'?value:(value?.[language]||value?.en||Object.values(value||{}).find(v=>typeof v==='string'&&v.trim())||'');
 const escape=(v)=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const safeImage=(url)=>/^https:\/\//i.test(url||'')?url:'';
 function setLanguage(next){language=LANGS.includes(next)?next:'en';langSelect.value=language;document.documentElement.lang=language;document.documentElement.dir=['ps','fa','ar'].includes(language)?'rtl':'ltr';document.querySelectorAll('[data-i]').forEach(node=>node.textContent=text(node.dataset.i));document.querySelectorAll('[data-i-placeholder]').forEach(node=>node.placeholder=text(node.dataset.iPlaceholder));const theme=document.getElementById('kcTheme');if(theme)theme.setAttribute('aria-label',text('theme'));const stored=localStorage.getItem('nyil-language');if(stored!==language){try{localStorage.setItem('nyil-language',language)}catch{}}renderCategories();render();}
