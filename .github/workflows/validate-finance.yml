@@ -70,6 +70,7 @@ jobs:
             [api, '/admin/finance/bank-transactions', 'Bank statement API'],
             [api, 'nyil_match_bank_transaction', 'Bank reconciliation API'],
             [api, '/admin/finance/fiscal-periods', 'Fiscal period API'],
+            [api, 'close-checklist', 'Fiscal period close checklist API'],
             [api, '/admin/finance/budgets', 'Budget API'],
             [api, '/admin/finance/exchange-rates', 'Exchange rate API'],
             [api, '/admin/finance/invoices', 'Receivables and payables API'],
@@ -137,6 +138,7 @@ jobs:
             [ui, 'auditEvents', 'Finance audit review UI'],
             [ui, 'exportCsv', 'Finance CSV export'],
             [ui, 'printStatements', 'Finance print support'],
+            [ui, 'loadCloseChecklist', 'Fiscal period close checklist UI'],
             [ui, 'tax_code_id', 'Invoice tax selector'],
             [ui, "['overview','companies','accounts','bank','invoices','taxes','expenses','periods','budgets','rates','statements','journals','reports','audit']", 'Finance module navigation'],
           ];
