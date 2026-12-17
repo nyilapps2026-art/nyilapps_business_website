@@ -356,7 +356,7 @@ function syncPublicPage(){
   const pageAliases = { home: 'products', webdevBuilder: 'website-development' };
   const page = ['about', 'products', 'app-development', 'website-development', 'contact'].includes(hash)
     ? hash
-    : pageAliases[hash];
+    : (pageAliases[hash] || (hash === '' ? 'products' : null));
   // Ignore in-page anchors such as #main-content instead of hiding the
   // currently active page and silently falling back to Products.
   if (!page) return;
