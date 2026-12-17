@@ -1,0 +1,71 @@
+name: Validate NYIL Finance Module
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - "admin/src/Finance.tsx"
+      - "admin/src/finance.css"
+      - "admin/src/App.tsx"
+      - "functions/api/src/finance.mjs"
+      - "functions/api/src/index.mjs"
+      - "database/migrations/**"
+      - ".github/workflows/validate-finance.yml"
+  push:
+    branches: [main, feature/nyil-global-finance-module]
+    paths:
+      - "admin/src/Finance.tsx"
+      - "admin/src/finance.css"
+      - "admin/src/App.tsx"
+      - "functions/api/src/finance.mjs"
+      - "functions/api/src/index.mjs"
+      - "database/migrations/**"
+      - ".github/workflows/validate-finance.yml"
+
+jobs:
+  finance-validation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check API module syntax
+        run: |
+          node --check functions/api/src/finance.mjs
+          node --check functions/api/src/index.mjs
+      - name: Verify finance route, authentication and database protections
+        run: |
+          node <<'NODE'
+          const fs = require('node:fs');
+          const api = fs.readFileSync('functions/api/src/finance.mjs','utf8');
+          const router = fs.readFileSync('functions/api/src/index.mjs','utf8');
+          const schema = fs.readFileSync('database/migrations/20261217_global_finance.sql','utf8');
+          const hardening = fs.readFileSync('database/migrations/20261218_finance_integrity.sql','utf8');
+          const admin = fs.readFileSync('admin/src/App.tsx','utf8');
+          const ui = fs.readFileSync('admin/src/Finance.tsx','utf8');
+          const required = [
+            [api, '/admin/finance/accounts', 'Finance account API'],
+            [api, '/admin/finance/journals', 'Finance journal API'],
+            [api, '/admin/finance/reports', 'Finance reports API'],
+            [router, 'handleFinanceRoute', 'Finance router integration'],
+            [router, 'const email = await admin(request)', 'Admin authentication gate'],
+            [admin, "import Finance from './Finance'", 'Finance dashboard import'],
+            [admin, "section==='finance'&&<Finance", 'Finance dashboard route'],
+            [ui, 'request(\'/admin/finance/accounts\')', 'Finance dashboard API client'],
+            [schema, 'nyil_create_finance_journal', 'Atomic journal function'],
+            [hardening, 'DEFERRABLE INITIALLY DEFERRED', 'Deferred journal balance validation'],
+            [hardening, 'Posted journals are immutable', 'Posted journal immutability'],
+            [hardening, 'create a reversing journal instead', 'Reversal accounting policy']
+          ];
+          for (const [source, token, label] of required) {
+            if (!source.includes(token)) throw new Error(label + ' is missing');
+          }
+          if (!api.includes("FILTER (WHERE j.status='posted')")) throw new Error('Reports must exclude non-posted journal lines');
+          console.log('Finance API, admin integration, double-entry validation and journal immutability checks passed.');
+          NODE
+      - name: Build and type-check admin dashboard
+        working-directory: admin
+        run: |
+          npm install --no-audit --no-fund
+          npm run build
