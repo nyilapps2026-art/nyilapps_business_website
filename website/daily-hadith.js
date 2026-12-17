@@ -39,20 +39,42 @@ function node(tag,cls,txt){const el=document.createElement(tag);if(cls)el.classN
 function init(){
  if(document.querySelector('.nyil-daily-hadith'))return;
  const tickerStyle=node('style','nyil-hadith-motion-style');
- tickerStyle.textContent=`.nyil-daily-hadith{width:100%;padding:8px 16px;background:var(--bg2,#0b1526);border-bottom:1px solid var(--line,#283346);color:var(--cream,#f2f0e8);font:inherit;overflow:hidden}.nyil-hadith-ticker{width:100%;min-height:38px;display:flex;align-items:center;gap:12px;white-space:nowrap;overflow:hidden}.nyil-hadith-ticker-label{flex:0 0 auto;color:var(--gold,#d9b65d);font-size:11px;font-weight:700}.nyil-hadith-ticker-language{flex:0 0 auto;color:var(--muted,#9aa1ad);font-size:10px}.nyil-hadith-ticker-window{position:relative;display:block;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;direction:ltr}.nyil-hadith-ticker-text{display:inline-block;width:max-content;max-width:none;white-space:nowrap;unicode-bidi:plaintext;will-change:transform;animation-duration:var(--ticker-duration,20s);animation-timing-function:linear;animation-iteration-count:1;animation-fill-mode:both}.nyil-hadith-ticker-text.is-flow-ltr{animation-name:nyil-hadith-enter-ltr}.nyil-hadith-ticker-text.is-flow-rtl{animation-name:nyil-hadith-enter-rtl}@keyframes nyil-hadith-enter-ltr{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@keyframes nyil-hadith-enter-rtl{from{transform:translateX(100%)}to{transform:translateX(-100%)}}.nyil-hadith-meta,.nyil-hadith-source{display:none!important}@media(prefers-reduced-motion:reduce){.nyil-hadith-ticker-text{animation:none!important;white-space:normal;max-width:100%;width:auto}}`;
+ tickerStyle.textContent=`.nyil-daily-hadith{width:100%;padding:9px 16px;background:var(--bg2,#0b1526);border-bottom:1px solid var(--line,#283346);color:var(--cream,#f2f0e8);font:inherit;overflow:hidden}.nyil-hadith-ticker{width:100%;min-height:38px;display:flex;align-items:center;gap:12px;white-space:nowrap;overflow:hidden}.nyil-hadith-ticker-label{flex:0 0 auto;color:var(--gold,#d9b65d);font-size:12px;font-weight:700}.nyil-hadith-ticker-language{flex:0 0 auto;color:var(--muted,#9aa1ad);font-size:10px}.nyil-hadith-ticker-window{position:relative;display:block;flex:1 1 auto;min-width:0;overflow:hidden;white-space:nowrap;direction:ltr}.nyil-hadith-ticker-text{display:inline-block;width:max-content;max-width:none;white-space:nowrap;unicode-bidi:plaintext;will-change:transform;animation-duration:var(--ticker-duration,20s);animation-timing-function:linear;animation-iteration-count:1;animation-fill-mode:both}.nyil-hadith-ticker-text.is-flow-ltr{animation-name:nyil-hadith-enter-ltr}.nyil-hadith-ticker-text.is-flow-rtl{animation-name:nyil-hadith-enter-rtl}@keyframes nyil-hadith-enter-ltr{from{transform:translateX(-100%)}to{transform:translateX(100%)}}@keyframes nyil-hadith-enter-rtl{from{transform:translateX(100%)}to{transform:translateX(-100%)}}.nyil-hadith-details{display:flex;flex-wrap:wrap;gap:5px 18px;padding:5px 0 1px;font-size:11px;line-height:1.6;color:var(--muted,#aab2bf);white-space:normal}.nyil-hadith-details strong{color:var(--gold,#d9b65d);font-weight:700}.nyil-hadith-source{color:var(--cream,#f2f0e8);text-decoration:underline;text-underline-offset:2px}.nyil-hadith-source:hover{color:var(--gold,#d9b65d)}@media(max-width:520px){.nyil-daily-hadith{padding:8px 10px}.nyil-hadith-ticker{gap:7px}.nyil-hadith-ticker-label{font-size:11px}.nyil-hadith-ticker-language{font-size:9px}.nyil-hadith-details{gap:3px 12px;font-size:10px}}@media(prefers-reduced-motion:reduce){.nyil-hadith-ticker-text{animation:none!important;white-space:normal;max-width:100%;width:auto}}`;
  document.head.appendChild(tickerStyle);
- const h=hadiths[getIndex()],section=node('section','nyil-daily-hadith');section.setAttribute('aria-label',labels.title);
- const ticker=node('div','nyil-hadith-ticker');ticker.append(node('span','nyil-hadith-ticker-label',labels.title));
- const language=node('span','nyil-hadith-ticker-language','عربي'),windowBox=node('div','nyil-hadith-ticker-window');
- const text=node('span','nyil-hadith-ticker-text',h.a);text.lang='ar';text.dir='rtl';windowBox.append(text);ticker.append(language,windowBox);
- const meta=node('span','nyil-hadith-meta');meta.append(node('b','',labels.narrator+': '),document.createTextNode(h.n));
- const source=node('a','nyil-hadith-source',h.r);source.href=h.u;source.target='_blank';source.rel='noopener noreferrer';source.setAttribute('aria-label',labels.source+': '+h.r);ticker.append(meta,source);section.append(ticker);
- const translations=[{label:'عربي',value:h.a,lang:'ar',dir:'auto',flow:'ltr'},{label:'پښتو',value:h.ps,lang:'ps',dir:'auto',flow:'ltr'},{label:'دري',value:h.fa,lang:'fa',dir:'auto',flow:'ltr'},{label:'English',value:h.en,lang:'en',dir:'ltr',flow:'rtl'}];let active=0,timer=null;
- function showTranslation(){const item=translations[active];language.textContent=item.label;text.textContent=item.value;text.lang=item.lang;text.dir=item.dir;text.classList.toggle('is-flow-ltr',item.flow==='ltr');text.classList.toggle('is-flow-rtl',item.flow==='rtl');text.dataset.flow=item.flow;text.style.animation='none';void text.offsetWidth;text.style.animation='';const duration=Math.max(14,Math.min(60,Math.ceil(item.value.length/5)));text.style.setProperty('--ticker-duration',duration+'s');active=(active+1)%translations.length;timer=window.setTimeout(showTranslation,(duration+1.5)*1000);}
+ const h=hadiths[getIndex()],section=node('section','nyil-daily-hadith');section.setAttribute('aria-label','حديث اليوم');
+ const ticker=node('div','nyil-hadith-ticker'),heading=node('span','nyil-hadith-ticker-label','حديث اليوم');
+ const language=node('span','nyil-hadith-ticker-language','العربية'),windowBox=node('div','nyil-hadith-ticker-window');
+ const text=node('span','nyil-hadith-ticker-text',h.a);text.lang='ar';text.dir='rtl';windowBox.append(text);ticker.append(heading,language,windowBox);
+ const details=node('div','nyil-hadith-details');
+ const narrator=node('span','nyil-hadith-meta');narrator.append(node('strong','', 'راوي: '),document.createTextNode(h.n));
+ const sourceWrap=node('span','nyil-hadith-source-wrap');sourceWrap.append(node('strong','', 'ماخذ: '));
+ const source=node('a','nyil-hadith-source',h.r);source.href=h.u;source.target='_blank';source.rel='noopener noreferrer';source.setAttribute('aria-label','د حدیث ماخذ: '+h.r);sourceWrap.append(source);
+ details.append(narrator,sourceWrap);section.append(ticker,details);
+ const translations=[
+  {label:'العربية',heading:'حديث اليوم',value:h.a,lang:'ar',dir:'rtl',flow:'ltr'},
+  {label:'پښتو',heading:'د ورځې حدیث',value:h.ps,lang:'ps',dir:'rtl',flow:'ltr'},
+  {label:'دری',heading:'حدیث روز',value:h.fa,lang:'fa',dir:'rtl',flow:'ltr'},
+  {label:'English',heading:'Hadith of the Day',value:h.en,lang:'en',dir:'ltr',flow:'rtl'}
+ ];let active=0,timer=null,raf=0;
+ function showTranslation(){
+  const item=translations[active];heading.textContent=item.heading;heading.lang=item.lang;heading.dir=item.dir;
+  language.textContent=item.label;text.textContent=item.value;text.lang=item.lang;text.dir=item.dir;
+  text.classList.toggle('is-flow-ltr',item.flow==='ltr');text.classList.toggle('is-flow-rtl',item.flow==='rtl');
+  text.style.animation='none';void text.offsetWidth;
+  raf=window.requestAnimationFrame(()=>{
+   const distance=text.scrollWidth+windowBox.clientWidth;
+   const duration=Math.max(14,Math.min(90,distance/65));
+   text.style.setProperty('--ticker-duration',duration+'s');
+   text.style.animation='';void text.offsetWidth;
+   active=(active+1)%translations.length;
+   timer=window.setTimeout(showTranslation,(duration+1.25)*1000);
+  });
+ }
  showTranslation();
  const header=document.querySelector('header');if(header)header.insertAdjacentElement('afterend',section);else{const main=document.querySelector('main');if(main)main.insertAdjacentElement('beforebegin',section);else document.body.prepend(section);}
  function keepAboveAds(){const ad=document.querySelector('.nyil-ad-carousel');if(ad&&section.nextElementSibling!==ad)ad.insertAdjacentElement('beforebegin',section);}
- keepAboveAds();const observer=new MutationObserver(keepAboveAds);observer.observe(document.body,{childList:true,subtree:true});window.addEventListener('pagehide',()=>{if(timer)window.clearTimeout(timer);observer.disconnect();},{once:true});
+ keepAboveAds();const observer=new MutationObserver(keepAboveAds);observer.observe(document.body,{childList:true,subtree:true});
+ window.addEventListener('pagehide',()=>{if(timer)window.clearTimeout(timer);if(raf)window.cancelAnimationFrame(raf);observer.disconnect();},{once:true});
 }
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init,{once:true});else init();
 })();
