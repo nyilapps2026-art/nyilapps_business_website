@@ -19,6 +19,7 @@ The finance module is an authenticated workspace inside the existing NYIL admin 
 - Account budgets linked to an open fiscal period, with draft/approved state and actual-activity aggregation.
 - Accounts receivable and payable invoices, with immutable issued invoice details and journal posting.
 - Partial and full invoice payment allocation, with payment journals, outstanding balances and paid/partially-paid status.
+- Partial payment refunds with immutable refund records, balanced reversal-side journals, refund limits per original payment and audit logging.
 - Direct expense vouchers with category and payment ledger accounts, receipt reference and automatic double-entry posting.
 - Trial balance, profit and loss, balance sheet with accumulated earnings, bank cash activity and receivables/payables aging views.
 - Account-level general-ledger drill-down with opening balances and running balances.
@@ -48,6 +49,8 @@ All routes below are protected by the existing admin authentication check:
 - GET|POST /admin/finance/tax-codes
 - GET|POST /admin/finance/invoices
 - GET /admin/finance/invoice-payments
+- GET /admin/finance/invoice-refunds
+- POST /admin/finance/invoice-payments/:id/refunds
 - POST /admin/finance/invoices/:id/payments
 - GET|POST /admin/finance/expenses
 - GET /admin/finance/reports/statements
@@ -64,12 +67,13 @@ All routes below are protected by the existing admin authentication check:
 9. 20261225_finance_companies.sql
 10. 20261226_finance_company_guards.sql
 11. 20261227_finance_invoice_taxes.sql
+12. 20261228_finance_invoice_refunds.sql
 
 Apply migrations in chronological order. Test on a Neon branch copied from the production branch before applying to production. The validation branch used during development is nyil-finance-validation.
 
 ## Production readiness gaps
 This is a working accounting foundation, not yet the complete finance scope described for NYIL. The following must be implemented and tested before the module can be called complete:
-- Jurisdiction-specific tax filing rules, exemptions, compound taxes, withholding, credit notes, refunds and invoice cancellation.
+- Jurisdiction-specific tax filing rules, exemptions, compound taxes, withholding, credit notes and invoice cancellation.
 - Income receipt workflows outside receivable invoices, receipt-file upload integration and expense receipt-file linking to the media library.
 - Payment vouchers, approval limits and maker-checker approval workflows.
 - Full cash flow statement, general ledger detail, and reconciliation of statement totals to trial balance and balance sheet.
