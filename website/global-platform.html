@@ -25,7 +25,7 @@
       <a href="#register" class="nav-cta" data-i18n="navRegister">Register interest</a>
     </nav>
     <div class="language-control">
-      <button class="language-trigger" id="globalLanguageButton" type="button" aria-haspopup="dialog" aria-controls="globalLanguageDialog" aria-expanded="false"><span class="language-trigger-icon" aria-hidden="true">文</span><span id="globalLanguageCurrent">English</span><span class="language-trigger-chevron" aria-hidden="true">⌄</span></button>
+      <button class="language-trigger" id="globalLanguageButton" type="button" aria-haspopup="dialog" aria-controls="globalLanguageDialog" aria-expanded="false"><span id="globalLanguageCurrent">English</span><span class="language-trigger-chevron" aria-hidden="true"></span></button>
     </div>
   </header>
 
@@ -181,19 +181,27 @@
     </section>
   </main>
   <div class="gp-dialog-backdrop" id="globalLanguageDialog" role="dialog" aria-modal="true" aria-labelledby="globalLanguageTitle" hidden>
-    <section class="gp-language-panel">
-      <div class="gp-dialog-head"><div><span class="eyebrow" data-i18n="languageDialogEyebrow">PERSONALIZE YOUR EXPERIENCE</span><h2 id="globalLanguageTitle" data-i18n="languageDialogTitle">Choose your language</h2><p data-i18n="languageDialogText">Select your preferred language for the NYIL Global Platform.</p><span class="gp-language-count" data-i18n="languageDialogCount">10 available languages · Choose one to continue</span></div><button class="gp-dialog-close" id="globalLanguageClose" type="button" aria-label="Close language dialog">×</button></div>
-      <div class="gp-language-grid" id="globalLanguageOptions">
-        <button type="button" data-language="en"><span class="gp-language-native" dir="auto">English</span><span class="gp-language-english" dir="ltr">English</span><span class="gp-language-check">✓</span></button>
-        <button type="button" data-language="ps"><span class="gp-language-native" dir="auto">پښتو</span><span class="gp-language-english" dir="ltr">Pashto</span><span class="gp-language-check">✓</span></button>
-        <button type="button" data-language="fa"><span class="gp-language-native" dir="auto">دری</span><span class="gp-language-english" dir="ltr">Persian</span><span class="gp-language-check">✓</span></button>
-        <button type="button" data-language="ar"><span class="gp-language-native" dir="auto">العربية</span><span class="gp-language-english" dir="ltr">Arabic</span><span class="gp-language-check">✓</span></button>
-        <button type="button" data-language="de"><span class="gp-language-native" dir="auto">Deutsch</span><span class="gp-language-english" dir="ltr">German</span><span class="gp-language-check">✓</span></button>
-        <button type="button" data-language="fr"><span class="gp-language-native" dir="auto">Français</span><span class="gp-language-english" dir="ltr">French</span><span class="gp-language-check">✓</span></button>
-        <button type="button" data-language="es"><span class="gp-language-native" dir="auto">Español</span><span class="gp-language-english" dir="ltr">Spanish</span><span class="gp-language-check">✓</span></button>
-        <button type="button" data-language="it"><span class="gp-language-native" dir="auto">Italiano</span><span class="gp-language-english" dir="ltr">Italian</span><span class="gp-language-check">✓</span></button>
-        <button type="button" data-language="pt"><span class="gp-language-native" dir="auto">Português</span><span class="gp-language-english" dir="ltr">Portuguese</span><span class="gp-language-check">✓</span></button>
-        <button type="button" data-language="nl"><span class="gp-language-native" dir="auto">Nederlands</span><span class="gp-language-english" dir="ltr">Dutch</span><span class="gp-language-check">✓</span></button>
+    <section class="gp-language-panel" aria-describedby="globalLanguageDescription">
+      <div class="gp-dialog-head">
+        <div class="gp-dialog-copy">
+          <span class="eyebrow" data-i18n="languageDialogEyebrow">PERSONALIZE YOUR EXPERIENCE</span>
+          <h2 id="globalLanguageTitle" data-i18n="languageDialogTitle">Choose your language</h2>
+          <p id="globalLanguageDescription" data-i18n="languageDialogText">Select your preferred language for the NYIL Global Platform.</p>
+          <span class="gp-language-count" data-i18n="languageDialogCount">10 available languages · Choose one to continue</span>
+        </div>
+        <button class="gp-dialog-close" id="globalLanguageClose" type="button" aria-label="Close language dialog"></button>
+      </div>
+      <div class="gp-language-grid" id="globalLanguageOptions" aria-label="Available languages">
+        <button type="button" data-language="en" aria-pressed="false"><span class="gp-language-labels"><span class="gp-language-native" dir="auto">English</span><span class="gp-language-english" dir="ltr">English</span></span><span class="gp-language-check" aria-hidden="true"></span></button>
+        <button type="button" data-language="ps" aria-pressed="false"><span class="gp-language-labels"><span class="gp-language-native" dir="auto">پښتو</span><span class="gp-language-english" dir="ltr">Pashto</span></span><span class="gp-language-check" aria-hidden="true"></span></button>
+        <button type="button" data-language="fa" aria-pressed="false"><span class="gp-language-labels"><span class="gp-language-native" dir="auto">دری</span><span class="gp-language-english" dir="ltr">Dari</span></span><span class="gp-language-check" aria-hidden="true"></span></button>
+        <button type="button" data-language="ar" aria-pressed="false"><span class="gp-language-labels"><span class="gp-language-native" dir="auto">العربية</span><span class="gp-language-english" dir="ltr">Arabic</span></span><span class="gp-language-check" aria-hidden="true"></span></button>
+        <button type="button" data-language="de" aria-pressed="false"><span class="gp-language-labels"><span class="gp-language-native" dir="auto">Deutsch</span><span class="gp-language-english" dir="ltr">German</span></span><span class="gp-language-check" aria-hidden="true"></span></button>
+        <button type="button" data-language="fr" aria-pressed="false"><span class="gp-language-labels"><span class="gp-language-native" dir="auto">Français</span><span class="gp-language-english" dir="ltr">French</span></span><span class="gp-language-check" aria-hidden="true"></span></button>
+        <button type="button" data-language="es" aria-pressed="false"><span class="gp-language-labels"><span class="gp-language-native" dir="auto">Español</span><span class="gp-language-english" dir="ltr">Spanish</span></span><span class="gp-language-check" aria-hidden="true"></span></button>
+        <button type="button" data-language="it" aria-pressed="false"><span class="gp-language-labels"><span class="gp-language-native" dir="auto">Italiano</span><span class="gp-language-english" dir="ltr">Italian</span></span><span class="gp-language-check" aria-hidden="true"></span></button>
+        <button type="button" data-language="pt" aria-pressed="false"><span class="gp-language-labels"><span class="gp-language-native" dir="auto">Português</span><span class="gp-language-english" dir="ltr">Portuguese</span></span><span class="gp-language-check" aria-hidden="true"></span></button>
+        <button type="button" data-language="nl" aria-pressed="false"><span class="gp-language-labels"><span class="gp-language-native" dir="auto">Nederlands</span><span class="gp-language-english" dir="ltr">Dutch</span></span><span class="gp-language-check" aria-hidden="true"></span></button>
       </div>
     </section>
   </div>
