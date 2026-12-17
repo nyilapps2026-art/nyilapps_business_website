@@ -16,6 +16,8 @@ The finance module is an authenticated workspace inside the existing NYIL admin 
 - Account budgets linked to an open fiscal period, with draft/approved state and actual-activity aggregation.
 - Accounts receivable and payable invoices, with immutable issued invoice details and journal posting.
 - Partial and full invoice payment allocation, with payment journals, outstanding balances and paid/partially-paid status.
+- Direct expense vouchers with category and payment ledger accounts, receipt reference and automatic double-entry posting.
+- Trial balance, profit and loss, balance sheet with accumulated earnings, bank cash activity and receivables/payables aging views.
 - English and Pashto finance workspace labels.
 
 ## API routes
@@ -36,6 +38,8 @@ All routes below are protected by the existing admin authentication check:
 - GET|POST /admin/finance/invoices
 - GET /admin/finance/invoice-payments
 - POST /admin/finance/invoices/:id/payments
+- GET|POST /admin/finance/expenses
+- GET /admin/finance/reports/statements
 
 ## Database migration order
 1. 20261217_global_finance.sql
@@ -45,15 +49,16 @@ All routes below are protected by the existing admin authentication check:
 5. 20261221_finance_bank_opening.sql
 6. 20261222_finance_periods_budgets_fx.sql
 7. 20261223_finance_receivables_payables.sql
+8. 20261224_finance_expenses.sql
 
 Apply migrations in chronological order. Test on a Neon branch copied from the production branch before applying to production. The validation branch used during development is nyil-finance-validation.
 
 ## Production readiness gaps
 This is a working accounting foundation, not yet the complete finance scope described for NYIL. The following must be implemented and tested before the module can be called complete:
 - Tax calculation and jurisdiction-specific invoice rules, credit notes, refunds and invoice cancellation.
-- Expense and income workflows with receipt/document attachments and posting to the correct ledger accounts.
+- Income receipt workflows outside receivable invoices, receipt-file upload integration and expense receipt-file linking to the media library.
 - Payment vouchers, approval limits and maker-checker approval workflows.
-- Full financial statements: trial balance, general ledger detail, balance sheet, profit and loss, cash flow and aged receivables/payables.
+- Full cash flow statement, general ledger detail, and reconciliation of statement totals to trial balance and balance sheet.
 - Base-currency consolidation and FX conversion using effective-dated exchange rates.
 - Multi-company administration and company-level finance permissions.
 - Budget-vs-actual reports by account, period and company, plus budget revision controls.
