@@ -87,6 +87,54 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   const [created]=await sql`SELECT public.nyil_create_finance_journal(${JSON.stringify(payload)}::jsonb,${email}) AS id`;
   return response({journal:{id:created.id},message:'Journal posted.'},201,origin);
  }
+
+ if(request.method==='GET'&&path==='/admin/finance/fiscal-periods'){
+  const rows=await sql`SELECT id,company_code,period_name,start_date,end_date,status,created_by,created_at,closed_by,closed_at FROM public.finance_fiscal_periods ORDER BY start_date DESC,company_code`;
+  return response({periods:rows},200,origin);
+ }
+ if(request.method==='POST'&&path==='/admin/finance/fiscal-periods'){
+  const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),name=safeText(b.period_name,80),start=safeText(b.start_date,10),end=safeText(b.end_date,10);
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!name||!/^d{4}-d{2}-d{2}$/.test(start)||!/^d{4}-d{2}-d{2}$/.test(end)||end<start)return response({error:'Invalid fiscal period details.'},400,origin);
+  const [row]=await sql`INSERT INTO public.finance_fiscal_periods(company_code,period_name,start_date,end_date,created_by) VALUES(${company},${name},${start},${end},${email}) RETURNING *`;
+  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.period.create',${JSON.stringify({period_id:row.id,company_code:company,period_name:name})}::jsonb)`;
+  return response({period:row},201,origin);
+ }
+ const closePeriod=path.match(/^\/admin\/finance\/fiscal-periods\/([a-f0-9-]{36})\/close$/i);
+ if(closePeriod&&request.method==='POST'){
+  const [row]=await sql`UPDATE public.finance_fiscal_periods SET status='closed',closed_by=${email},closed_at=now() WHERE id=${closePeriod[1]} AND status='open' RETURNING *`;
+  if(!row)return response({error:'Open fiscal period not found.'},404,origin);
+  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.period.close',${JSON.stringify({period_id:row.id,company_code:row.company_code})}::jsonb)`;
+  return response({period:row},200,origin);
+ }
+ if(request.method==='GET'&&path==='/admin/finance/exchange-rates'){
+  const rows=await sql`SELECT id,from_currency,to_currency,effective_date,rate,created_by,created_at FROM public.finance_exchange_rates ORDER BY effective_date DESC,from_currency,to_currency LIMIT 500`;
+  return response({exchange_rates:rows},200,origin);
+ }
+ if(request.method==='POST'&&path==='/admin/finance/exchange-rates'){
+  const b=await request.json(),from=safeText(b.from_currency,3).toUpperCase(),to=safeText(b.to_currency,3).toUpperCase(),date=safeText(b.effective_date,10),rate=Number(b.rate);
+  if(!/^[A-Z]{3}$/.test(from)||!/^[A-Z]{3}$/.test(to)||from===to||!/^d{4}-d{2}-d{2}$/.test(date)||!Number.isFinite(rate)||rate<=0)return response({error:'Invalid exchange rate details.'},400,origin);
+  const [row]=await sql`INSERT INTO public.finance_exchange_rates(from_currency,to_currency,effective_date,rate,created_by) VALUES(${from},${to},${date},${rate},${email}) RETURNING *`;
+  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.exchange_rate.create',${JSON.stringify({rate_id:row.id,from,to,date,rate})}::jsonb)`;
+  return response({exchange_rate:row},201,origin);
+ }
+ if(request.method==='GET'&&path==='/admin/finance/budgets'){
+  const rows=await sql`SELECT b.id,b.company_code,b.currency,b.budget_amount,b.notes,b.status,b.created_by,b.created_at,b.approved_by,b.approved_at,p.id AS fiscal_period_id,p.period_name,p.start_date,p.end_date,a.id AS account_id,a.code,a.name,a.account_type,COALESCE(sum(l.debit-l.credit) FILTER (WHERE j.status='posted'),0) AS actual_net FROM public.finance_budgets b JOIN public.finance_fiscal_periods p ON p.id=b.fiscal_period_id JOIN public.finance_accounts a ON a.id=b.account_id LEFT JOIN public.finance_journals j ON j.company_code=b.company_code AND j.currency=b.currency AND j.entry_date BETWEEN p.start_date AND p.end_date LEFT JOIN public.finance_journal_lines l ON l.journal_id=j.id AND l.account_id=b.account_id GROUP BY b.id,p.id,a.id ORDER BY p.start_date DESC,a.code`;
+  return response({budgets:rows},200,origin);
+ }
+ if(request.method==='POST'&&path==='/admin/finance/budgets'){
+  const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),period=String(b.fiscal_period_id||''),account=String(b.account_id||''),currency=safeText(b.currency||'USD',3).toUpperCase(),amount=Number(b.budget_amount),notes=safeText(b.notes,1000);
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!/^[0-9a-f-]{36}$/i.test(period)||!/^[0-9a-f-]{36}$/i.test(account)||!/^[A-Z]{3}$/.test(currency)||!Number.isFinite(amount)||amount<0)return response({error:'Invalid budget details.'},400,origin);
+  const [row]=await sql`INSERT INTO public.finance_budgets(company_code,fiscal_period_id,account_id,currency,budget_amount,notes,created_by) VALUES(${company},${period},${account},${currency},${amount},${notes},${email}) RETURNING *`;
+  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.budget.create',${JSON.stringify({budget_id:row.id,company_code:company,account_id:account,amount,currency})}::jsonb)`;
+  return response({budget:row},201,origin);
+ }
+ const approveBudget=path.match(/^\/admin\/finance\/budgets\/([a-f0-9-]{36})\/approve$/i);
+ if(approveBudget&&request.method==='POST'){
+  const [row]=await sql`UPDATE public.finance_budgets SET status='approved',approved_by=${email},approved_at=now() WHERE id=${approveBudget[1]} AND status='draft' RETURNING *`;
+  if(!row)return response({error:'Draft budget not found.'},404,origin);
+  await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.budget.approve',${JSON.stringify({budget_id:row.id,company_code:row.company_code})}::jsonb)`;
+  return response({budget:row},200,origin);
+ }
  if(request.method==='GET'&&path==='/admin/finance/reports'){
   const totals=await sql`SELECT currency,sum(l.debit) AS total_debits,sum(l.credit) AS total_credits,count(DISTINCT j.id) AS posted_journals FROM public.finance_journals j JOIN public.finance_journal_lines l ON l.journal_id=j.id WHERE j.status='posted' GROUP BY currency ORDER BY currency`;
   const accounts=await sql`SELECT a.id,a.company_code,a.code,a.name,a.account_type,a.is_active,j.currency,COALESCE(sum(l.debit) FILTER (WHERE j.status='posted'),0) AS debits,COALESCE(sum(l.credit) FILTER (WHERE j.status='posted'),0) AS credits FROM public.finance_accounts a LEFT JOIN public.finance_journal_lines l ON l.account_id=a.id LEFT JOIN public.finance_journals j ON j.id=l.journal_id GROUP BY a.id,j.currency ORDER BY a.company_code,a.code`;
