@@ -182,7 +182,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
    return response({credit_note:{id:created.id},message:'Credit note posted and invoice reversed.'},201,origin);
   }catch(error){
    const message=String(error?.message||'Could not post credit note.');
-   const status=message.includes('not found')?404:message.includes('only available')||message.includes('already exists')||message.includes('Invalid')?409:500;
+   const status=message.includes('not found')?404:message.includes('only available')||message.includes('exceeds')||message.includes('already exists')||message.includes('Invalid')?409:500;
    return response({error:status===500?'Could not post credit note.':message},status,origin);
   }
  }
