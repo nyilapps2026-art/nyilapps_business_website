@@ -71,6 +71,7 @@ jobs:
             [api, 'nyil_record_finance_invoice_payment', 'Invoice payment allocation API'],
             [api, '/admin/finance/reports', 'Finance reports API'],
             [api, '/admin/finance/reports/statements', 'Financial statements API'],
+            [api, 'cash_flow_statement', 'Cash flow statement API'],
             [router, 'handleFinanceRoute', 'Finance router integration'],
             [router, 'const email = await admin(request)', 'Admin authentication gate'],
             [admin, "import Finance from './Finance'", 'Finance dashboard import'],
@@ -99,6 +100,7 @@ jobs:
             [companies, 'finance_companies', 'Company master schema'],
             [companies, 'nyil_create_finance_company', 'Company bootstrap function'],
             [ui, 'openLedger', 'General ledger drill-down UI'],
+            [ui, 'cashFlowStatement', 'Cash flow statement UI'],
             [ui, "['overview','companies','accounts','bank','invoices','expenses','periods','budgets','rates','statements','journals','reports']", 'Finance module navigation'],
           ];
           for (const [source, token, label] of required) {
