@@ -13,37 +13,28 @@ function initHeaderCalendar(){
  const brand=document.querySelector('.site-header .brand, .gp-header .brand');
  if(!brand||brand.dataset.calendarCycle==='ready')return;
  brand.dataset.calendarCycle='ready';
- const original=brand.innerHTML;
+ const slot=make('span','nyil-calendar-slot');
+ slot.setAttribute('aria-label','NYIL calendar dates');
+ slot.setAttribute('aria-live','off');
  const dateCard=make('span','nyil-calendar-card');
  const name=make('span','nyil-calendar-name'),weekday=make('span','nyil-calendar-weekday'),date=make('span','nyil-calendar-date');
- dateCard.append(name,weekday,date);
+ dateCard.append(name,weekday,date);slot.append(dateCard);
+ brand.insertAdjacentElement('afterend',slot);
  let phase=0;
  const lang=()=>{const code=(document.documentElement.lang||'en').toLowerCase().split('-')[0];return locales[code]?code:'en';};
  function showCalendar(index){
   const code=lang(),locale=locales[code],calendar=['gregory','islamic-umalqura','persian'][index];
-  const options={weekday:'long',day:'numeric',month:'long',year:'numeric',calendar,timeZone:'Asia/Kabul'};
+  const options={weekday:'long',day:'numeric',month:'short',year:'numeric',calendar,timeZone:'Asia/Kabul'};
   const formatter=new Intl.DateTimeFormat(locale+'-u-ca-'+calendar,options);
   const parts=formatter.formatToParts(new Date()),part=type=>parts.find(item=>item.type===type)?.value||'';
   const week=part('weekday'),day=part('day'),month=part('month'),year=part('year');
   name.textContent=(calendarNames[code]||calendarNames.en)[index];
   weekday.textContent=week;
   date.textContent=day+' '+month+' '+year;
-  dateCard.classList.remove('is-logo');
   dateCard.classList.remove('is-visible');void dateCard.offsetWidth;dateCard.classList.add('is-visible');
-  brand.setAttribute('aria-label',name.textContent+' — '+week+' '+date.textContent);
+  slot.setAttribute('aria-label',name.textContent+' — '+week+' '+date.textContent);
  }
- function showLogo(){
-  brand.innerHTML=original;
-  brand.classList.remove('nyil-calendar-brand');
- }
- function tick(){
-  if(phase===3)showLogo();
-  else{
-   if(!brand.classList.contains('nyil-calendar-brand')){brand.classList.add('nyil-calendar-brand');brand.replaceChildren(dateCard);}
-   showCalendar(phase);
-  }
-  phase=(phase+1)%4;
- }
+ function tick(){showCalendar(phase);phase=(phase+1)%3;}
  tick();
  window.setInterval(tick,5000);
 }
