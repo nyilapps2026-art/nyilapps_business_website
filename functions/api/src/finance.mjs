@@ -37,7 +37,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  }
  if(request.method==='GET'&&path==='/admin/finance/reports'){
   const totals=await sql`SELECT currency,sum(l.debit) AS total_debits,sum(l.credit) AS total_credits,count(DISTINCT j.id) AS posted_journals FROM public.finance_journals j JOIN public.finance_journal_lines l ON l.journal_id=j.id WHERE j.status='posted' GROUP BY currency ORDER BY currency`;
-  const accounts=await sql`SELECT a.id,a.company_code,a.code,a.name,a.account_type,a.is_active,j.currency,COALESCE(sum(l.debit),0) AS debits,COALESCE(sum(l.credit),0) AS credits FROM public.finance_accounts a LEFT JOIN public.finance_journal_lines l ON l.account_id=a.id LEFT JOIN public.finance_journals j ON j.id=l.journal_id AND j.status='posted' GROUP BY a.id,j.currency ORDER BY a.company_code,a.code`;
+  const accounts=await sql`SELECT a.id,a.company_code,a.code,a.name,a.account_type,a.is_active,j.currency,COALESCE(sum(l.debit) FILTER (WHERE j.status='posted'),0) AS debits,COALESCE(sum(l.credit) FILTER (WHERE j.status='posted'),0) AS credits FROM public.finance_accounts a LEFT JOIN public.finance_journal_lines l ON l.account_id=a.id LEFT JOIN public.finance_journals j ON j.id=l.journal_id GROUP BY a.id,j.currency ORDER BY a.company_code,a.code`;
   return response({totals,accounts},200,origin);
  }
  return response({error:'Finance endpoint not found.'},404,origin);
