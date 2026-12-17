@@ -19,6 +19,8 @@ The finance module is an authenticated workspace inside the existing NYIL admin 
 - Partial and full invoice payment allocation, with payment journals, outstanding balances and paid/partially-paid status.
 - Direct expense vouchers with category and payment ledger accounts, receipt reference and automatic double-entry posting.
 - Trial balance, profit and loss, balance sheet with accumulated earnings, bank cash activity and receivables/payables aging views.
+- Account-level general-ledger drill-down with opening balances and running balances.
+- Base-currency conversion of financial statement amounts using the latest effective-dated direct or inverse FX rate.
 - English and Pashto finance workspace labels.
 
 ## API routes
@@ -26,6 +28,7 @@ All routes below are protected by the existing admin authentication check:
 - GET|POST /admin/finance/companies
 - PATCH /admin/finance/companies/:code
 - GET|POST /admin/finance/accounts
+- GET /admin/finance/accounts/:id/ledger
 - PATCH /admin/finance/accounts/:id
 - GET|POST /admin/finance/journals
 - POST /admin/finance/journals/:id/reverse
