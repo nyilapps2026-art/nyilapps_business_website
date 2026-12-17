@@ -137,3 +137,11 @@ body.gp-dialog-open{overflow:hidden}
 .mobile-menu-toggle[aria-expanded="true"] span:last-child{transform:translateY(-7px) rotate(-45deg)}
 @media(max-width:900px){.gp-header{height:72px;gap:12px;padding:0 20px}.mobile-menu-toggle{display:flex}.gp-header nav{display:none;position:absolute;top:100%;inset-inline:12px;z-index:30;align-items:stretch;flex-direction:column;gap:0;margin:0;padding:9px;border:1px solid #d9b65d66;border-radius:12px;background:#0b1e3d;box-shadow:0 18px 45px #0008}.gp-header nav.is-open{display:flex}.gp-header nav a{padding:13px 14px;border-radius:7px;font-size:12px}.gp-header nav a:hover{background:#ffffff0c}.gp-header nav .nav-cta{margin-top:5px;text-align:center}.language-control{margin-inline-start:auto}}
 @media(max-width:480px){.gp-header{padding:0 14px}.brand{font-size:16px;gap:8px}.brand img{width:32px;height:32px}.brand small{font-size:6px;letter-spacing:.16em}.language-trigger{padding:8px 9px;font-size:10px}.language-trigger-icon{display:none}}
+
+/* Language chooser: separate native and English labels into clear rows */
+.gp-language-grid button{display:grid;grid-template-columns:minmax(0,1fr) 22px;grid-template-rows:auto auto;column-gap:12px;row-gap:5px;align-content:center;min-height:76px;padding:12px 15px;direction:ltr;text-align:left}
+.gp-language-native{grid-column:1;grid-row:1;display:block;min-width:0;flex:none;font-size:16px;line-height:1.35;text-align:start;unicode-bidi:plaintext;overflow-wrap:anywhere}
+.gp-language-english{grid-column:1;grid-row:2;display:block;min-width:0;font-size:11px;line-height:1.35;color:#b8c8dc;text-align:left;letter-spacing:.01em}
+.gp-language-check{grid-column:2;grid-row:1 / span 2;align-self:center;justify-self:end;flex:none}
+.gp-language-grid button:focus-visible{outline:2px solid var(--gp-gold);outline-offset:3px}
+@media(max-width:560px){.gp-dialog-backdrop{padding:12px}.gp-language-panel{padding:20px 16px;border-radius:15px;max-height:90dvh}.gp-dialog-head{gap:12px;margin-bottom:18px}.gp-dialog-head p{font-size:12px}.gp-language-grid{grid-template-columns:1fr;gap:8px}.gp-language-grid button{min-height:66px;padding:10px 13px}.gp-language-native{font-size:15px}}
