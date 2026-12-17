@@ -29,6 +29,8 @@ All routes below are protected by the existing admin authentication check:
 - PATCH /admin/finance/companies/:code
 - GET|POST /admin/finance/accounts
 - GET /admin/finance/accounts/:id/ledger
+- GET|POST /admin/finance/companies
+- PATCH /admin/finance/companies/:code
 - PATCH /admin/finance/accounts/:id
 - GET|POST /admin/finance/journals
 - POST /admin/finance/journals/:id/reverse
@@ -57,6 +59,7 @@ All routes below are protected by the existing admin authentication check:
 7. 20261223_finance_receivables_payables.sql
 8. 20261224_finance_expenses.sql
 9. 20261225_finance_companies.sql
+10. 20261226_finance_company_guards.sql
 
 Apply migrations in chronological order. Test on a Neon branch copied from the production branch before applying to production. The validation branch used during development is nyil-finance-validation.
 
