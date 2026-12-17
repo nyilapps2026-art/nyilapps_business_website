@@ -3,15 +3,9 @@
 .nyil-ad-frame{position:relative;display:block;width:100%;aspect-ratio:16/4.8;min-height:160px;max-height:360px;overflow:hidden;border-radius:16px;background:#08172e;isolation:isolate}
 .nyil-ad-frame:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#8f6b24 0%,#f9e6a0 24%,#c79a37 52%,#fff0b5 76%,#9b7428 100%);box-shadow:0 2px 12px #e0bd67aa,0 5px 18px #0009;pointer-events:none}
 .nyil-ad-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none;pointer-events:none;transition:opacity .35s ease}
-.nyil-ad-counter{position:absolute;z-index:3;right:14px;bottom:17px;padding:5px 10px;border:1px solid #f0d78c88;border-radius:999px;background:#07162fc9;color:#ffe7a6;font-size:11px;font-weight:800;letter-spacing:.06em;pointer-events:none}
-.nyil-ad-controls{display:flex;align-items:center;justify-content:center;gap:12px;padding:12px 14px 0}
-.nyil-ad-arrow{display:grid;place-items:center;width:32px;height:32px;border:1px solid #c69d43aa;border-radius:50%;background:#0a1c35;color:#f5dfaa;font-size:21px;line-height:1;cursor:pointer;transition:background .2s,border-color .2s,transform .2s}
 .nyil-ad-arrow:hover{border-color:#ffe5a0;background:#183353;transform:translateY(-1px)}
-.nyil-ad-dots{display:flex;align-items:center;justify-content:center;gap:8px}
-.nyil-ad-dot{width:7px;height:7px;padding:0;border:0;border-radius:99px;background:#8794a8;cursor:pointer;transition:width .2s ease,background .2s ease}
-.nyil-ad-dot.active{width:23px;background:#e0bd67;box-shadow:0 0 9px #e0bd6780}
 @keyframes nyilAdReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:640px){.nyil-ad-carousel{width:calc(100% - 24px);margin:16px auto 24px}.nyil-ad-frame{min-height:145px;aspect-ratio:16/8;border-radius:12px}.nyil-ad-frame:after{height:4px}.nyil-ad-shell{border-radius:12px}.nyil-ad-counter{right:9px;bottom:14px;font-size:10px}.nyil-ad-controls{padding-top:10px}}
-@media(prefers-reduced-motion:reduce){.nyil-ad-carousel{animation:none}.nyil-ad-image,.nyil-ad-dot,.nyil-ad-arrow{transition:none}}
+@media(max-width:640px){.nyil-ad-carousel{width:calc(100% - 24px);margin:16px auto 24px}.nyil-ad-frame{min-height:145px;aspect-ratio:16/8;border-radius:12px}.nyil-ad-frame:after{height:4px}.nyil-ad-shell{border-radius:12px}}
+@media(prefers-reduced-motion:reduce){.nyil-ad-carousel{animation:none}.nyil-ad-image,.nyil-ad-dot,}
 
 .nyil-ad-arrow:focus-visible,.nyil-ad-dot:focus-visible{outline:2px solid #ffe6a0;outline-offset:4px}
