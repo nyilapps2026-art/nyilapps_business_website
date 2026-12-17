@@ -54,6 +54,7 @@ All routes below are protected by the existing admin authentication check:
 - POST /admin/finance/invoices/:id/payments
 - GET|POST /admin/finance/expenses
 - GET /admin/finance/reports/statements
+- GET /admin/finance/reports/tax
 
 ## Database migration order
 1. 20261217_global_finance.sql
@@ -76,10 +77,10 @@ This is a working accounting foundation, not yet the complete finance scope desc
 - Jurisdiction-specific tax filing rules, exemptions, compound taxes, withholding, credit notes and invoice cancellation.
 - Income receipt workflows outside receivable invoices, receipt-file upload integration and expense receipt-file linking to the media library.
 - Payment vouchers, approval limits and maker-checker approval workflows.
-- Full cash flow statement, general ledger detail, and reconciliation of statement totals to trial balance and balance sheet.
-- Base-currency consolidation and FX conversion using effective-dated exchange rates.
-- Multi-company administration and company-level finance permissions.
-- Budget-vs-actual reports by account, period and company, plus budget revision controls.
-- Export/print support, period-close checklist, audit review and end-to-end tests against a production-like database.
+- Automated tie-out tests that reconcile cash-flow movements, bank activity, trial balance and balance-sheet totals across multiple companies and currencies.
+- Cross-company consolidation, intercompany transactions and elimination journals; current company management and per-company base-currency reporting are implemented, but consolidation is not.
+- Company-level finance roles and permissions beyond the existing single-admin authentication gate.
+- Budget revision history, amendment approvals and variance drill-down; current budget records and account-level actual aggregation are implemented.
+- Export/print support, a period-close checklist, formal audit-review screens, and comprehensive end-to-end tests against a production-like database.
 
 Do not deploy the finance module to production until the gaps above are implemented or explicitly removed from the agreed scope, all checks pass, and the production migrations have been reviewed.
