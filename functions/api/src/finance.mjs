@@ -176,7 +176,8 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   const rows=await sql`SELECT r.id,r.invoice_payment_id,r.invoice_id,r.refund_date,r.amount,r.refund_account_id,r.journal_id,j.journal_number,i.invoice_number,i.direction,i.contact_name,i.currency,r.created_by,r.created_at FROM public.finance_invoice_refunds r JOIN public.finance_invoices i ON i.id=r.invoice_id JOIN public.finance_journals j ON j.id=r.journal_id ORDER BY r.refund_date DESC,r.created_at DESC LIMIT 500`;
   return response({refunds:rows},200,origin);
  }
- const invoiceRefund=path.match(new RegExp('^/admin/finance/invoice-payments/([a-f0-9-]{36})/refunds
+ const refundParts=path.split('/');
+ const invoiceRefund=refundParts.length===6&&refundParts[1]==='admin'&&refundParts[2]==='finance'&&refundParts[3]==='invoice-payments'&&/^[a-f0-9-]{36}$/i.test(refundParts[4])&&refundParts[5]==='refunds'?[path,refundParts[4]]:null;
  if(invoiceRefund&&request.method==='POST'){
   const b=await request.json(),amount=Number(b.amount),account=String(b.refund_account_id||''),date=safeText(b.refund_date,10);
   if(!Number.isFinite(amount)||amount<=0||!/^[0-9a-f-]{36}$/i.test(account)||!isIsoDate(date))return response({error:'Invalid invoice refund details.'},400,origin);
