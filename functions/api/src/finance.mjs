@@ -37,7 +37,9 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
  }
  if(request.method==='POST'&&path==='/admin/finance/bank-accounts'){
   const b=await request.json(),company=safeText(b.company_code||'MAIN',24).toUpperCase(),ledger=String(b.ledger_account_id||''),bank=safeText(b.bank_name,120),name=safeText(b.account_name,120),currency=safeText(b.currency||'USD',3).toUpperCase(),number=safeText(b.account_number_masked,40),opening=Number(b.opening_balance||0);
-  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!/^[0-9a-f-]{36}$/i.test(ledger)||!bank||!name||!/^[A-Z]{3}$/.test(currency)||!Number.isFinite(opening))return response({error:'Invalid bank account details.'},400,origin);
+  if(!/^[A-Z0-9_-]{2,24}$/.test(company)||!/^[0-9a-f-]{36}$/i.test(ledger)||!bank||!name||!/^[A-Z]{3}$/.test(currency)||!Number.isFinite(opening)||opening<0)return response({error:'Invalid bank account details.'},400,origin);
+  const [duplicate]=await sql`SELECT id FROM public.finance_bank_accounts WHERE ledger_account_id=${ledger} OR (company_code=${company} AND bank_name=${bank} AND account_name=${name}) LIMIT 1`;
+  if(duplicate)return response({error:'This bank account is already registered.'},409,origin);
   const payload={company_code:company,ledger_account_id:ledger,bank_name:bank,account_name:name,account_number_masked:number,currency,opening_balance:opening};
   const [created]=await sql`SELECT public.nyil_create_finance_bank_account(${JSON.stringify(payload)}::jsonb,${email}) AS id`;
   const [row]=await sql`SELECT * FROM public.finance_bank_accounts WHERE id=${created.id}`;
@@ -52,6 +54,7 @@ export async function handleFinanceRoute({request,url,sql,email,origin,response,
   if(!/^[0-9a-f-]{36}$/i.test(bankId)||!/^d{4}-d{2}-d{2}$/.test(date)||!description||!['inflow','outflow'].includes(direction)||!Number.isFinite(amount)||amount<=0)return response({error:'Invalid bank transaction details.'},400,origin);
   const [bank]=await sql`SELECT id FROM public.finance_bank_accounts WHERE id=${bankId} AND is_active=true`;
   if(!bank)return response({error:'Active bank account not found.'},404,origin);
+  if(reference){const [duplicate]=await sql`SELECT id FROM public.finance_bank_transactions WHERE bank_account_id=${bankId} AND external_reference=${reference} LIMIT 1`;if(duplicate)return response({error:'This bank statement reference already exists.'},409,origin);}
   const [row]=await sql`INSERT INTO public.finance_bank_transactions(bank_account_id,transaction_date,external_reference,description,direction,amount,created_by) VALUES(${bankId},${date},${reference||null},${description},${direction},${amount},${email}) RETURNING *`;
   await sql`INSERT INTO public.admin_audit_log(admin_email,action,details) VALUES(${email},'finance.bank_transaction.create',${JSON.stringify({bank_transaction_id:row.id,bank_account_id:bankId,direction,amount})}::jsonb)`;
   return response({transaction:row},201,origin);
