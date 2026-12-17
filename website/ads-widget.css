@@ -93,6 +93,8 @@
 .nyil-home-feed .products-section>.section-heading h1{font-size:clamp(20px,3vw,28px);margin:0}
 .nyil-home-feed .site-footer,.nyil-home-feed .announcement{display:none!important}
 @keyframes nyilHadithNewsScroll{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.nyil-home-feed .nyil-hadith-ticker-text.is-flow-ltr{animation-name:nyilHadithNewsScrollLtr}
+@keyframes nyilHadithNewsScrollLtr{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
 @keyframes nyilHadithNewsEnter{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:translateX(0)}}
 @media(max-width:700px){.nyil-home-feed .nyil-hadith-ticker{gap:7px;min-height:44px;padding:6px 10px}.nyil-home-feed .nyil-hadith-ticker-label{font-size:10px}.nyil-home-feed .nyil-hadith-ticker-language{font-size:8px;padding:3px 5px}.nyil-home-feed .nyil-hadith-ticker-text{font-size:12px}.nyil-home-feed .nyil-hadith-meta{display:none}.nyil-home-feed .nyil-hadith-source{font-size:8px;padding:4px 6px}.nyil-home-feed .products-section{padding-top:12px}}
 @media(prefers-reduced-motion:reduce){.nyil-home-feed .nyil-hadith-ticker-text{animation:none!important;white-space:normal;width:auto}}
