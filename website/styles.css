@@ -1692,3 +1692,51 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
 @media(prefers-reduced-motion:reduce){
  .site-header .language-utility::after,.site-header .theme-button::after,.gp-header .language-utility::after,.gp-header .theme-button::after{animation:none;display:none}
 }
+
+
+/* NYIL site footer — visually aligned with the existing navy and gold identity. */
+.site-footer{
+  position:relative;isolation:isolate;margin-top:clamp(58px,8vw,100px);
+  padding:clamp(38px,5vw,62px) clamp(20px,6vw,82px) 20px;
+  color:#eaf0fa;background:linear-gradient(145deg,#081a35 0%,#07162f 58%,#0b2142 100%);
+  border-top:1px solid rgba(224,189,103,.38);
+}
+.site-footer::before{
+  content:"";position:absolute;z-index:-1;inset:0;pointer-events:none;
+  background:radial-gradient(ellipse at 12% 0%,rgba(36,78,133,.28),transparent 45%);
+}
+.footer-inner{width:min(100%,1440px);margin:0 auto}
+.footer-top{
+  display:grid;grid-template-columns:minmax(230px,1.5fr) repeat(3,minmax(145px,1fr));
+  gap:clamp(25px,4vw,58px);padding-bottom:38px;
+}
+.footer-brand-link{display:inline-flex;align-items:center;gap:12px;color:#f4e4b6;text-decoration:none;font:800 23px Manrope,var(--sans);letter-spacing:.15em}
+.footer-brand-link img{width:47px;height:47px;object-fit:contain;background:#fff;border:1px solid #e7e7e7;border-radius:10px;padding:4px}
+.footer-brand-link small{display:block;margin-top:3px;font:700 7px var(--sans);letter-spacing:.22em;color:#d9b65d}
+.footer-brand>p{max-width:340px;margin:20px 0 13px;color:#c1cde0;font-size:12px;line-height:1.9}
+.footer-location{display:block;color:#d9b65d;font-size:10px;line-height:1.7}
+.footer-column{display:flex;flex-direction:column;align-items:flex-start;gap:12px}
+.footer-column h2{margin:5px 0 7px;color:#f2d58c;font:800 11px var(--sans);letter-spacing:.13em;text-transform:uppercase}
+.footer-column>a{color:#c4d0e2;text-decoration:none;font-size:11px;line-height:1.6;transition:color .2s,transform .2s}
+.footer-column>a:hover,.footer-back-top:hover{color:#f2d58c;transform:translateX(2px)}
+.footer-contact>a span{margin-left:7px;color:#f2d58c;white-space:nowrap}
+.footer-column>a.footer-contact-cta{margin-top:5px;padding:10px 13px;border:1px solid rgba(224,189,103,.55);border-radius:7px;color:#f2d58c}
+.footer-column>a.footer-contact-cta:hover{background:rgba(224,189,103,.1)}
+.footer-bottom{display:flex;align-items:center;justify-content:space-between;gap:18px;padding-top:18px;border-top:1px solid rgba(211,224,244,.15);color:#9eafc8}
+.footer-bottom p{margin:0;font-size:10px;line-height:1.7}
+.footer-back-top{display:inline-flex;align-items:center;gap:8px;color:#d9b65d;text-decoration:none;font-size:10px;font-weight:750;white-space:nowrap;transition:color .2s,transform .2s}
+:root[data-theme="light"] .site-footer{background:linear-gradient(145deg,#e8eef8,#f5f7fc);color:#172844;border-top-color:rgba(174,132,48,.4)}
+:root[data-theme="light"] .footer-brand>p,:root[data-theme="light"] .footer-column>a{color:#60718b}
+:root[data-theme="light"] .footer-column h2,:root[data-theme="light"] .footer-location,:root[data-theme="light"] .footer-back-top{color:#926d25}
+:root[data-theme="light"] .footer-bottom{border-color:rgba(31,55,87,.15);color:#60718b}
+@media(max-width:900px){.footer-top{grid-template-columns:1.3fr 1fr 1fr;gap:28px}.footer-brand{grid-column:1/-1}.footer-brand>p{max-width:520px}}
+@media(max-width:600px){
+ .site-footer{margin-top:55px;padding:34px 20px 18px}
+ .footer-top{grid-template-columns:1fr 1fr;gap:28px 20px;padding-bottom:28px}
+ .footer-brand{grid-column:1/-1}
+ .footer-brand-link img{width:42px;height:42px}
+ .footer-column h2{font-size:10px}
+ .footer-column>a{font-size:10px}
+ .footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}
+}
+@media(prefers-reduced-motion:reduce){.footer-column>a,.footer-back-top{transition:none}}
