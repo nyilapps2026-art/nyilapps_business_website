@@ -1,10 +1,10 @@
-.nyil-ad-carousel{width:min(980px,calc(100% - 48px));margin:16px auto 22px;position:relative;z-index:2;animation:nyilAdReveal .55s ease both}
+.nyil-ad-carousel{width:min(760px,calc(100% - 40px));margin:16px auto 22px;position:relative;z-index:2;animation:nyilAdReveal .55s ease both}
 .nyil-ad-shell{overflow:visible;border:0;border-radius:18px;background:transparent;box-shadow:0 20px 34px -17px #000a,0 9px 18px -12px #0008;position:relative}
-.nyil-ad-frame{position:relative;display:block;width:100%;aspect-ratio:16/4;min-height:105px;max-height:220px;overflow:hidden;border-radius:14px;background:#08172e;isolation:isolate}
+.nyil-ad-frame{position:relative;display:block;width:100%;aspect-ratio:1/1;min-height:0;max-height:none;overflow:hidden;border-radius:14px;background:#08172e;isolation:isolate}
 .nyil-ad-frame:after{content:"";position:absolute;z-index:2;left:0;right:0;bottom:0;height:5px;background:linear-gradient(90deg,#8f6b24 0%,#f9e6a0 24%,#c79a37 52%,#fff0b5 76%,#9b7428 100%);box-shadow:0 2px 12px #e0bd67aa,0 5px 18px #0009;pointer-events:none}
 .nyil-ad-image{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center;user-select:none;-webkit-user-drag:none;pointer-events:none;transition:opacity .35s ease}
 @keyframes nyilAdReveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@media(max-width:640px){.nyil-ad-carousel{width:calc(100% - 32px);margin:12px auto 16px}.nyil-ad-frame{min-height:82px;max-height:138px;aspect-ratio:16/5.5;border-radius:10px}.nyil-ad-frame:after{height:3px}.nyil-ad-shell{border-radius:10px}}
+@media(max-width:640px){.nyil-ad-carousel{width:calc(100% - 24px);max-width:420px;margin:12px auto 16px}.nyil-ad-frame{min-height:0;max-height:none;aspect-ratio:1/1;border-radius:10px}.nyil-ad-frame:after{height:3px}.nyil-ad-shell{border-radius:10px}}
 @media(prefers-reduced-motion:reduce){.nyil-ad-carousel{animation:none}.nyil-ad-image{transition:none}}
 /* Elegant rotating calendar identity in the website header */
 .nyil-calendar-brand{min-width:clamp(150px,17vw,218px);max-width:240px;min-height:48px;justify-content:center;text-decoration:none}
