@@ -139,3 +139,8 @@
 .nyil-ad-image.is-active{opacity:1;transform:scale(1);}
 @media(max-width:640px){.nyil-ad-frame{aspect-ratio:1.17/1;}.nyil-ad-frame:after{height:3px;}}
 @media(prefers-reduced-motion:reduce){.nyil-ad-image{transition:none;transform:none;}}
+
+/* Slightly landscape ad proportion and a more visible gold underline */
+.nyil-ad-frame{aspect-ratio:1.15/1;}
+.nyil-ad-frame:after{height:7px;background:linear-gradient(90deg,#765014 0%,#bd9134 12%,#f2d77f 28%,#fff4c7 43%,#d9ad4c 59%,#f6df9b 76%,#a97825 90%,#765014 100%);box-shadow:0 0 5px rgba(255,224,145,.95),0 0 14px rgba(219,174,76,.78),0 3px 16px rgba(0,0,0,.45);}
+@media(max-width:640px){.nyil-ad-frame{aspect-ratio:1.12/1;}.nyil-ad-frame:after{height:5px;}}
