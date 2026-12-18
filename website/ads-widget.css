@@ -130,3 +130,12 @@
  .nyil-home-feed .footer-top{grid-template-columns:1fr}
  .nyil-home-feed .footer-brand{grid-column:auto}
 }
+
+/* Refined featured-ad frame: shorter profile, soft depth and a gold signature */
+.nyil-ad-frame{aspect-ratio:1.08/1;}
+.nyil-ad-shell{box-shadow:0 24px 42px -18px rgba(0,0,0,.62),0 10px 22px -13px rgba(0,0,0,.45),0 3px 14px -8px rgba(194,151,58,.38);}
+.nyil-ad-frame:after{height:5px;background:linear-gradient(90deg,#8b6420 0%,#d7b65e 18%,#fff1b9 38%,#c99a39 58%,#f8e5a1 78%,#8b6420 100%);box-shadow:0 0 9px rgba(231,194,104,.78),0 3px 16px rgba(0,0,0,.42);}
+.nyil-ad-image{opacity:0;transform:scale(1.045);transition:opacity .9s cubic-bezier(.22,.68,.2,1),transform 1.35s cubic-bezier(.2,.65,.25,1);will-change:opacity,transform;}
+.nyil-ad-image.is-active{opacity:1;transform:scale(1);}
+@media(max-width:640px){.nyil-ad-frame{aspect-ratio:1.17/1;}.nyil-ad-frame:after{height:3px;}}
+@media(prefers-reduced-motion:reduce){.nyil-ad-image{transition:none;transform:none;}}
