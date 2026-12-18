@@ -48,15 +48,23 @@ async function init(){
   if(!config?.enabled||slides.length<3)return;
   const section=make('section','nyil-ad-carousel');section.setAttribute('aria-label',labels[document.documentElement.lang]||labels.en);
   const shell=make('div','nyil-ad-shell'),frame=make('div','nyil-ad-frame');frame.setAttribute('aria-live','off');
-  const image=make('img','nyil-ad-image');image.decoding='async';image.loading='eager';image.draggable=false;
-  frame.append(image);shell.append(frame);section.append(shell);
+  const imageA=make('img','nyil-ad-image'),imageB=make('img','nyil-ad-image');
+  [imageA,imageB].forEach(image=>{image.decoding='async';image.loading='eager';image.draggable=false;image.alt='NYIL featured image';});
+  frame.append(imageA,imageB);shell.append(frame);section.append(shell);
   const header=document.querySelector('header');
   if(header)header.insertAdjacentElement('afterend',section);else{const main=document.querySelector('main');if(main)main.insertAdjacentElement('beforebegin',section);else document.body.prepend(section);}
-  let current=0,paused=false,timer=null;
+  let current=0,paused=false,timer=null,activeImage=null;
   function render(){
-   const slide=slides[current];
-   image.src=slide.image_url;image.alt=slide.alt||slide.title||'NYIL featured image';
-   section.dataset.slide=String(current+1);
+   const slide=slides[current],nextImage=activeImage===imageA?imageB:imageA;
+   nextImage.onload=()=>{
+    nextImage.classList.add('is-active');
+    if(activeImage)activeImage.classList.remove('is-active');
+    activeImage=nextImage;nextImage.onload=null;
+    section.dataset.slide=String(current+1);
+   };
+   nextImage.onerror=()=>{nextImage.onload=null;nextImage.onerror=null;};
+   nextImage.alt=slide.alt||slide.title||'NYIL featured image';
+   nextImage.src=slide.image_url;
   }
   function stop(){if(timer!==null){window.clearTimeout(timer);timer=null;}}
   function schedule(){stop();if(paused)return;const seconds=Number(slides[current].duration_seconds);const delay=(Number.isFinite(seconds)?Math.min(60,Math.max(1,seconds)):3)*1000;timer=window.setTimeout(()=>{current=(current+1)%slides.length;render();schedule();},delay);}
