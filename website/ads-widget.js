@@ -29,26 +29,25 @@ function initHeaderCalendar(){
  }
  function showCalendar(index){
   const code=lang(),calendar=calendarIds[index];
-  const options={weekday:'long',day:'numeric',month:'short',year:'numeric',calendar,timeZone:'Asia/Kabul'};
-  const formatter=new Intl.DateTimeFormat(locales[code]+'-u-ca-'+calendar,options);
+  const formatter=new Intl.DateTimeFormat(locales[code]+'-u-ca-'+calendar,{weekday:'long',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kabul'});
   const parts=formatter.formatToParts(new Date()),part=type=>parts.find(item=>item.type===type)?.value||'';
   const week=part('weekday'),day=part('day'),month=part('month'),year=part('year');
   name.textContent=(calendarNames[code]||calendarNames.en)[index];
-  weekday.textContent=week;
-  date.textContent=day+' '+month+' '+year;
+  weekday.textContent=week;date.textContent=day+' '+month+' '+year;
   dateCard.classList.remove('is-visible');void dateCard.offsetWidth;dateCard.classList.add('is-visible');
   slot.classList.add('is-active');
   slot.setAttribute('aria-label',name.textContent+' — '+week+' '+date.textContent+' — '+clock.textContent);
  }
  function startCycle(){
-  window.clearTimeout(cycleTimer);
-  phase=0;showCalendar(phase);
+  window.clearTimeout(cycleTimer);phase=0;
+  brand.classList.add('nyil-calendar-brand-hidden');
+  showCalendar(phase);
   const advance=()=>{
    if(phase<2){phase++;showCalendar(phase);cycleTimer=window.setTimeout(advance,3000);return;}
    slot.classList.remove('is-active');
-   slot.classList.add('is-returning');
+   brand.classList.remove('nyil-calendar-brand-hidden');
    brand.classList.remove('nyil-logo-return');void brand.offsetWidth;brand.classList.add('nyil-logo-return');
-   cycleTimer=window.setTimeout(()=>{slot.classList.remove('is-returning');startCycle();},3000);
+   cycleTimer=window.setTimeout(()=>{brand.classList.remove('nyil-logo-return');startCycle();},3000);
   };
   cycleTimer=window.setTimeout(advance,3000);
  }
