@@ -200,3 +200,61 @@
   .product-link.product-open::before,.product-link.product-section-link::before,.featured-details::before{animation:none;display:none}
   .product-link.product-open,.product-link.product-section-link,.featured-details{transition:none!important}
 }
+
+
+/* Header calendar cycle: all three calendars, live Kabul clock, then logo flourish */
+.nyil-calendar-slot{
+ display:block!important;flex:0 0 124px;width:124px;min-width:124px;max-width:124px;
+ align-self:center;opacity:0;transform:translateY(5px) scale(.97);
+ pointer-events:none;transition:opacity .55s ease,transform .55s cubic-bezier(.2,.75,.25,1);
+}
+.nyil-calendar-slot.is-active{opacity:1;transform:translateY(0) scale(1)}
+.nyil-calendar-slot.is-returning{opacity:0;transform:translateY(-5px) scale(.97)}
+.nyil-calendar-card{gap:3px;padding:6px 10px 7px}
+.nyil-calendar-time{color:#f1d58e;font-size:9px;font-weight:800;letter-spacing:.08em;font-variant-numeric:tabular-nums;white-space:nowrap}
+:root[data-theme="light"] .nyil-calendar-time{color:#8a641e}
+.site-header .brand.nyil-logo-return .brand-logo{
+ animation:nyilLogoReturn .9s cubic-bezier(.2,.75,.25,1) both;
+}
+.site-header .brand.nyil-logo-return .brand-name{
+ animation:nyilLogoTextReturn .9s cubic-bezier(.2,.75,.25,1) both;
+}
+@keyframes nyilLogoReturn{
+ 0%{transform:scale(.88) rotate(-5deg);filter:drop-shadow(0 0 0 rgba(222,183,88,0))}
+ 55%{transform:scale(1.12) rotate(2deg);filter:drop-shadow(0 0 12px rgba(222,183,88,.75))}
+ 100%{transform:scale(1) rotate(0);filter:drop-shadow(0 0 5px rgba(222,183,88,.28))}
+}
+@keyframes nyilLogoTextReturn{0%{opacity:.45;transform:translateX(-5px)}65%{opacity:1;transform:translateX(2px)}100%{opacity:1;transform:translateX(0)}}
+@media(max-width:1100px){
+ .nyil-calendar-slot{flex-basis:108px;width:108px;min-width:108px;max-width:108px}
+ .site-header{gap:10px}
+ .site-header nav{gap:10px;margin-inline:0}
+}
+@media(max-width:700px){
+ .nyil-calendar-slot{flex-basis:92px;width:92px;min-width:92px;max-width:92px}
+ .nyil-calendar-card{padding:5px 6px;border-radius:9px;gap:2px}
+ .nyil-calendar-name{font-size:6px;letter-spacing:.08em}
+ .nyil-calendar-weekday{font-size:8px}
+ .nyil-calendar-date,.nyil-calendar-time{font-size:7px}
+ .site-header .brand{gap:6px;min-width:0}
+ .site-header .brand-logo{width:34px;height:34px;flex-basis:34px}
+ .site-header .brand-name{font-size:14px;letter-spacing:.1em}
+ .site-header .brand-name small{font-size:6px;letter-spacing:.12em}
+ .site-header .header-actions{gap:5px;margin-inline-end:4px}
+ .site-header .language-utility #languageButtonLabel{display:none}
+ .site-header .language-utility{width:36px;min-width:36px;padding:0}
+ .site-header .theme-button{width:34px;min-width:34px}
+ .site-header .menu-toggle{width:35px;min-width:35px;height:36px;padding:0}
+}
+@media(max-width:360px){
+ .nyil-calendar-slot{flex-basis:82px;width:82px;min-width:82px;max-width:82px}
+ .site-header .brand-name{font-size:12px}
+ .site-header .brand-logo{width:30px;height:30px;flex-basis:30px}
+}
+@media(prefers-reduced-motion:reduce){
+ .nyil-calendar-slot,.site-header .brand.nyil-logo-return .brand-logo,.site-header .brand.nyil-logo-return .brand-name{animation:none!important;transition:none!important}
+}
+
+/* Reduce the overall ad card footprint while preserving its landscape shape */
+.nyil-ad-carousel{width:min(710px,calc(100% - 40px))!important;margin-left:auto!important;margin-right:auto!important}
+@media(max-width:640px){.nyil-ad-carousel{width:calc(100% - 44px)!important;max-width:370px!important}}
