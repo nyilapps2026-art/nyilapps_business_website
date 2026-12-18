@@ -14,29 +14,45 @@ function initHeaderCalendar(){
  if(!brand||brand.dataset.calendarCycle==='ready')return;
  brand.dataset.calendarCycle='ready';
  const slot=make('span','nyil-calendar-slot');
- slot.setAttribute('aria-label','NYIL calendar dates');
+ slot.setAttribute('aria-label','NYIL calendar dates and local time');
  slot.setAttribute('aria-live','off');
  const dateCard=make('span','nyil-calendar-card');
- const name=make('span','nyil-calendar-name'),weekday=make('span','nyil-calendar-weekday'),date=make('span','nyil-calendar-date');
- dateCard.append(name,weekday,date);slot.append(dateCard);
+ const name=make('span','nyil-calendar-name'),weekday=make('span','nyil-calendar-weekday'),date=make('span','nyil-calendar-date'),clock=make('span','nyil-calendar-time');
+ dateCard.append(name,weekday,date,clock);slot.append(dateCard);
  brand.insertAdjacentElement('afterend',slot);
- let phase=0;
+ let phase=0,cycleTimer=null;
  const lang=()=>{const code=(document.documentElement.lang||'en').toLowerCase().split('-')[0];return locales[code]?code:'en';};
+ const calendarIds=['gregory','islamic-umalqura','persian'];
+ function updateClock(){
+  const code=lang();
+  clock.textContent=new Intl.DateTimeFormat(locales[code],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Kabul'}).format(new Date())+' · KBL';
+ }
  function showCalendar(index){
-  const code=lang(),locale=locales[code],calendar=['gregory','islamic-umalqura','persian'][index];
+  const code=lang(),calendar=calendarIds[index];
   const options={weekday:'long',day:'numeric',month:'short',year:'numeric',calendar,timeZone:'Asia/Kabul'};
-  const formatter=new Intl.DateTimeFormat(locale+'-u-ca-'+calendar,options);
+  const formatter=new Intl.DateTimeFormat(locales[code]+'-u-ca-'+calendar,options);
   const parts=formatter.formatToParts(new Date()),part=type=>parts.find(item=>item.type===type)?.value||'';
   const week=part('weekday'),day=part('day'),month=part('month'),year=part('year');
   name.textContent=(calendarNames[code]||calendarNames.en)[index];
   weekday.textContent=week;
   date.textContent=day+' '+month+' '+year;
   dateCard.classList.remove('is-visible');void dateCard.offsetWidth;dateCard.classList.add('is-visible');
-  slot.setAttribute('aria-label',name.textContent+' — '+week+' '+date.textContent);
+  slot.classList.add('is-active');
+  slot.setAttribute('aria-label',name.textContent+' — '+week+' '+date.textContent+' — '+clock.textContent);
  }
- function tick(){showCalendar(phase);phase=(phase+1)%3;}
- tick();
- window.setInterval(tick,5000);
+ function startCycle(){
+  window.clearTimeout(cycleTimer);
+  phase=0;showCalendar(phase);
+  const advance=()=>{
+   if(phase<2){phase++;showCalendar(phase);cycleTimer=window.setTimeout(advance,3000);return;}
+   slot.classList.remove('is-active');
+   slot.classList.add('is-returning');
+   brand.classList.remove('nyil-logo-return');void brand.offsetWidth;brand.classList.add('nyil-logo-return');
+   cycleTimer=window.setTimeout(()=>{slot.classList.remove('is-returning');startCycle();},3000);
+  };
+  cycleTimer=window.setTimeout(advance,3000);
+ }
+ updateClock();window.setInterval(updateClock,1000);startCycle();
 }
 async function init(){
  initHeaderCalendar();
