@@ -321,3 +321,25 @@
 /* Advertisement card: exactly 60px narrower than the previous 710px / 370px sizing */
 .nyil-ad-carousel{width:min(650px,calc(100% - 40px))!important;margin-left:auto!important;margin-right:auto!important}
 @media(max-width:640px){.nyil-ad-carousel{width:calc(100% - 44px)!important;max-width:310px!important}}
+
+
+/* Keep the ad card's full horizontal length; reduce only its vertical thickness */
+.nyil-ad-carousel{
+ width:min(710px,calc(100% - 40px))!important;
+ max-width:710px!important;
+ margin-left:auto!important;margin-right:auto!important;
+}
+.nyil-ad-frame{
+ aspect-ratio:1.5/1!important;
+}
+/* Hide slide-change/progress cues so image transitions stay visually clean */
+.nyil-ad-frame::after{display:none!important;content:none!important}
+.nyil-ad-carousel::before,.nyil-ad-carousel::after,
+.nyil-ad-shell::before,.nyil-ad-shell::after{display:none!important;content:none!important}
+@media(max-width:640px){
+ .nyil-ad-carousel{
+  width:calc(100% - 44px)!important;
+  max-width:370px!important;
+ }
+ .nyil-ad-frame{aspect-ratio:1.42/1!important}
+}
