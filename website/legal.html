@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#070f1c">
+  <meta name="description" content="NYIL platform terms, privacy policy, application and website conditions, payments and service agreements.">
+  <title>NYIL — Terms & Policies</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/legal.css">
+  <script defer src="/legal.js"></script>
+</head>
+<body class="legal-page">
+  <header class="site-header legal-header">
+    <a class="brand" href="/" aria-label="NYIL home"><span class="brand-mark">N</span><span>NYIL<small>INVENTION LAB</small></span></a>
+    <div class="legal-header-actions">
+      <a class="legal-back" href="/" data-legal-ui="back">Back to website</a>
+      <label class="legal-language-wrap"><span data-legal-ui="language">Language</span><select id="legalLanguage" aria-label="Document language"></select></label>
+    </div>
+  </header>
+  <main class="legal-main section-wrap">
+    <div class="legal-heading">
+      <p class="eyebrow" data-legal-ui="eyebrow">NYIL · LEGAL INFORMATION</p>
+      <h1 data-legal-ui="title">Terms &amp; <em>Policies</em></h1>
+      <p data-legal-ui="intro">Read the terms and policies relevant to NYIL's platform, applications, website, payments and services.</p>
+    </div>
+    <section class="legal-document-panel" aria-labelledby="legalDocumentTitle">
+      <div class="legal-controls">
+        <label><span data-legal-ui="document">Document</span><select id="legalDocument"></select></label>
+        <span class="legal-effective" id="legalEffective" aria-live="polite"></span>
+      </div>
+      <div id="legalStatus" class="legal-status" role="status" aria-live="polite" data-legal-ui="loading">Loading document…</div>
+      <article id="legalDocumentContent" class="legal-document-content" hidden>
+        <h2 id="legalDocumentTitle"></h2>
+        <div id="legalDocumentText"></div>
+      </article>
+    </section>
+    <p class="legal-template-note" data-legal-ui="note">Some documents contain blank fields for names, dates, amounts and other details that must be completed for a specific transaction or agreement.</p>
+  </main>
+  <footer class="legal-footer"><span>© 2026 NYIL — Naseebullah Yaqini Invention Lab.</span><a href="/" data-legal-ui="home">NYIL Home</a></footer>
+</body>
+</html>
