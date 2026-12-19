@@ -67,7 +67,13 @@
       if(!response.ok||!data||typeof data.content!=='string')throw new Error('unavailable');
       const labels=(documentLabels[language]||documentLabels.en);
       title.textContent=labels[documentIds.indexOf(documentId)];
-      text.textContent=data.content.replace(/\{\{[a-z0-9_]+\}\}/gi,'________________');
+      const fixedFields = {
+        company_name: 'NYIL — Naseebullah Yaqini Invention Lab',
+        app_name: 'NYIL Global Platform',
+        website_url: 'https://nyil-business-website.pages.dev',
+        support_email: 'nyilapps2026@gmail.com'
+      };
+      text.textContent=data.content.replace(/\{\{([a-z0-9_]+)\}\}/gi,(_match,key)=>fixedFields[key]||'________________');
       effective.textContent=data.updatedAt?new Date(data.updatedAt).toLocaleDateString(language):'';
       status.hidden=true;content.hidden=false;
       const next=new URL(location.href);next.searchParams.set('document',documentId);next.searchParams.set('language',language);history.replaceState({},'',next);
