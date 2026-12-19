@@ -33,6 +33,10 @@ jobs:
           node --check website/website-orders-i18n.js
           node --check website/app-orders.js
           node --check website/app-orders-i18n.js
+          node --check website/legal.js
+          test -s website/legal.html
+          test -s website/legal.css
+          test -s website/legal.js
           node --check website/knowledge-center.js
           node --check website/ads-widget.js
           test -s website/ads-widget.css
