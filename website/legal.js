@@ -42,7 +42,9 @@
   const text=document.getElementById('legalDocumentText');
   const effective=document.getElementById('legalEffective');
   const params=new URLSearchParams(location.search);
-  let language=languages.includes(params.get('language'))?params.get('language'):(localStorage.getItem('nyil-language')||'en');
+  let savedLanguage='en';
+  try { savedLanguage=localStorage.getItem('nyil-language')||'en'; } catch {}
+  let language=languages.includes(params.get('language'))?params.get('language'):savedLanguage;
   if(!languages.includes(language)) language='en';
   let documentId=documentIds.includes(params.get('document'))?params.get('document'):'platform';
   function setCopy(){
