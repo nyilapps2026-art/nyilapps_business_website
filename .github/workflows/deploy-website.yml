@@ -52,7 +52,7 @@ jobs:
           node <<'NODE'
           const fs = require('node:fs');
           const path = require('node:path');
-          const pages = fs.readdirSync('website').filter(file => file.endsWith('.html'));
+          const pages = fs.readdirSync('website').filter(file => file.endsWith('.html') && !/^google[0-9a-f]+\.html$/i.test(file));
           for (const file of pages) {
             const html = fs.readFileSync(path.join('website',file),'utf8');
             if (!html.includes('/ads-widget.css')) throw new Error(file+' is missing the site-wide advertisement stylesheet.');
