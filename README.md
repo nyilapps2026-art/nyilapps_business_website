@@ -1,2 +1,2 @@
-# NYIL Business Website
+# NYIL
 Official website and CMS for NYIL.
