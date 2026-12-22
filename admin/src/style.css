@@ -93,3 +93,34 @@ body{background:radial-gradient(ellipse at 70% -15%,#173d70 0,transparent 42%),v
 
 /* Product edition management */
 .editions-manager{border:1px solid var(--line,#dce3ec);border-radius:16px;padding:18px;background:var(--surface-soft,#f7f9fc);margin:8px 0 18px}.edition-help{color:var(--muted,#68778b);font-size:13px;margin:8px 0 14px}.edition-editor-card{display:grid;gap:12px;border:1px solid var(--line,#dce3ec);border-radius:13px;background:var(--surface,#fff);padding:14px;margin:12px 0}.edition-editor-head{display:flex;align-items:center;justify-content:space-between}.edition-price-grid{grid-template-columns:1fr 1fr}.edition-empty{padding:16px;border:1px dashed var(--line,#cbd5e1);border-radius:12px;color:var(--muted,#68778b);font-size:13px}
+
+/* Admin sidebar: larger navigation icons, responsive language panel and profile controls. */
+.sidebar{transition:transform .42s cubic-bezier(.22,.8,.25,1);will-change:transform}
+.nav{transition:background-color .24s ease,color .24s ease,transform .3s cubic-bezier(.22,.8,.25,1)}
+.nav span{width:25px;min-width:25px;font-size:23px;line-height:1.15;display:inline-flex;align-items:center;justify-content:center}
+.nav:hover{transform:translateX(3px)}
+:root[dir="rtl"] .nav:hover{transform:translateX(-3px)}
+.sidebar-tools{margin-top:16px;position:relative}
+.sidebar-language-toggle{width:100%;display:flex;align-items:center;gap:12px;padding:11px 13px;border:1px solid #294568;border-radius:10px;background:#102849;color:#e8d18d;font-size:12px;font-weight:700;cursor:pointer;text-align:start}
+.sidebar-language-toggle .language-symbol{font-size:23px;line-height:1}
+.sidebar-language-toggle .language-chevron{margin-inline-start:auto;font-size:17px}
+.sidebar-language-options{display:grid;gap:5px;padding:8px;margin-top:6px;border:1px solid #294568;border-radius:10px;background:#0b203d;animation:languagePanelIn .2s ease both}
+.sidebar-language-options button{padding:9px 10px;border:0;border-radius:7px;background:transparent;color:#d8e2ef;text-align:start;font-size:12px;cursor:pointer}
+.sidebar-language-options button:hover,.sidebar-language-options button.chosen{background:#23452f;color:#f0d58c}
+@keyframes languagePanelIn{from{opacity:0;transform:translateY(-5px)}to{opacity:1;transform:translateY(0)}}
+.profile-avatar-button{padding:0;border:0;overflow:hidden;cursor:pointer}
+.profile-avatar-button img,.profile-large-avatar img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.profile-settings-panel{max-width:850px}
+.profile-settings-form{display:grid;gap:18px;max-width:620px}
+.profile-settings-identity{display:flex;align-items:center;gap:16px;padding:18px;border:1px solid #294568;border-radius:14px;background:#0c2140}
+.profile-large-avatar{width:82px;height:82px;flex:0 0 82px;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:var(--gold);color:#14241c;font-size:30px;font-weight:800}
+.profile-settings-identity b,.profile-settings-identity small{display:block}
+.profile-settings-identity small,.profile-settings-identity p{color:#9db1c7;font-size:11px;margin:5px 0 0}
+.profile-settings-form>label{display:grid;gap:7px;color:#dce5ef;font-size:12px}
+.profile-settings-form input{width:100%;padding:12px;border:1px solid #385477;border-radius:9px;background:#0b1e3d;color:#f4f7fb}
+.profile-settings-form input:disabled{opacity:.72;cursor:not-allowed}
+.profile-settings-form label small{color:#91a7bd;font-size:10px}
+.profile-settings-actions{display:flex;gap:10px;flex-wrap:wrap}
+:root[dir="rtl"] .sidebar{transform-origin:right center}
+:root:not([dir="rtl"]) .sidebar{transform-origin:left center}
+@media(prefers-reduced-motion:reduce){.sidebar,.nav,.sidebar-language-options{animation:none!important;transition:none!important}}
