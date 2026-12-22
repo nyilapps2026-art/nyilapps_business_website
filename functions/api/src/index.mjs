@@ -5,7 +5,7 @@ import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 
 const ADMIN_USER_ID = '128df7a2-7990-4ed2-91a0-2adb61621b65'
 const ADMIN_EMAIL = 'nyilapps2026@gmail.com'
-const ALLOWED_ORIGINS = new Set(['https://nyil-admin.pages.dev', 'https://nyil-business-website.pages.dev'])
+const ALLOWED_ORIGINS = new Set(['https://nyil-admin.pages.dev', 'https://nyil-business-website.pages.dev', 'https://nyil-global-public-portal.onrender.com'])
 const sql = neon(process.env.DATABASE_URL)
 const jwks = createRemoteJWKSet(new URL(process.env.NEON_AUTH_JWKS_URL))
 const R2_ACCOUNT_ID = process.env.R2_ACCOUNT_ID
@@ -217,11 +217,11 @@ export default {
         const contentAdminMatch = url.pathname.match(/^\/admin\/content\/([a-z0-9-]{1,60})$/)
         if (contentAdminMatch && request.method === 'PUT') {
           const pageKey = contentAdminMatch[1]
-          const allowedPages = new Set(['home','about','solutions','technology','payment','footer','privacy','terms','global-platform','knowledge-center','ads'])
+          const allowedPages = new Set(['home','about','solutions','technology','payment','footer','privacy','terms','global-platform','global-platform-portal','knowledge-center','ads'])
           if (!allowedPages.has(pageKey)) return response({error:'Unsupported page key'},400,origin)
           const body = await request.json()
           const content = jsonObject(body.content)
-          const contentLimit = ['global-platform','knowledge-center'].includes(pageKey) ? 1500000 : 100000
+          const contentLimit = ['global-platform','global-platform-portal','knowledge-center'].includes(pageKey) ? 1500000 : 100000
           if (JSON.stringify(content).length > contentLimit) return response({error:'Page content is too large.'},413,origin)
           const published = body.published !== false
           const [row] = await sql`INSERT INTO public.site_content (page_key, content, published, updated_at) VALUES (${pageKey}, ${JSON.stringify(content)}::jsonb, ${published}, now()) ON CONFLICT (page_key) DO UPDATE SET content=EXCLUDED.content, published=EXCLUDED.published, updated_at=now() RETURNING page_key, content, published, updated_at`
