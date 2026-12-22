@@ -1,5 +1,4 @@
 import { useEffect, useState } from 'react'
-import { ImagePlus, Save, Trash2, UploadCloud, CheckCircle2 } from 'lucide-react'
 import './GlobalPlatformPortalControl.css'
 
 type PortalImage = { url: string; alt?: string }
@@ -88,28 +87,28 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
           <p>Manage the hero, product, package and download images shown on the public Global Platform Portal. Changes appear after you save and publish.</p>
         </div>
         <button className="btn primary" onClick={() => void save()} disabled={saving || uploading !== null}>
-          <Save size={15} /> {saving ? 'Saving…' : 'Save & publish'}
+          <span aria-hidden="true">✓</span> {saving ? 'Saving…' : 'Save & publish'}
         </button>
       </div>
-      <div className="gpp-control-note"><UploadCloud size={17}/><span>All portal visuals are stored in NYIL media storage. Uploading an image does not publish it until you save the settings.</span></div>
+      <div className="gpp-control-note"><span aria-hidden="true">↑</span><span>All portal visuals are stored in NYIL media storage. Uploading an image does not publish it until you save the settings.</span></div>
       <div className="gpp-image-grid">
         {slots.map(slot => {
           const asset = images[slot.key]
           return (
             <article className="gpp-image-card" key={slot.key}>
               <div className="gpp-image-head"><div><strong>{slot.title}</strong><small>{slot.ps}</small></div><span>{slot.key === 'hero' ? 'HERO' : slot.key.startsWith('edition') ? 'PACKAGE' : slot.key === 'downloads' ? 'DOWNLOADS' : 'SECTION'}</span></div>
-              {asset?.url ? <img className="gpp-preview" src={asset.url} alt={asset.alt || slot.title}/> : <div className="gpp-placeholder"><ImagePlus size={24}/><span>No image selected</span></div>}
+              {asset?.url ? <img className="gpp-preview" src={asset.url} alt={asset.alt || slot.title}/> : <div className="gpp-placeholder"><span aria-hidden="true">▧</span><span>No image selected</span></div>}
               <label className="gpp-upload">
-                <UploadCloud size={15}/>{uploading === slot.key ? 'Uploading…' : asset?.url ? 'Replace image' : 'Upload image'}
+                <span aria-hidden="true">↑</span>{uploading === slot.key ? 'Uploading…' : asset?.url ? 'Replace image' : 'Upload image'}
                 <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden disabled={uploading !== null} onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void upload(slot.key, file) }}/>
               </label>
-              {asset?.url && <><label className="gpp-alt-label">Image description<input value={asset.alt ?? ''} maxLength={180} onChange={event => setImages(current => ({ ...current, [slot.key]: { ...current[slot.key], alt: event.target.value } }))} placeholder="Describe this image for accessibility"/></label><button className="gpp-remove" type="button" onClick={() => setImages(current => { const next = { ...current }; delete next[slot.key]; return next })}><Trash2 size={14}/> Remove image</button></>}
+              {asset?.url && <><label className="gpp-alt-label">Image description<input value={asset.alt ?? ''} maxLength={180} onChange={event => setImages(current => ({ ...current, [slot.key]: { ...current[slot.key], alt: event.target.value } }))} placeholder="Describe this image for accessibility"/></label><button className="gpp-remove" type="button" onClick={() => setImages(current => { const next = { ...current }; delete next[slot.key]; return next })}><span aria-hidden="true">×</span> Remove image</button></>}
               <p>{slot.note}</p>
             </article>
           )
         })}
       </div>
-      {message && <div className="gpp-message"><CheckCircle2 size={15}/>{message}</div>}
+      {message && <div className="gpp-message"><span aria-hidden="true">✓</span>{message}</div>}
       <div className="gpp-save-bottom"><span>{Object.values(images).filter(item => item?.url).length} image slots configured</span><button className="btn primary" onClick={() => void save()} disabled={saving || uploading !== null}><Save size={15}/>{saving ? 'Saving…' : 'Save & publish portal images'}</button></div>
     </section>
   )
