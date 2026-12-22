@@ -1740,3 +1740,6 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
  .footer-bottom{align-items:flex-start;flex-direction:column;gap:12px}
 }
 @media(prefers-reduced-motion:reduce){.footer-column>a,.footer-back-top{transition:none}}
+
+/* Dashboard-controlled homepage hero media */
+.cms-home-hero{width:100%;margin:0 0 clamp(22px,4vw,46px);overflow:hidden;border:1px solid #d9b65d55;border-radius:24px;background:var(--panel);box-shadow:0 22px 60px #0003}.cms-home-hero img{display:block;width:100%;max-height:390px;aspect-ratio:16/7;object-fit:cover}.cms-home-hero img:not([src]){display:none}@media(max-width:700px){.cms-home-hero{border-radius:15px}.cms-home-hero img{aspect-ratio:4/3;max-height:280px}}
