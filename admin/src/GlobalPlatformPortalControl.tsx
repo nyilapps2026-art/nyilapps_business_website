@@ -38,7 +38,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
   const page = sitePages.find(item => item.page_key === 'global-platform')
   const [images, setImages] = useState<Record<string, PortalImage>>({})
   const [heroImages, setHeroImages] = useState<PortalImage[]>([])
-  const [rotationSeconds, setRotationSeconds] = useState(5)
+  const [rotationSeconds, setRotationSeconds] = useState<number | ''>(5)
   const [video, setVideo] = useState<PortalVideo | null>(null)
   const [uploading, setUploading] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -139,7 +139,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
         nyil_media[slot.key] = {
           ...(existingMedia[slot.key] ?? {}),
           images: slot.key === 'hero' ? heroImages.map(item => ({ url: item.url, name: item.alt?.trim() || slot.title })) : asset?.url ? [{ url: asset.url, name: asset.alt?.trim() || slot.title }] : [],
-          ...(slot.key === 'hero' ? { rotation_seconds: Math.min(3600, Math.max(1, Math.round(rotationSeconds) || 5)) } : {}),
+          ...(slot.key === 'hero' ? { rotation_seconds: Math.min(3600, Math.max(1, Math.round(Number(rotationSeconds) || 5))) } : {}),
         }
       }
       nyil_media.video = video?.url ? { url: video.url, name: video.name.trim() || 'NYIL Global Platform overview' } : null
@@ -200,7 +200,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
                     <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden disabled={uploading !== null} onChange={event => { const files = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = ''; void uploadHeroImages(files) }}/>
                   </label>
                   <label className="gpp-rotation-label">Automatic image change interval
-                    <span><input type="number" min="1" max="3600" step="1" value={rotationSeconds} onChange={event => setRotationSeconds(Math.min(3600, Math.max(1, Number(event.target.value) || 1)))}/> seconds</span>
+                    <span><input type="number" min="1" max="3600" step="1" value={rotationSeconds} placeholder="5" onChange={event => { const value = event.target.value; setRotationSeconds(value === '' ? '' : Math.min(3600, Math.max(1, Number(value)))) }}/> seconds</span>
                   </label>
                   <p>Upload several images. The public portal rotates through them automatically. Set 1–3600 seconds per image.</p>
                 </>
