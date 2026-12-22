@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import './GlobalPlatformPortalControl.css'
 
 type PortalImage = { url: string; alt?: string }
+type PortalVideo = { url: string; name: string }
 type SitePage = { page_key: string; content: Record<string, any>; published: boolean; updated_at: string }
 type Request = (path: string, init?: RequestInit) => Promise<any>
 
@@ -36,12 +37,15 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
 }) {
   const page = sitePages.find(item => item.page_key === 'global-platform')
   const [images, setImages] = useState<Record<string, PortalImage>>({})
+  const [video, setVideo] = useState<PortalVideo | null>(null)
   const [uploading, setUploading] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
 
   useEffect(() => {
     setImages(readPortalImages(page))
+    const savedVideo = page?.content?.nyil_media?.video
+    setVideo(savedVideo && typeof savedVideo.url === 'string' && savedVideo.url.startsWith('https://') ? { url: savedVideo.url, name: savedVideo.name || 'NYIL Global Platform overview' } : null)
   }, [page?.updated_at])
 
   const upload = async (key: string, file?: File) => {
@@ -71,6 +75,35 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
     }
   }
 
+
+  const uploadVideo = async (file?: File) => {
+    if (!file) return
+    const allowed = ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-m4v']
+    if (!allowed.includes(file.type)) {
+      setMessage('Please choose an MP4, WebM or MOV video.')
+      return
+    }
+    if (file.size > 100 * 1024 * 1024) {
+      setMessage('The video must be 100 MB or smaller.')
+      return
+    }
+    setUploading('video')
+    setMessage('')
+    try {
+      const result = await request('/admin/uploads', {
+        method: 'POST',
+        body: file,
+        headers: { 'Content-Type': file.type, 'X-NYIL-MEDIA-SCOPE': 'global-platform', 'X-Upload-Size': String(file.size) },
+      })
+      setVideo({ url: result.url, name: file.name.replace(/\\.[^.]+$/, '') || 'NYIL Global Platform overview' })
+      setMessage('Video uploaded. Save & publish to display it on the public portal.')
+    } catch (error) {
+      setMessage(error instanceof Error ? error.message : 'Video upload failed.')
+    } finally {
+      setUploading(null)
+    }
+  }
+
   const save = async () => {
     setSaving(true)
     setMessage('')
@@ -85,6 +118,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
           images: asset?.url ? [{ url: asset.url, name: asset.alt?.trim() || slot.title }] : [],
         }
       }
+      nyil_media.video = video?.url ? { url: video.url, name: video.name.trim() || 'NYIL Global Platform overview' } : null
       const content = { ...existingContent, nyil_media }
       const result = await request('/admin/content/global-platform', {
         method: 'PUT',
@@ -113,6 +147,16 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
         </button>
       </div>
       <div className="gpp-control-note"><span aria-hidden="true">↑</span><span>Portal images use the existing NYIL media storage. Uploading an image does not publish it until you save the settings.</span></div>
+
+      <div className="gpp-video-card">
+        <div className="gpp-image-head"><div><strong>Complete system walkthrough video</strong><small>د ټول سیسټم د تشریح ویډیو</small></div><span>VIDEO</span></div>
+        {video?.url ? <video className="gpp-video-preview" src={video.url} controls preload="metadata" /> : <div className="gpp-placeholder gpp-video-placeholder"><span aria-hidden="true">▶</span><span>No overview video selected</span></div>}
+        <label className="gpp-upload"><span aria-hidden="true">↑</span>{uploading === 'video' ? 'Uploading video…' : video?.url ? 'Replace video' : 'Upload system video'}
+          <input type="file" accept="video/mp4,video/webm,video/quicktime,video/x-m4v" hidden disabled={uploading !== null} onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void uploadVideo(file) }}/>
+        </label>
+        {video?.url && <button className="gpp-remove" type="button" onClick={() => setVideo(null)}><span aria-hidden="true">×</span> Remove video</button>}
+        <p>Upload one MP4, WebM or MOV file (maximum 100 MB). It will appear in a dedicated video section on the public Global Platform Portal after publishing.</p>
+      </div>
       <div className="gpp-image-grid">
         {slots.map(slot => {
           const asset = images[slot.key]
@@ -131,7 +175,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
         })}
       </div>
       {message && <div className="gpp-message"><span aria-hidden="true">✓</span>{message}</div>}
-      <div className="gpp-save-bottom"><span>{Object.values(images).filter(item => item?.url).length} image slots configured</span><button className="btn primary" onClick={() => void save()} disabled={saving || uploading !== null}><span aria-hidden="true">✓</span>{saving ? 'Saving…' : 'Save & publish portal images'}</button></div>
+      <div className="gpp-save-bottom"><span>{Object.values(images).filter(item => item?.url).length} image slots configured{video?.url ? ' · Overview video ready' : ''}</span><button className="btn primary" onClick={() => void save()} disabled={saving || uploading !== null}><span aria-hidden="true">✓</span>{saving ? 'Saving…' : 'Save & publish portal images'}</button></div>
     </section>
   )
 }
