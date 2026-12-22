@@ -6,31 +6,40 @@ type SitePage = { page_key: string; content: Record<string, any>; published: boo
 type Request = (path: string, init?: RequestInit) => Promise<any>
 
 const slots = [
-  { key: 'hero', title: 'Hero image', ps: 'د مخکینۍ برخې اصلي انځور', note: 'Main visual at the top of the public portal.' },
-  { key: 'businessSuite', title: 'NYIL Business Suite', ps: 'د Business Suite انځور', note: 'Product card image for Business Suite.' },
-  { key: 'marketSales', title: 'NYIL Market & Sales', ps: 'د Market & Sales انځور', note: 'Product card image for Market & Sales.' },
-  { key: 'finance', title: 'NYIL Finance', ps: 'د Finance انځور', note: 'Product card image for NYIL Finance.' },
-  { key: 'platform', title: 'Platform overview', ps: 'د پلاتفورم د پېژندنې انځور', note: 'Main image in the platform introduction section.' },
-  { key: 'editionDesktop', title: 'Windows Desktop package', ps: 'د Windows Desktop پکیج انځور', note: 'Image for package 01.' },
-  { key: 'editionShared', title: 'Web + Desktop package', ps: 'د Web + Desktop پکیج انځور', note: 'Image for package 02.' },
-  { key: 'editionPrivate', title: 'Private Infrastructure package', ps: 'د خصوصي زېربنا پکیج انځور', note: 'Image for package 03.' },
-  { key: 'editionHosted', title: 'NYIL Hosted package', ps: 'د NYIL Hosted پکیج انځور', note: 'Image for package 04.' },
-  { key: 'downloads', title: 'Downloads section', ps: 'د ډاونلوډ برخې انځور', note: 'Supporting visual beside official releases and downloads.' },
+  { key: 'hero', title: 'Portal hero image', ps: 'د Portal د سر اصلي انځور', note: 'Main visual at the top of the public Global Platform Portal.' },
+  { key: 'overview', title: 'Platform overview', ps: 'د پلاتفورم د پېژندنې انځور', note: 'Image gallery in the platform introduction section.' },
+  { key: 'administration', title: 'Administration & governance', ps: 'اداره او حاکمیت', note: 'Image for the Administration module card.' },
+  { key: 'commerce', title: 'Commerce & sales', ps: 'سوداګري او پلور', note: 'Image for the Commerce and Sales module card.' },
+  { key: 'finance', title: 'Finance & accounting', ps: 'مالي چارې او محاسبه', note: 'Image for the Finance module card.' },
+  { key: 'banking', title: 'Banking & payments', ps: 'بانکي چارې او تادیات', note: 'Image for the Banking and Payments module card.' },
+  { key: 'hr', title: 'Human resources', ps: 'بشري سرچینې', note: 'Image for the Human Resources module card.' },
+  { key: 'inventory', title: 'Inventory & procurement', ps: 'زېرمتون او تدارکات', note: 'Image for the Inventory and Procurement module card.' },
+  { key: 'projects', title: 'Projects & operations', ps: 'پروژې او عملیات', note: 'Image for the Projects and Operations module card.' },
+  { key: 'documents', title: 'Documents & records', ps: 'اسناد او ریکارډونه', note: 'Image for the Documents module card.' },
 ]
+
+function readPortalImages(page?: SitePage): Record<string, PortalImage> {
+  const media = page?.content?.nyil_media ?? {}
+  return Object.fromEntries(slots.map(slot => {
+    const images = Array.isArray(media[slot.key]?.images) ? media[slot.key].images : []
+    const first = images.find((item: any) => item && typeof item.url === 'string' && item.url.startsWith('https://'))
+    return [slot.key, first ? { url: first.url, alt: first.name || slot.title } : undefined]
+  }).filter((entry): entry is [string, PortalImage] => Boolean(entry[1])))
+}
 
 export default function GlobalPlatformPortalControl({ request, sitePages, onSaved }: {
   request: Request
   sitePages: SitePage[]
   onSaved: (page: SitePage) => void
 }) {
-  const page = sitePages.find(item => item.page_key === 'global-platform-portal')
+  const page = sitePages.find(item => item.page_key === 'global-platform')
   const [images, setImages] = useState<Record<string, PortalImage>>({})
   const [uploading, setUploading] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
 
   useEffect(() => {
-    setImages((page?.content?.images ?? {}) as Record<string, PortalImage>)
+    setImages(readPortalImages(page))
   }, [page?.updated_at])
 
   const upload = async (key: string, file?: File) => {
@@ -49,7 +58,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
       const result = await request('/admin/uploads', {
         method: 'POST',
         body: file,
-        headers: { 'Content-Type': file.type, 'X-NYIL-MEDIA-SCOPE': 'global-platform' },
+        headers: { 'Content-Type': file.type, 'X-NYIL-MEDIA-SCOPE': 'global-platform', 'X-Upload-Size': String(file.size) },
       })
       setImages(current => ({ ...current, [key]: { url: result.url, alt: current[key]?.alt || file.name.replace(/\.[^.]+$/, '') } }))
       setMessage('Image uploaded. Save the portal settings to publish it.')
@@ -64,11 +73,22 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
     setSaving(true)
     setMessage('')
     try {
-      const result = await request('/admin/content/global-platform-portal', {
+      const existingContent = page?.content ?? {}
+      const existingMedia = existingContent.nyil_media ?? {}
+      const nyil_media = { ...existingMedia }
+      for (const slot of slots) {
+        const asset = images[slot.key]
+        nyil_media[slot.key] = {
+          ...(existingMedia[slot.key] ?? {}),
+          images: asset?.url ? [{ url: asset.url, name: asset.alt?.trim() || slot.title }] : [],
+        }
+      }
+      const content = { ...existingContent, nyil_media }
+      const result = await request('/admin/content/global-platform', {
         method: 'PUT',
-        body: JSON.stringify({ content: { images }, published: true }),
+        body: JSON.stringify({ content, published: true }),
       })
-      const saved = result.page ?? { page_key: 'global-platform-portal', content: { images }, published: true, updated_at: new Date().toISOString() }
+      const saved = result.page ?? { page_key: 'global-platform', content, published: true, updated_at: new Date().toISOString() }
       onSaved(saved)
       setMessage('Portal images saved and published successfully.')
     } catch (error) {
@@ -83,20 +103,20 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
       <div className="panel-title">
         <div>
           <span className="overline">NYIL · GLOBAL PLATFORM</span>
-          <h2>Global Platform Portal Control</h2>
-          <p>Manage the hero, product, package and download images shown on the public Global Platform Portal. Changes appear after you save and publish.</p>
+          <h2>Global Platform Portal Image Manager</h2>
+          <p>Manage the hero, overview and module images displayed on the public Global Platform Portal. Changes appear after you save and publish.</p>
         </div>
         <button className="btn primary" onClick={() => void save()} disabled={saving || uploading !== null}>
           <span aria-hidden="true">✓</span> {saving ? 'Saving…' : 'Save & publish'}
         </button>
       </div>
-      <div className="gpp-control-note"><span aria-hidden="true">↑</span><span>All portal visuals are stored in NYIL media storage. Uploading an image does not publish it until you save the settings.</span></div>
+      <div className="gpp-control-note"><span aria-hidden="true">↑</span><span>Portal images use the existing NYIL media storage. Uploading an image does not publish it until you save the settings.</span></div>
       <div className="gpp-image-grid">
         {slots.map(slot => {
           const asset = images[slot.key]
           return (
             <article className="gpp-image-card" key={slot.key}>
-              <div className="gpp-image-head"><div><strong>{slot.title}</strong><small>{slot.ps}</small></div><span>{slot.key === 'hero' ? 'HERO' : slot.key.startsWith('edition') ? 'PACKAGE' : slot.key === 'downloads' ? 'DOWNLOADS' : 'SECTION'}</span></div>
+              <div className="gpp-image-head"><div><strong>{slot.title}</strong><small>{slot.ps}</small></div><span>{slot.key === 'hero' ? 'HERO' : slot.key === 'overview' ? 'OVERVIEW' : 'MODULE'}</span></div>
               {asset?.url ? <img className="gpp-preview" src={asset.url} alt={asset.alt || slot.title}/> : <div className="gpp-placeholder"><span aria-hidden="true">▧</span><span>No image selected</span></div>}
               <label className="gpp-upload">
                 <span aria-hidden="true">↑</span>{uploading === slot.key ? 'Uploading…' : asset?.url ? 'Replace image' : 'Upload image'}
