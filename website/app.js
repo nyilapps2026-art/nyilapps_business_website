@@ -291,6 +291,10 @@ async function loadCmsContent() {
   const pages=await Promise.all(keys.map(async key=>{try{const result=await getJson('/content/'+key);return [key,result?.content?.content||null]}catch(error){return [key,null]}}));
   cmsOverrides=Object.fromEntries(pages.filter(([,content])=>content&&typeof content==='object'));
   applyCmsOverrides();
+  const homeHeroImages=Array.isArray(cmsOverrides.home?.nyil_media?.hero?.images)?cmsOverrides.home.nyil_media.hero.images:[];
+  const homeHeroImage=homeHeroImages.find(item=>safeHttpUrl(item?.url));
+  const productHost=document.querySelector('.products-section');
+  if(productHost){productHost.querySelector('.cms-home-hero')?.remove();if(homeHeroImage){const figure=document.createElement('figure');figure.className='cms-home-hero';const image=document.createElement('img');image.src=safeHttpUrl(homeHeroImage.url);image.alt=homeHeroImage.name||'NYIL featured image';image.loading='eager';image.decoding='async';figure.appendChild(image);productHost.insertBefore(figure,productHost.firstChild);}}
   const labels={en:'Open PDF',ps:'PDF پرانیستل',fa:'باز کردن PDF',ar:'فتح ملف PDF',de:'PDF öffnen',fr:'Ouvrir le PDF',es:'Abrir PDF',it:'Apri PDF',pt:'Abrir PDF',nl:'PDF openen',sv:'Öppna PDF',no:'Åpne PDF',da:'Åbn PDF'};
   const targets={home:'#products .brand-showcase',about:'#about',solutions:'#about .values-grid',technology:'#aboutStory',payment:'#contact',footer:'footer',privacy:'footer',terms:'footer'};
   Object.entries(targets).forEach(([key,selector])=>{
