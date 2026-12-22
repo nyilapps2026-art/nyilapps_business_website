@@ -20,11 +20,13 @@ const slots = [
 
 function readPortalImages(page?: SitePage): Record<string, PortalImage> {
   const media = page?.content?.nyil_media ?? {}
-  return Object.fromEntries(slots.map(slot => {
+  const result: Record<string, PortalImage> = {}
+  for (const slot of slots) {
     const images = Array.isArray(media[slot.key]?.images) ? media[slot.key].images : []
     const first = images.find((item: any) => item && typeof item.url === 'string' && item.url.startsWith('https://'))
-    return [slot.key, first ? { url: first.url, alt: first.name || slot.title } : undefined]
-  }).filter((entry): entry is [string, PortalImage] => Boolean(entry[1])))
+    if (first) result[slot.key] = { url: first.url, alt: first.name || slot.title }
+  }
+  return result
 }
 
 export default function GlobalPlatformPortalControl({ request, sitePages, onSaved }: {
