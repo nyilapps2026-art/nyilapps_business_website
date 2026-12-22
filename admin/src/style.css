@@ -87,3 +87,6 @@ body{background:radial-gradient(ellipse at 70% -15%,#173d70 0,transparent 42%),v
 .ads-editor-preview{display:block;aspect-ratio:16/6;object-fit:cover;border:1px solid #c99e42;border-bottom:4px solid #e0bd67;box-shadow:0 12px 24px -12px #000c,0 3px 10px #d9b65d35}
 .ads-editor-card>label small{font-size:10px;font-weight:500;color:var(--muted);line-height:1.5}
 .ads-editor-card input[type=number]{max-width:180px}
+
+/* Clearer image controls for dedicated homepage and platform hero slots */
+.media-library-panel .media-assets-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:12px}.media-library-panel .media-asset-card{min-width:0;overflow:hidden;border:1px solid #3a5276;border-radius:11px;background:#07162f}.media-library-panel .media-asset-card img{display:block;width:100%;height:112px;object-fit:cover}.media-library-panel .media-asset-card>div{display:flex;align-items:center;justify-content:space-between;gap:5px;padding:7px}.media-library-panel .media-asset-card b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:10px}
