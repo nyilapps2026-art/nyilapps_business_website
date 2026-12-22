@@ -1743,3 +1743,36 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
 
 /* Dashboard-controlled homepage hero media */
 .cms-home-hero{width:100%;margin:0 0 clamp(22px,4vw,46px);overflow:hidden;border:1px solid #d9b65d55;border-radius:24px;background:var(--panel);box-shadow:0 22px 60px #0003}.cms-home-hero img{display:block;width:100%;max-height:390px;aspect-ratio:16/7;object-fit:cover}.cms-home-hero img:not([src]){display:none}@media(max-width:700px){.cms-home-hero{border-radius:15px}.cms-home-hero img{aspect-ratio:4/3;max-height:280px}}
+
+/* Refined NYIL catalogue cards: clear hierarchy, stronger imagery and concise actions */
+.products-section .section-heading{margin-bottom:clamp(24px,4vw,46px)}
+.products-section .section-heading h1{max-width:900px;font-size:clamp(40px,6.5vw,76px);line-height:1.02;letter-spacing:-.045em}
+.product-grid{align-items:stretch;gap:clamp(16px,2.2vw,30px)}
+.product-card{display:flex;flex-direction:column;overflow:hidden;border:1px solid rgba(217,182,93,.22);border-radius:20px;background:linear-gradient(155deg,#14233b 0%,#0b1424 68%,#09111e 100%);box-shadow:0 18px 48px rgba(0,0,0,.24);transition:transform .28s ease,border-color .28s ease,box-shadow .28s ease}
+.product-card:hover{transform:translateY(-5px);border-color:rgba(217,182,93,.72);box-shadow:0 25px 55px rgba(0,0,0,.34),0 0 0 1px rgba(217,182,93,.12)}
+.product-card .product-image{flex:0 0 auto;aspect-ratio:16/10;min-height:0;max-height:320px;border:0;border-bottom:1px solid rgba(255,255,255,.1);border-radius:0;background:radial-gradient(ellipse at 50% 45%,#253a59 0%,#101d31 55%,#080f1c 100%)}
+.product-card .product-gallery-grid{min-height:0}
+.product-card .product-gallery-tile img,.product-card .product-gallery-tile video{width:100%;height:100%;object-fit:cover}
+.product-card .product-info{display:flex;flex:1;flex-direction:column;align-items:flex-start;gap:9px;padding:clamp(19px,2vw,27px)}
+.product-card .product-category{font-size:9px;line-height:1.2;letter-spacing:.12em;text-transform:uppercase;color:#f0d58a;border-color:rgba(217,182,93,.42);background:rgba(217,182,93,.09)}
+.product-card .product-info h3{margin:5px 0 0;font:650 clamp(21px,2vw,28px)/1.18 var(--serif);letter-spacing:-.02em;color:#f6f3eb}
+.product-card .product-info p{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;min-height:0;margin:0;color:#b9c2d0;font-size:12px;line-height:1.75}
+.product-card .product-link{font-size:11px;font-weight:750;letter-spacing:.025em}
+.product-card .product-link.product-open{margin-top:auto;padding:12px 0 4px}
+.product-card .product-section-link{margin-top:0;color:#d9b65d;opacity:.88}
+.product-card .gallery-count{right:12px;bottom:12px;padding:7px 10px;border:1px solid rgba(255,255,255,.25);border-radius:30px;background:rgba(4,10,20,.78);font-size:10px}
+.featured-showcase{overflow:hidden;border:1px solid rgba(217,182,93,.3);border-radius:24px;background:linear-gradient(115deg,#14233b,#0a1424 72%);box-shadow:0 22px 60px rgba(0,0,0,.24)}
+.featured-visual{min-height:300px;background:radial-gradient(ellipse at center,#263d5e,#08111e 78%)}
+.featured-visual img{width:100%;height:100%;max-height:520px;object-fit:contain}
+.featured-copy{padding:clamp(24px,4vw,54px)}
+.featured-copy .featured-eyebrow{color:#d9b65d;letter-spacing:.14em;font-size:9px;font-weight:800}
+.featured-copy h2{font-size:clamp(30px,4vw,48px);line-height:1.08;margin:14px 0}
+.featured-copy p{max-width:680px;color:#bdc6d3;font-size:14px;line-height:1.8}
+:root[data-theme="light"] .product-card{background:linear-gradient(155deg,#fff,#f1f4f8);border-color:#d9dee7}
+:root[data-theme="light"] .product-card .product-info h3{color:#172238}
+:root[data-theme="light"] .product-card .product-info p{color:#586579}
+:root[data-theme="light"] .featured-showcase{background:linear-gradient(115deg,#fff,#edf2f8);border-color:#d8dee8}
+:root[data-theme="light"] .featured-copy p{color:#586579}
+@media(max-width:900px){.product-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.featured-showcase{grid-template-columns:1fr}.featured-visual{min-height:250px}}
+@media(max-width:600px){.product-grid{grid-template-columns:1fr;gap:16px}.product-card .product-image{aspect-ratio:16/10}.featured-showcase{border-radius:17px}.featured-visual{min-height:210px}.featured-copy{padding:22px}.products-section .section-heading h1{font-size:clamp(37px,11vw,54px)}}
+@media(prefers-reduced-motion:reduce){.product-card{transition:none}}
