@@ -37,6 +37,8 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
 }) {
   const page = sitePages.find(item => item.page_key === 'global-platform')
   const [images, setImages] = useState<Record<string, PortalImage>>({})
+  const [heroImages, setHeroImages] = useState<PortalImage[]>([])
+  const [rotationSeconds, setRotationSeconds] = useState(5)
   const [video, setVideo] = useState<PortalVideo | null>(null)
   const [uploading, setUploading] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
@@ -44,6 +46,11 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
 
   useEffect(() => {
     setImages(readPortalImages(page))
+    const savedHero = page?.content?.nyil_media?.hero
+    const savedHeroImages = Array.isArray(savedHero?.images) ? savedHero.images.filter((item: any) => item && typeof item.url === 'string' && item.url.startsWith('https://')).map((item: any) => ({ url: item.url, alt: item.name || 'NYIL Global Platform' })) : []
+    setHeroImages(savedHeroImages)
+    const savedRotation = Number(savedHero?.rotation_seconds)
+    setRotationSeconds(Number.isFinite(savedRotation) && savedRotation >= 1 && savedRotation <= 3600 ? Math.round(savedRotation) : 5)
     const savedVideo = page?.content?.nyil_media?.video
     setVideo(savedVideo && typeof savedVideo.url === 'string' && savedVideo.url.startsWith('https://') ? { url: savedVideo.url, name: savedVideo.name || 'NYIL Global Platform overview' } : null)
   }, [page?.updated_at])
@@ -76,6 +83,22 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
   }
 
 
+  const uploadHeroImages = async (files: FileList | null) => {
+    if (!files?.length) return
+    const selected = Array.from(files)
+    const invalid = selected.find(file => !['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(file.type) || file.size > 8 * 1024 * 1024)
+    if (invalid) { setMessage('Choose JPEG, PNG, WebP or AVIF images, each 8 MB or smaller.'); return }
+    setUploading('hero'); setMessage('')
+    try {
+      const uploaded = await Promise.all(selected.map(async file => {
+        const result = await request('/admin/uploads', { method: 'POST', body: file, headers: { 'Content-Type': file.type, 'X-NYIL-MEDIA-SCOPE': 'global-platform', 'X-Upload-Size': String(file.size) } })
+        return { url: result.url, alt: file.name.replace(/\.[^.]+$/, '') || 'NYIL Global Platform' }
+      }))
+      setHeroImages(current => [...current, ...uploaded])
+      setMessage(uploaded.length + ' hero image(s) uploaded. Save & publish to activate the slideshow.')
+    } catch (error) { setMessage(error instanceof Error ? error.message : 'Hero images upload failed.') }
+    finally { setUploading(null) }
+  }
   const uploadVideo = async (file?: File) => {
     if (!file) return
     const allowed = ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-m4v']
@@ -115,7 +138,8 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
         const asset = images[slot.key]
         nyil_media[slot.key] = {
           ...(existingMedia[slot.key] ?? {}),
-          images: asset?.url ? [{ url: asset.url, name: asset.alt?.trim() || slot.title }] : [],
+          images: slot.key === 'hero' ? heroImages.map(item => ({ url: item.url, name: item.alt?.trim() || slot.title })) : asset?.url ? [{ url: asset.url, name: asset.alt?.trim() || slot.title }] : [],
+          ...(slot.key === 'hero' ? { rotation_seconds: Math.min(3600, Math.max(1, Math.round(rotationSeconds) || 5)) } : {}),
         }
       }
       nyil_media.video = video?.url ? { url: video.url, name: video.name.trim() || 'NYIL Global Platform overview' } : null
@@ -163,12 +187,32 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
           return (
             <article className="gpp-image-card" key={slot.key}>
               <div className="gpp-image-head"><div><strong>{slot.title}</strong><small>{slot.ps}</small></div><span>{slot.key === 'hero' ? 'HERO' : slot.key === 'overview' ? 'OVERVIEW' : 'MODULE'}</span></div>
-              {asset?.url ? <img className="gpp-preview" src={asset.url} alt={asset.alt || slot.title}/> : <div className="gpp-placeholder"><span aria-hidden="true">▧</span><span>No image selected</span></div>}
-              <label className="gpp-upload">
-                <span aria-hidden="true">↑</span>{uploading === slot.key ? 'Uploading…' : asset?.url ? 'Replace image' : 'Upload image'}
-                <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden disabled={uploading !== null} onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void upload(slot.key, file) }}/>
-              </label>
-              {asset?.url && <><label className="gpp-alt-label">Image description<input value={asset.alt ?? ''} maxLength={180} onChange={event => setImages(current => ({ ...current, [slot.key]: { ...current[slot.key], alt: event.target.value } }))} placeholder="Describe this image for accessibility"/></label><button className="gpp-remove" type="button" onClick={() => setImages(current => { const next = { ...current }; delete next[slot.key]; return next })}><span aria-hidden="true">×</span> Remove image</button></>}
+              {slot.key === 'hero' ? (
+                <>
+                  <div className="gpp-hero-gallery">
+                    {heroImages.length ? heroImages.map((item, index) => <div className="gpp-hero-thumb" key={item.url}>
+                      <img src={item.url} alt={item.alt || 'Hero image ' + (index + 1)}/>
+                      <span>Image {index + 1}</span>
+                      <button type="button" aria-label={'Remove hero image ' + (index + 1)} onClick={() => setHeroImages(current => current.filter((_, itemIndex) => itemIndex !== index))}>×</button>
+                    </div>) : <div className="gpp-placeholder"><span aria-hidden="true">▧</span><span>No hero images selected</span></div>}
+                  </div>
+                  <label className="gpp-upload"><span aria-hidden="true">↑</span>{uploading === 'hero' ? 'Uploading images…' : 'Add multiple hero images'}
+                    <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden disabled={uploading !== null} onChange={event => { const files = event.currentTarget.files; event.currentTarget.value = ''; void uploadHeroImages(files) }}/>
+                  </label>
+                  <label className="gpp-rotation-label">Automatic image change interval
+                    <span><input type="number" min="1" max="3600" step="1" value={rotationSeconds} onChange={event => setRotationSeconds(Math.min(3600, Math.max(1, Number(event.target.value) || 1)))}/> seconds</span>
+                  </label>
+                  <p>Upload several images. The public portal rotates through them automatically. Set 1–3600 seconds per image.</p>
+                </>
+              ) : (
+                <>
+                  {asset?.url ? <img className="gpp-preview" src={asset.url} alt={asset.alt || slot.title}/> : <div className="gpp-placeholder"><span aria-hidden="true">▧</span><span>No image selected</span></div>}
+                  <label className="gpp-upload"><span aria-hidden="true">↑</span>{uploading === slot.key ? 'Uploading…' : asset?.url ? 'Replace image' : 'Upload image'}
+                    <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" hidden disabled={uploading !== null} onChange={event => { const file = event.currentTarget.files?.[0]; event.currentTarget.value = ''; void upload(slot.key, file) }}/>
+                  </label>
+                  {asset?.url && <><label className="gpp-alt-label">Image description<input value={asset.alt ?? ''} maxLength={180} onChange={event => setImages(current => ({ ...current, [slot.key]: { ...current[slot.key], alt: event.target.value } }))} placeholder="Describe this image for accessibility"/></label><button className="gpp-remove" type="button" onClick={() => setImages(current => { const next = { ...current }; delete next[slot.key]; return next })}><span aria-hidden="true">×</span> Remove image</button></>}
+                </>
+              )}
               <p>{slot.note}</p>
             </article>
           )
