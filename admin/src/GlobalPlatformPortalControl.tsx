@@ -109,7 +109,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
         })}
       </div>
       {message && <div className="gpp-message"><span aria-hidden="true">✓</span>{message}</div>}
-      <div className="gpp-save-bottom"><span>{Object.values(images).filter(item => item?.url).length} image slots configured</span><button className="btn primary" onClick={() => void save()} disabled={saving || uploading !== null}><Save size={15}/>{saving ? 'Saving…' : 'Save & publish portal images'}</button></div>
+      <div className="gpp-save-bottom"><span>{Object.values(images).filter(item => item?.url).length} image slots configured</span><button className="btn primary" onClick={() => void save()} disabled={saving || uploading !== null}><span aria-hidden="true">✓</span>{saving ? 'Saving…' : 'Save & publish portal images'}</button></div>
     </section>
   )
 }
