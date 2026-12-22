@@ -83,9 +83,9 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
   }
 
 
-  const uploadHeroImages = async (files: FileList | null) => {
-    if (!files?.length) return
-    const selected = Array.from(files)
+  const uploadHeroImages = async (files: File[]) => {
+    if (!files.length) return
+    const selected = files
     const invalid = selected.find(file => !['image/jpeg', 'image/png', 'image/webp', 'image/avif'].includes(file.type) || file.size > 8 * 1024 * 1024)
     if (invalid) { setMessage('Choose JPEG, PNG, WebP or AVIF images, each 8 MB or smaller.'); return }
     setUploading('hero'); setMessage('')
@@ -197,7 +197,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
                     </div>) : <div className="gpp-placeholder"><span aria-hidden="true">▧</span><span>No hero images selected</span></div>}
                   </div>
                   <label className="gpp-upload"><span aria-hidden="true">↑</span>{uploading === 'hero' ? 'Uploading images…' : 'Add multiple hero images'}
-                    <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden disabled={uploading !== null} onChange={event => { const files = event.currentTarget.files; event.currentTarget.value = ''; void uploadHeroImages(files) }}/>
+                    <input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden disabled={uploading !== null} onChange={event => { const files = Array.from(event.currentTarget.files ?? []); event.currentTarget.value = ''; void uploadHeroImages(files) }}/>
                   </label>
                   <label className="gpp-rotation-label">Automatic image change interval
                     <span><input type="number" min="1" max="3600" step="1" value={rotationSeconds} onChange={event => setRotationSeconds(Math.min(3600, Math.max(1, Number(event.target.value) || 1)))}/> seconds</span>
