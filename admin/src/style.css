@@ -124,3 +124,11 @@ body{background:radial-gradient(ellipse at 70% -15%,#173d70 0,transparent 42%),v
 :root[dir="rtl"] .sidebar{transform-origin:right center}
 :root:not([dir="rtl"]) .sidebar{transform-origin:left center}
 @media(prefers-reduced-motion:reduce){.sidebar,.nav,.sidebar-language-options{animation:none!important;transition:none!important}}
+
+.profile-photo-upload{display:inline-flex!important;align-items:center;gap:8px;width:max-content;max-width:100%;padding:9px 12px;border:1px solid #b99a5b;border-radius:9px;background:#172f4d;color:#f0d58c!important;font-size:11px!important;cursor:pointer}
+.profile-photo-upload input{display:none}
+:root[dir="rtl"] .app-shell .sidebar{animation:sidebarArriveRtl .38s cubic-bezier(.2,.75,.25,1) both}
+:root:not([dir="rtl"]) .app-shell .sidebar{animation:sidebarArriveLtr .38s cubic-bezier(.2,.75,.25,1) both}
+@keyframes sidebarArriveRtl{from{transform:translateX(-24px);opacity:.82}to{transform:translateX(0);opacity:1}}
+@keyframes sidebarArriveLtr{from{transform:translateX(24px);opacity:.82}to{transform:translateX(0);opacity:1}}
+@media(prefers-reduced-motion:reduce){:root[dir="rtl"] .app-shell .sidebar,:root:not([dir="rtl"]) .app-shell .sidebar{animation:none!important}}
