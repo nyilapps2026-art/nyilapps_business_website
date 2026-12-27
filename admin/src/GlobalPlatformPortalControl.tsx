@@ -151,7 +151,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
     try {
       const uploaded = await Promise.all(files.map(async file => {
         const result = await request('/admin/uploads', { method: 'POST', body: file, headers: { 'Content-Type': file.type, 'X-NYIL-Media-SCOPE': 'global-platform', 'X-Upload-Size': String(file.size) } })
-        return { url: result.url, alt: file.name.replace(/\\.[^.]+$/, '') || 'NYIL Global Platform overview' }
+        return { url: result.url, alt: file.name.replace(/\.[^.]+$/, '') || 'NYIL Global Platform overview' }
       }))
       setOverviewImages(current => [...current, ...uploaded])
       setMessage(uploaded.length + ' overview image(s) uploaded. Save & publish to update the public gallery.')
@@ -178,7 +178,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
         body: file,
         headers: { 'Content-Type': file.type, 'X-NYIL-MEDIA-SCOPE': 'global-platform', 'X-Upload-Size': String(file.size) },
       })
-      setVideo({ url: result.url, name: file.name.replace(/\\.[^.]+$/, '') || 'NYIL Global Platform overview' })
+      setVideo({ url: result.url, name: file.name.replace(/\.[^.]+$/, '') || 'NYIL Global Platform overview' })
       setMessage('Video uploaded. Save & publish to display it on the public portal.')
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Video upload failed.')
