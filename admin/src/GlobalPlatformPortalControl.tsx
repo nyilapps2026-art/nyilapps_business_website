@@ -49,6 +49,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
   const page = sitePages.find(item => item.page_key === 'global-platform')
   const [images, setImages] = useState<Record<string, PortalImage>>({})
   const [heroImages, setHeroImages] = useState<PortalImage[]>([])
+  const [overviewImages, setOverviewImages] = useState<PortalImage[]>([])
   const [rotationSeconds, setRotationSeconds] = useState<number | ''>(5)
   const [video, setVideo] = useState<PortalVideo | null>(null)
   const [uploading, setUploading] = useState<string | null>(null)
@@ -75,6 +76,9 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
       desktop: { ...(existing.desktop ?? {}), title: localized(existing.desktop?.title), summary: localized(existing.desktop?.summary), description: localized(existing.desktop?.description), usage: localized(existing.desktop?.usage) },
     })
     setImages(readPortalImages(page))
+    const savedOverview = page?.content?.nyil_media?.overview
+    const savedOverviewImages = Array.isArray(savedOverview?.images) ? savedOverview.images.filter((item: any) => item && typeof item.url === 'string' && item.url.startsWith('https://')).map((item: any) => ({ url: item.url, alt: item.name || 'NYIL Global Platform overview' })) : []
+    setOverviewImages(savedOverviewImages)
     const savedHero = page?.content?.nyil_media?.hero
     const savedHeroImages = Array.isArray(savedHero?.images) ? savedHero.images.filter((item: any) => item && typeof item.url === 'string' && item.url.startsWith('https://')).map((item: any) => ({ url: item.url, alt: item.name || 'NYIL Global Platform' })) : []
     setHeroImages(savedHeroImages)
@@ -138,6 +142,23 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Hero images upload failed.') }
     finally { setUploading(null) }
   }
+  const uploadOverviewImages = async (files: File[]) => {
+    if (!files.length) return
+    const invalid = files.find(file => !['image/jpeg','image/png','image/webp','image/avif'].includes(file.type) || file.size > 8 * 1024 * 1024)
+    if (invalid) { setMessage('Choose JPEG, PNG, WebP or AVIF images, each 8 MB or smaller.'); return }
+    setUploading('overview')
+    setMessage('')
+    try {
+      const uploaded = await Promise.all(files.map(async file => {
+        const result = await request('/admin/uploads', { method: 'POST', body: file, headers: { 'Content-Type': file.type, 'X-NYIL-Media-SCOPE': 'global-platform', 'X-Upload-Size': String(file.size) } })
+        return { url: result.url, alt: file.name.replace(/\\.[^.]+$/, '') || 'NYIL Global Platform overview' }
+      }))
+      setOverviewImages(current => [...current, ...uploaded])
+      setMessage(uploaded.length + ' overview image(s) uploaded. Save & publish to update the public gallery.')
+    } catch (error) { setMessage(error instanceof Error ? error.message : 'Overview images upload failed.') }
+    finally { setUploading(null) }
+  }
+
   const uploadVideo = async (file?: File) => {
     if (!file) return
     const allowed = ['video/mp4', 'video/webm', 'video/quicktime', 'video/x-m4v']
@@ -177,7 +198,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
         const asset = images[slot.key]
         nyil_media[slot.key] = {
           ...(existingMedia[slot.key] ?? {}),
-          images: slot.key === 'hero' ? heroImages.map(item => ({ url: item.url, name: item.alt?.trim() || slot.title })) : asset?.url ? [{ url: asset.url, name: asset.alt?.trim() || slot.title }] : [],
+          images: slot.key === 'hero' ? heroImages.map(item => ({ url: item.url, name: item.alt?.trim() || slot.title })) : slot.key === 'overview' ? overviewImages.map(item => ({ url: item.url, name: item.alt?.trim() || slot.title })) : asset?.url ? [{ url: asset.url, name: asset.alt?.trim() || slot.title }] : [],
           ...(slot.key === 'hero' ? { rotation_seconds: Math.min(3600, Math.max(1, Math.round(Number(rotationSeconds) || 5))) } : {}),
         }
       }
@@ -276,6 +297,12 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
                   </label>
                   <p>Upload several images. The public portal rotates through them automatically. Set 1–3600 seconds per image.</p>
                 </>
+              ) : slot.key === 'overview' ? (
+                <>
+                  <div className="gpp-hero-gallery">{overviewImages.length ? overviewImages.map((item,index)=><div className="gpp-hero-thumb" key={item.url}><img src={item.url} alt={item.alt || 'Overview image '+(index+1)}/><span>Gallery image {index+1}</span><button type="button" aria-label={'Remove overview image '+(index+1)} onClick={()=>setOverviewImages(current=>current.filter((_,itemIndex)=>itemIndex!==index))}>×</button></div>) : <div className="gpp-placeholder"><span aria-hidden="true">▧</span><span>No overview gallery images selected</span></div>}</div>
+                  <label className="gpp-upload"><span aria-hidden="true">↑</span>{uploading === 'overview' ? 'Uploading images…' : 'Add overview gallery images'}<input type="file" accept="image/jpeg,image/png,image/webp,image/avif" multiple hidden disabled={uploading !== null} onChange={event=>{const files=Array.from(event.currentTarget.files??[]);event.currentTarget.value='';void uploadOverviewImages(files)}}/></label>
+                  <p>Upload multiple images for the public introduction gallery. Remove individual images here, then save and publish.</p>
+                </>
               ) : (
                 <>
                   {asset?.url ? <img className="gpp-preview" src={asset.url} alt={asset.alt || slot.title}/> : <div className="gpp-placeholder"><span aria-hidden="true">▧</span><span>No image selected</span></div>}
@@ -291,7 +318,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
         })}
       </div>
       {message && <div className="gpp-message"><span aria-hidden="true">✓</span>{message}</div>}
-      <div className="gpp-save-bottom"><span>{Object.values(images).filter(item => item?.url).length} image slots configured{video?.url ? ' · Overview video ready' : ''}</span><button className="btn primary" onClick={() => void save()} disabled={saving || uploading !== null}><span aria-hidden="true">✓</span>{saving ? 'Saving…' : 'Save & publish portal images'}</button></div>
+      <div className="gpp-save-bottom"><span>{Object.values(images).filter(item => item?.url).length + heroImages.length + overviewImages.length} image assets configured{video?.url ? ' · Overview video ready' : ''}</span><button className="btn primary" onClick={() => void save()} disabled={saving || uploading !== null}><span aria-hidden="true">✓</span>{saving ? 'Saving…' : 'Save & publish portal images'}</button></div>
     </section>
   )
 }
