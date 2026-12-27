@@ -7,7 +7,7 @@ type SitePage = { page_key: string; content: Record<string, any>; published: boo
 type Request = (path: string, init?: RequestInit) => Promise<any>
 type Localized = Record<string, string>
 const editorLanguages = [
-  ['en','English'],['ps','پښتو'],['fa','دری'],['ar','العربية'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['pt','Português'],['nl','Nederlands'],['sv','Svenska'],['no','Norsk'],['da','Dansk'],
+  ['en','English'],['ps','پښتو'],['fa','دری'],['ar','العربية'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['pt','Português'],['nl','Nederlands'],
 ] as const
 const moduleKeys = ['administration','commerce','finance','banking','hr','inventory','projects','documents','reports','security']
 const moduleLabels = ['Administration & governance','Commerce & sales','Finance & accounting','Banking & payments','Human resources','Inventory & procurement','Projects & operations','Documents & contracts','Reports & dashboards','Security & permissions']
@@ -201,7 +201,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
         <div>
           <span className="overline">NYIL · GLOBAL PLATFORM</span>
           <h2>NYIL Global Platform — Content & Media Manager</h2>
-          <p>Write and publish the complete platform introduction, module explanations, practical usage instructions, Web and Windows Desktop guides, images and walkthrough video in 13 languages.</p>
+          <p>Write and publish the complete platform introduction, module explanations, practical usage instructions, Web and Windows Desktop guides, images and walkthrough video in 10 languages.</p>
         </div>
         <button className="btn primary" onClick={() => void save()} disabled={saving || uploading !== null}>
           <span aria-hidden="true">✓</span> {saving ? 'Saving…' : 'Save & publish all content'}
@@ -210,7 +210,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
       <div className="gpp-control-note"><span aria-hidden="true">✦</span><span>All public descriptions are managed here. Select a language, edit the content, add matching images below, then use Save & publish all content. Unfilled language fields continue to use the website's built-in translations.</span></div>
 
       <section className="gpp-content-editor">
-        <div className="gpp-editor-heading"><div><strong>Platform explanations & user guides</strong><small>د پلاتفورم تشریحات او د استعمال لارښودونه</small></div><span>13 LANGUAGES</span></div>
+        <div className="gpp-editor-heading"><div><strong>Platform explanations & user guides</strong><small>د پلاتفورم تشریحات او د استعمال لارښودونه</small></div><span>10 LANGUAGES</span></div>
         <div className="gpp-editor-toolbar">
           <div className="gpp-editor-tabs">
             {([['overview','Introduction'],['modules','10 modules'],['web','Web platform'],['desktop','Windows desktop']] as const).map(([key,label]) => <button type="button" key={key} className={contentArea===key?'active':''} onClick={() => setContentArea(key)}>{label}</button>)}
