@@ -96,7 +96,8 @@ jobs:
             result.modules=await page.locator('.module-card').count();
             result.formPresent=await page.locator('#globalInterestForm').count()===1;
             for (const lang of ['en','ps','fa','ar','de','fr','es','it','pt','nl']) {
-              await page.selectOption('#globalLanguage',lang);
+              await page.locator('#globalLanguageButton').click();
+    await page.locator('#globalLanguageOptions [data-language="'+lang+'"]').click();
               const state=await page.evaluate(()=>({lang:document.documentElement.lang,dir:document.documentElement.dir,title:document.querySelector('.hero h1')?.textContent,firstModule:document.querySelector('[data-module-title]')?.textContent}));
               result.languages.push({code:lang,ok:state.lang===lang && !!state.title && !!state.firstModule,dir:state.dir});
             }
