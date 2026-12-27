@@ -36,7 +36,7 @@ jobs:
         run: test -s dist/index.html
       - name: Deploy Admin to Cloudflare Pages
         if: github.event_name != 'pull_request'
-        run: npx wrangler@latest pages deploy dist --project-name=nyil-admin --branch=main
+        run: npx wrangler@latest pages deploy dist --project-name=nyil-admin-dashboard --branch=main
         env:
           CLOUDFLARE_API_TOKEN: ${{ secrets.ADMIN_TOKEN }}
           CLOUDFLARE_ACCOUNT_ID: 9a18ad290071836e90efd88b75c5d541
