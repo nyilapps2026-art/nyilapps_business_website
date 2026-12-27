@@ -16,6 +16,8 @@ const localized = (value: unknown): Localized => typeof value === 'string' ? { e
 const slots = [
   { key: 'hero', title: 'Portal hero image', ps: 'د Portal د سر اصلي انځور', note: 'Main visual at the top of the public Global Platform Portal.' },
   { key: 'overview', title: 'Platform overview', ps: 'د پلاتفورم د پېژندنې انځور', note: 'Image gallery in the platform introduction section.' },
+  { key: 'web', title: 'Web platform experience', ps: 'د وېب پلاتفورم تجربه', note: 'Screenshot or illustration for the NYIL Global Platform Web edition.' },
+  { key: 'desktop', title: 'Windows desktop experience', ps: 'د وینډوز ډیسکتاپ تجربه', note: 'Screenshot or illustration for the NYIL Global Platform Desktop edition.' },
   { key: 'administration', title: 'Administration & governance', ps: 'اداره او حاکمیت', note: 'Image for the Administration module card.' },
   { key: 'commerce', title: 'Commerce & sales', ps: 'سوداګري او پلور', note: 'Image for the Commerce and Sales module card.' },
   { key: 'finance', title: 'Finance & accounting', ps: 'مالي چارې او محاسبه', note: 'Image for the Finance module card.' },
