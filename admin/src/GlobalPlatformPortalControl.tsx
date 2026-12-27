@@ -5,6 +5,13 @@ type PortalImage = { url: string; alt?: string }
 type PortalVideo = { url: string; name: string }
 type SitePage = { page_key: string; content: Record<string, any>; published: boolean; updated_at: string }
 type Request = (path: string, init?: RequestInit) => Promise<any>
+type Localized = Record<string, string>
+const editorLanguages = [
+  ['en','English'],['ps','پښتو'],['fa','دری'],['ar','العربية'],['de','Deutsch'],['fr','Français'],['es','Español'],['it','Italiano'],['pt','Português'],['nl','Nederlands'],['sv','Svenska'],['no','Norsk'],['da','Dansk'],
+] as const
+const moduleKeys = ['administration','commerce','finance','banking','hr','inventory','projects','documents','reports','security']
+const moduleLabels = ['Administration & governance','Commerce & sales','Finance & accounting','Banking & payments','Human resources','Inventory & procurement','Projects & operations','Documents & contracts','Reports & dashboards','Security & permissions']
+const localized = (value: unknown): Localized => typeof value === 'string' ? { en: value } : value && typeof value === 'object' ? value as Localized : {}
 
 const slots = [
   { key: 'hero', title: 'Portal hero image', ps: 'د Portal د سر اصلي انځور', note: 'Main visual at the top of the public Global Platform Portal.' },
@@ -17,6 +24,8 @@ const slots = [
   { key: 'inventory', title: 'Inventory & procurement', ps: 'زېرمتون او تدارکات', note: 'Image for the Inventory and Procurement module card.' },
   { key: 'projects', title: 'Projects & operations', ps: 'پروژې او عملیات', note: 'Image for the Projects and Operations module card.' },
   { key: 'documents', title: 'Documents & records', ps: 'اسناد او ریکارډونه', note: 'Image for the Documents module card.' },
+  { key: 'reports', title: 'Reports & dashboards', ps: 'راپورونه او ډشبورډونه', note: 'Image for the Reports and Dashboards module card.' },
+  { key: 'security', title: 'Security & permissions', ps: 'امنیت او اجازې', note: 'Image for the Security and Permissions module card.' },
 ]
 
 function readPortalImages(page?: SitePage): Record<string, PortalImage> {
@@ -43,8 +52,26 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
   const [uploading, setUploading] = useState<string | null>(null)
   const [saving, setSaving] = useState(false)
   const [message, setMessage] = useState('')
+  const [contentLanguage, setContentLanguage] = useState('en')
+  const [contentArea, setContentArea] = useState<'overview'|'modules'|'web'|'desktop'>('overview')
+  const [selectedModule, setSelectedModule] = useState(0)
+  const [contentForm, setContentForm] = useState<Record<string, any>>({ introduction: {}, importance: {}, useCases: {}, gettingStarted: {}, modules: moduleKeys.map(key => ({ key, title: {}, summary: {}, description: {}, usage: {} })), web: { title: {}, summary: {}, description: {}, usage: {} }, desktop: { title: {}, summary: {}, description: {}, usage: {} } })
 
   useEffect(() => {
+    const existing = page?.content ?? {}
+    const savedModules = Array.isArray(existing.modules) ? existing.modules : []
+    setContentForm({
+      introduction: localized(existing.introduction),
+      importance: localized(existing.importance),
+      useCases: localized(existing.useCases),
+      gettingStarted: localized(existing.gettingStarted),
+      modules: moduleKeys.map((key, index) => {
+        const saved = savedModules[index] ?? {}
+        return { ...saved, key, title: localized(saved.title), summary: localized(saved.summary), description: localized(saved.description), usage: localized(saved.usage) }
+      }),
+      web: { ...(existing.web ?? {}), title: localized(existing.web?.title), summary: localized(existing.web?.summary), description: localized(existing.web?.description), usage: localized(existing.web?.usage) },
+      desktop: { ...(existing.desktop ?? {}), title: localized(existing.desktop?.title), summary: localized(existing.desktop?.summary), description: localized(existing.desktop?.description), usage: localized(existing.desktop?.usage) },
+    })
     setImages(readPortalImages(page))
     const savedHero = page?.content?.nyil_media?.hero
     const savedHeroImages = Array.isArray(savedHero?.images) ? savedHero.images.filter((item: any) => item && typeof item.url === 'string' && item.url.startsWith('https://')).map((item: any) => ({ url: item.url, alt: item.name || 'NYIL Global Platform' })) : []
@@ -54,6 +81,16 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
     const savedVideo = page?.content?.nyil_media?.video
     setVideo(savedVideo && typeof savedVideo.url === 'string' && savedVideo.url.startsWith('https://') ? { url: savedVideo.url, name: savedVideo.name || 'NYIL Global Platform overview' } : null)
   }, [page?.updated_at])
+
+  const updateLocalized = (field: string, value: string) => setContentForm(current => ({ ...current, [field]: { ...(current[field] ?? {}), [contentLanguage]: value } }))
+  const updateModuleLocalized = (field: string, value: string) => setContentForm(current => ({
+    ...current,
+    modules: current.modules.map((module: any, index: number) => index === selectedModule ? { ...module, [field]: { ...(module[field] ?? {}), [contentLanguage]: value } } : module),
+  }))
+  const updateEditionLocalized = (edition: 'web'|'desktop', field: string, value: string) => setContentForm(current => ({
+    ...current,
+    [edition]: { ...current[edition], [field]: { ...(current[edition]?.[field] ?? {}), [contentLanguage]: value } },
+  }))
 
   const upload = async (key: string, file?: File) => {
     if (!file) return
@@ -143,14 +180,14 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
         }
       }
       nyil_media.video = video?.url ? { url: video.url, name: video.name.trim() || 'NYIL Global Platform overview' } : null
-      const content = { ...existingContent, nyil_media }
+      const content = { ...existingContent, ...contentForm, modules: moduleKeys.map((key, index) => ({ ...(contentForm.modules?.[index] ?? {}), key })), nyil_media }
       const result = await request('/admin/content/global-platform', {
         method: 'PUT',
         body: JSON.stringify({ content, published: true }),
       })
       const saved = result.page ?? { page_key: 'global-platform', content, published: true, updated_at: new Date().toISOString() }
       onSaved(saved)
-      setMessage('Portal images saved and published successfully.')
+      setMessage('Platform descriptions, instructions and media saved and published successfully.')
     } catch (error) {
       setMessage(error instanceof Error ? error.message : 'Portal settings could not be saved.')
     } finally {
@@ -163,14 +200,47 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
       <div className="panel-title">
         <div>
           <span className="overline">NYIL · GLOBAL PLATFORM</span>
-          <h2>Global Platform Portal Image Manager</h2>
-          <p>Manage the hero, overview and module images displayed on the public Global Platform Portal. Changes appear after you save and publish.</p>
+          <h2>NYIL Global Platform — Content & Media Manager</h2>
+          <p>Write and publish the complete platform introduction, module explanations, practical usage instructions, Web and Windows Desktop guides, images and walkthrough video in 13 languages.</p>
         </div>
         <button className="btn primary" onClick={() => void save()} disabled={saving || uploading !== null}>
-          <span aria-hidden="true">✓</span> {saving ? 'Saving…' : 'Save & publish'}
+          <span aria-hidden="true">✓</span> {saving ? 'Saving…' : 'Save & publish all content'}
         </button>
       </div>
-      <div className="gpp-control-note"><span aria-hidden="true">↑</span><span>Portal images use the existing NYIL media storage. Uploading an image does not publish it until you save the settings.</span></div>
+      <div className="gpp-control-note"><span aria-hidden="true">✦</span><span>All public descriptions are managed here. Select a language, edit the content, add matching images below, then use Save & publish all content. Unfilled language fields continue to use the website's built-in translations.</span></div>
+
+      <section className="gpp-content-editor">
+        <div className="gpp-editor-heading"><div><strong>Platform explanations & user guides</strong><small>د پلاتفورم تشریحات او د استعمال لارښودونه</small></div><span>13 LANGUAGES</span></div>
+        <div className="gpp-editor-toolbar">
+          <div className="gpp-editor-tabs">
+            {([['overview','Introduction'],['modules','10 modules'],['web','Web platform'],['desktop','Windows desktop']] as const).map(([key,label]) => <button type="button" key={key} className={contentArea===key?'active':''} onClick={() => setContentArea(key)}>{label}</button>)}
+          </div>
+          <label className="gpp-language-picker">Editing language<select value={contentLanguage} onChange={event => setContentLanguage(event.target.value)}>{editorLanguages.map(([code,label]) => <option key={code} value={code}>{label}</option>)}</select></label>
+        </div>
+
+        {contentArea === 'overview' && <div className="gpp-content-fields">
+          <label>Complete platform introduction<textarea rows={5} value={contentForm.introduction?.[contentLanguage] ?? ''} onChange={event => updateLocalized('introduction',event.target.value)} placeholder="Explain what NYIL Global Platform is, who it serves and how its modules work together."/></label>
+          <label>Importance, benefits and business value<textarea rows={5} value={contentForm.importance?.[contentLanguage] ?? ''} onChange={event => updateLocalized('importance',event.target.value)} placeholder="Describe the value: connected data, visibility, controls, traceability and reduced duplicate work."/></label>
+          <label>Where it can be used<textarea rows={5} value={contentForm.useCases?.[contentLanguage] ?? ''} onChange={event => updateLocalized('useCases',event.target.value)} placeholder={'One use case per line. Separate the environment and benefit with |\nCompanies | Coordinate departments, finance and operations\nRetail | Connect sales, stock and procurement'}/><small>One row per line: Environment | How the platform helps.</small></label>
+          <label>Getting started — practical usage guide<textarea rows={6} value={contentForm.gettingStarted?.[contentLanguage] ?? ''} onChange={event => updateLocalized('gettingStarted',event.target.value)} placeholder="Explain the steps from organization registration and workspace setup to choosing modules, adding records, assigning access and reviewing reports."/></label>
+        </div>}
+
+        {contentArea === 'modules' && <div className="gpp-content-fields">
+          <label>Choose module<select value={selectedModule} onChange={event => setSelectedModule(Number(event.target.value))}>{moduleLabels.map((label,index)=><option key={moduleKeys[index]} value={index}>{String(index+1).padStart(2,'0')} · {label}</option>)}</select></label>
+          <label>Module title<input value={contentForm.modules?.[selectedModule]?.title?.[contentLanguage] ?? ''} onChange={event => updateModuleLocalized('title',event.target.value)} placeholder={moduleLabels[selectedModule]}/></label>
+          <label>Short card summary<textarea rows={2} value={contentForm.modules?.[selectedModule]?.summary?.[contentLanguage] ?? ''} onChange={event => updateModuleLocalized('summary',event.target.value)} placeholder="A concise summary displayed on the module card."/></label>
+          <label>Complete explanation<textarea rows={7} value={contentForm.modules?.[selectedModule]?.description?.[contentLanguage] ?? ''} onChange={event => updateModuleLocalized('description',event.target.value)} placeholder="Explain the purpose, key functions, records, workflow, outputs and how this module connects to other modules."/></label>
+          <label>How to use this module — step by step<textarea rows={7} value={contentForm.modules?.[selectedModule]?.usage?.[contentLanguage] ?? ''} onChange={event => updateModuleLocalized('usage',event.target.value)} placeholder={'1. Open the module and select your company.\n2. Set up the required records.\n3. Enter and review information.\n4. Submit approvals and monitor results.'}/></label>
+        </div>}
+
+        {(contentArea === 'web' || contentArea === 'desktop') && <div className="gpp-content-fields">
+          <label>{contentArea === 'web' ? 'Web platform title' : 'Windows desktop title'}<input value={contentForm[contentArea]?.title?.[contentLanguage] ?? ''} onChange={event => updateEditionLocalized(contentArea,'title',event.target.value)} placeholder={contentArea === 'web' ? 'NYIL Global Platform Web' : 'NYIL Global Platform Desktop'}/></label>
+          <label>Short description<textarea rows={3} value={contentForm[contentArea]?.summary?.[contentLanguage] ?? ''} onChange={event => updateEditionLocalized(contentArea,'summary',event.target.value)} placeholder="Describe this edition and the users it is designed for."/></label>
+          <label>Complete edition explanation<textarea rows={6} value={contentForm[contentArea]?.description?.[contentLanguage] ?? ''} onChange={event => updateEditionLocalized(contentArea,'description',event.target.value)} placeholder="Explain access, setup, supported devices, connectivity, data handling and the main capabilities of this edition."/></label>
+          <label>How to use this edition<textarea rows={7} value={contentForm[contentArea]?.usage?.[contentLanguage] ?? ''} onChange={event => updateEditionLocalized(contentArea,'usage',event.target.value)} placeholder={contentArea === 'web' ? '1. Open the platform website in a supported browser.\n2. Sign in with your authorized account.\n3. Choose your workspace and module.\n4. Work with records and sync changes.' : '1. Download the official Windows installer when released.\n2. Install and open the application.\n3. Sign in and connect the organization workspace.\n4. Configure local/offline settings and sync when online.'}/></label>
+        </div>}
+        <div className="gpp-editor-footer"><span>Language: {editorLanguages.find(([code])=>code===contentLanguage)?.[1]} · {contentArea==='modules' ? moduleLabels[selectedModule] : contentArea==='overview' ? 'Platform overview' : contentArea==='web' ? 'Web edition' : 'Windows desktop edition'}</span><span>Changes are saved together with media below.</span></div>
+      </section>
 
       <div className="gpp-video-card">
         <div className="gpp-image-head"><div><strong>Complete system walkthrough video</strong><small>د ټول سیسټم د تشریح ویډیو</small></div><span>VIDEO</span></div>
