@@ -197,3 +197,15 @@ body.gp-dialog-open{overflow:hidden}
 
 /* Dashboard-controlled Global Platform hero visual */
 .platform-managed-hero{display:block;width:100%;max-height:290px;aspect-ratio:16/9;object-fit:cover;border:1px solid #d9b65d55;border-radius:22px;box-shadow:0 22px 55px #0005;margin:0 0 18px}.platform-managed-hero[hidden]{display:none}
+
+/* Expanded edition guides and administrator-managed walkthrough */
+.edition-detail{margin-top:18px;padding-top:14px;border-top:1px solid #30486a}
+.edition-detail h4{margin:12px 0 6px;color:var(--gp-gold);font:700 10px var(--gp-sans);letter-spacing:.08em;text-transform:uppercase}
+.edition-detail p{margin:0 0 10px;white-space:pre-line;line-height:1.9;color:#c0cfe1;font-size:11px}
+.platform-walkthrough{padding-top:75px;padding-bottom:78px;background:#0b1e3d;border-top:1px solid #ffffff12;border-bottom:1px solid #ffffff12}
+.walkthrough-heading{max-width:720px;margin:0 auto 25px;text-align:center}
+.walkthrough-heading h2{font:750 clamp(27px,3.2vw,40px)/1.15 var(--gp-display);margin:0 0 12px}
+.walkthrough-heading>p:last-child{font-size:12px;line-height:1.8;color:var(--gp-muted)}
+.platform-walkthrough video{display:block;width:min(100%,1000px);max-height:560px;aspect-ratio:16/9;margin:0 auto;border:1px solid #d9b65d66;border-radius:8px;background:#020a14;box-shadow:0 22px 60px #0005}
+.module-card-detail p{white-space:pre-line}
+@media(max-width:760px){.platform-walkthrough{padding-top:55px;padding-bottom:55px}.platform-walkthrough video{border-radius:5px}}
