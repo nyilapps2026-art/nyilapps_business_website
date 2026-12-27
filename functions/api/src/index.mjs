@@ -5,7 +5,7 @@ import { getSignedUrl } from '@aws-sdk/s3-request-presigner'
 
 const ADMIN_USER_ID = '128df7a2-7990-4ed2-91a0-2adb61621b65'
 const ADMIN_EMAIL = 'nyilapps2026@gmail.com'
-const ALLOWED_ORIGINS = new Set(['https://nyil-admin.pages.dev', 'https://nyil-business-website.pages.dev', 'https://nyil-global-public-portal.onrender.com'])
+const ALLOWED_ORIGINS = new Set(['https://nyil-admin.pages.dev', 'https://nyil-business-website.pages.dev', 'https://nyil-global-public-portal.pages.dev', 'https://nyil-global-public-portal.onrender.com'])
 const sql = neon(process.env.DATABASE_URL)
 const jwks = createRemoteJWKSet(new URL(process.env.NEON_AUTH_JWKS_URL))
 const R2_ACCOUNT_ID = process.env.R2_ACCOUNT_ID
