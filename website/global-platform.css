@@ -209,3 +209,5 @@ body.gp-dialog-open{overflow:hidden}
 .platform-walkthrough video{display:block;width:min(100%,1000px);max-height:560px;aspect-ratio:16/9;margin:0 auto;border:1px solid #d9b65d66;border-radius:8px;background:#020a14;box-shadow:0 22px 60px #0005}
 .module-card-detail p{white-space:pre-line}
 @media(max-width:760px){.platform-walkthrough{padding-top:55px;padding-bottom:55px}.platform-walkthrough video{border-radius:5px}}
+
+#platformGettingStarted{white-space:pre-line}
