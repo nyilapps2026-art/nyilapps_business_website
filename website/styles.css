@@ -1992,3 +1992,64 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{
   body{transition:background-color .25s ease,color .25s ease}
   .site-header,.solution-card,.product-card,.contact-form,.utility-button{transition:background-color .25s ease,border-color .25s ease,color .25s ease,box-shadow .25s ease}
 }
+
+
+/* NYIL theme finishing pass: remaining showcase, promo, media and modal surfaces */
+.brand,.brand-name,.brand-showcase-copy h1,.brand-showcase-name{color:var(--cream)!important}
+.brand-showcase{background:radial-gradient(ellipse at 50% 20%,var(--page-glow),transparent 65%),linear-gradient(145deg,var(--bg2),var(--bg))!important}
+.brand-showcase-copy{color:var(--cream)!important}
+.brand-showcase-kicker,.brand-showcase-fullname,.brand-showcase-name{color:var(--gold)!important}
+.brand-showcase-tagline{color:var(--muted)!important}
+.brand-showcase::before{background:linear-gradient(180deg,transparent 55%,color-mix(in srgb,var(--bg) 15%,transparent) 70%,color-mix(in srgb,var(--bg) 88%,transparent) 100%)!important}
+.brand-showcase::after{background:linear-gradient(90deg,transparent,var(--gold),var(--cream),var(--gold),transparent)!important}
+.global-platform-product-promo{background:linear-gradient(120deg,var(--surface2),var(--surface))!important;border-color:var(--line)!important;box-shadow:var(--card-shadow)}
+.gp-promo-copy h2{color:var(--cream)!important}
+.gp-promo-copy p{color:var(--muted)!important}
+.gp-promo-mark{background:var(--bg2)!important;border-color:var(--line)!important}
+.gp-promo-link{background:var(--button-bg)!important;color:var(--button-ink)!important;border-color:var(--button-border)!important}
+.cms-media-gallery a{background:var(--surface2)!important;color:var(--link)!important;border-color:var(--line)!important}
+.cms-media-gallery img{border-color:var(--line)!important}
+.featured-showcase{background:linear-gradient(125deg,var(--surface2),var(--surface))!important;border-color:var(--line)!important}
+.featured-visual{background:radial-gradient(ellipse at center,var(--surface-lift),var(--bg2) 78%)!important}
+.featured-copy .featured-eyebrow,.global-portal-home-kicker,.global-showcase-kicker,.gp-module-card small,.gp-module-card h4{color:var(--gold)!important}
+.featured-copy p{color:var(--muted)!important}
+.global-portal-home-mark span,.global-portal-home-mark i{color:var(--gold)!important}
+.global-showcase-secondary,.global-portal-home-secondary{color:var(--link)!important;border-color:var(--line)!important}
+.gp-portal-emblem{border-color:var(--gold)!important;color:var(--gold)!important}
+.gp-module-card,.global-edition-card,.global-edition-guide,.gp-portal-overview-grid article{background:var(--surface)!important;border-color:var(--line)!important;color:var(--cream)!important}
+.gp-module-card h4,.gp-portal-overview-grid h3,.global-edition-card h3{color:var(--cream)!important}
+.gp-module-card p,.global-edition-card-copy p,.global-edition-guide p,.gp-portal-overview-grid p{color:var(--muted)!important}
+.gp-module-card img{background:var(--surface2)!important}
+.corporate-card,.company-profile-card,.corporate-org-chart,.corporate-report-card,.corporate-body{background:var(--surface)!important;border-color:var(--line)!important;color:var(--cream)!important}
+.corporate-card-copy h3,.company-profile-card h3,.corporate-org-level>h3{color:var(--cream)!important}
+.corporate-card-copy p,.corporate-body,.corporate-person-responsibility{color:var(--muted)!important}
+.corporate-reports-to{background:var(--surface2)!important;color:var(--muted)!important}
+.contact-channel{color:var(--cream)!important}
+.contact-channel:hover strong{color:var(--accent)!important}
+.contact-channel>svg,.channel-symbol{background:var(--accent-strong)!important;color:#fff!important}
+.back-top{border-color:var(--line)!important;color:var(--gold)!important}
+.skip-link{background:var(--button-bg)!important;color:var(--button-ink)!important}
+.language-options button{background:var(--surface)!important;color:var(--cream)!important;border-color:var(--line)!important}
+.language-options button:hover,.language-options button[aria-pressed="true"]{background:var(--surface2)!important;border-color:var(--accent)!important}
+.language-dialog:not([hidden]){background:rgba(1,8,20,.72)!important}
+.gallery-count,.detail-main-image span,.media-index{background:color-mix(in srgb,var(--bg) 88%,transparent)!important;color:var(--cream)!important;border-color:var(--line)!important}
+.video-preview-mark{background:color-mix(in srgb,var(--bg) 85%,transparent)!important;color:var(--cream)!important;border-color:var(--gold)!important}
+.product-detail-modal{background:rgba(1,8,20,.82)!important}
+.admin-gallery video,.detail-video-grid video,.detail-video-item{background:var(--bg2)!important;border-color:var(--line)!important}
+.detail-panel{background:var(--panel)!important;color:var(--cream)!important}
+.detail-gallery{background:var(--surface)!important;border-color:var(--line)!important}
+.detail-copy h2,.detail-copy h3,.detail-videos h3{color:var(--cream)!important}
+.detail-summary,.detail-description{color:var(--muted)!important}
+.detail-close{background:var(--surface2)!important;color:var(--cream)!important;border-color:var(--line)!important}
+.detail-thumbs button{background:var(--surface2)!important;border-color:var(--line)!important}
+.detail-thumbs button.active{border-color:var(--accent)!important}
+.image-lightbox{background:rgba(2,9,22,.97)!important}
+:root[data-theme="light"] .image-lightbox{background:rgba(20,34,55,.94)!important}
+:root[data-theme="light"] .brand-showcase-copy h1{color:#172844!important}
+:root[data-theme="light"] .brand-showcase-fullname,:root[data-theme="light"] .brand-showcase-name,:root[data-theme="light"] .brand-showcase-kicker{color:#987326!important}
+:root[data-theme="light"] .brand-showcase-tagline{color:#60718b!important}
+:root[data-theme="light"] .corporate-reports-to{background:#eaf0fa!important;color:#60718b!important}
+:root[data-theme="light"] .contact-channel>svg,:root[data-theme="light"] .channel-symbol{background:#2878c8!important;color:#fff!important}
+:root[data-theme="light"] .language-dialog:not([hidden]){background:rgba(23,40,68,.38)!important}
+:root[data-theme="light"] .product-detail-modal{background:rgba(23,40,68,.48)!important}
+@media(prefers-reduced-motion:reduce){.site-header,.solution-card,.product-card,.contact-form,.utility-button,.brand-showcase-copy{transition:none!important;animation:none!important}}
