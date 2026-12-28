@@ -67,7 +67,9 @@ jobs:
           const admin = fs.readFileSync('admin/src/App.tsx','utf8');
           if (!admin.includes("global-platform:'+key") || !admin.includes("tx('Media Library'") || admin.includes("tx('Website orders'") || admin.includes("tx('Website content'")) throw new Error('Admin media-only workspace is incomplete.');
           const home = fs.readFileSync('website/index.html','utf8');
-          for (const id of ['global-platform-portal','global-platform-web','global-platform-desktop']) if (!home.includes('id="'+id+'"')) throw new Error('Missing independent commercial-site section: '+id);
+          for (const id of ['global-platform-portal','global-platform']) if (!home.includes('id="'+id+'"')) throw new Error('Missing independent commercial-site section: '+id);
+          for (const id of ['gpWebTitle','gpDesktopTitle','gpPlatformModules']) if (!home.includes('id="'+id+'"')) throw new Error('Missing unified Global Platform content: '+id);
+          if (home.includes('id="global-platform-web"') || home.includes('id="global-platform-desktop"')) throw new Error('Web and Desktop must remain editions inside one Global Platform section.');
           const showcase = fs.readFileSync('website/global-platform-showcase.js','utf8');
           if (!showcase.includes('/content/global-platform')) throw new Error('Commercial-site showcase is not connected to the public CMS.');
           if (!home.includes('/global-platform.html')) throw new Error('Global Platform product page link is missing.');
