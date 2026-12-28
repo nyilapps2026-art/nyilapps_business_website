@@ -29,8 +29,10 @@
       if(host&&media)host.innerHTML='<img src="'+safe(media.url)+'" alt="'+safe(media.name||'NYIL Global Platform '+edition)+'">';
     }
   }
+  const navLabels={en:['Global Platform Web','Global Platform Desktop'],ps:['د نړیوال سیسټم وېب نسخه','د نړیوال سیسټم ډیسکتاپ نسخه'],fa:['نسخه وب سیستم جهانی','نسخه دسکتاپ سیستم جهانی'],ar:['إصدار الويب للمنصة العالمية','إصدار سطح المكتب للمنصة العالمية'],de:['Global Platform Web','Global Platform Desktop'],fr:['Global Platform Web','Global Platform Desktop'],es:['Global Platform Web','Global Platform Desktop'],it:['Global Platform Web','Global Platform Desktop'],pt:['Global Platform Web','Global Platform Desktop'],nl:['Global Platform Web','Global Platform Desktop'],sv:['Global Platform Web','Global Platform Desktop'],no:['Global Platform Web','Global Platform Desktop'],da:['Global Platform Web','Global Platform Desktop']};
+  function updateNavLabels(lang){const labels=navLabels[lang]||navLabels.en;const web=document.getElementById('navGlobalWebLabel'),desktop=document.getElementById('navGlobalDesktopLabel');if(web)web.textContent=labels[0];if(desktop)desktop.textContent=labels[1];}
   let content={};
-  async function load(){try{const r=await fetch(API+'/content/global-platform',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('CMS '+r.status);const data=await r.json();content=data?.content?.content||{};}catch(e){console.warn('Global Platform showcase CMS content unavailable',e);}render(content,localStorage.getItem('nyil-language')||'en');}
-  window.addEventListener('nyil:languagechange',e=>render(content,e.detail?.language||'en'));
+  async function load(){try{const r=await fetch(API+'/content/global-platform',{headers:{Accept:'application/json'},cache:'no-store'});if(!r.ok)throw new Error('CMS '+r.status);const data=await r.json();content=data?.content?.content||{};}catch(e){console.warn('Global Platform showcase CMS content unavailable',e);}const lang=localStorage.getItem('nyil-language')||'en';updateNavLabels(lang);render(content,lang);}
+  window.addEventListener('nyil:languagechange',e=>{const lang=e.detail?.language||'en';updateNavLabels(lang);render(content,lang);});
   document.addEventListener('DOMContentLoaded',load);
 })();
