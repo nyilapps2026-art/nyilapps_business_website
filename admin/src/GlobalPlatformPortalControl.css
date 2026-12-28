@@ -28,3 +28,34 @@
 .gpp-content-fields small{color:#8fa5bf;font-size:10px;font-weight:400;line-height:1.5}
 .gpp-editor-footer{margin-top:15px;padding-top:12px;border-top:1px solid #30486a;color:#91a6c0;font-size:10px}
 @media(max-width:760px){.gpp-content-editor{padding:14px}.gpp-content-fields{grid-template-columns:1fr}.gpp-language-picker,.gpp-language-picker select{width:100%}.gpp-editor-footer{align-items:flex-start;flex-direction:column}}
+
+
+/* Three-edition navigation hub */
+.gpp-editions-hub{position:relative;isolation:isolate;overflow:hidden;margin:22px 0 26px;padding:25px;border:1px solid #385778;border-radius:19px;background:radial-gradient(ellipse at 90% 0%,#24496a88,transparent 45%),linear-gradient(145deg,#0b1c35,#0d2744 58%,#09182e);box-shadow:0 18px 48px #02091655}
+.gpp-editions-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;margin-bottom:20px}
+.gpp-editions-heading>div:first-child>span{color:#e4c67c;font-size:9px;font-weight:800;letter-spacing:2px}
+.gpp-editions-heading h3{margin:8px 0;color:#f5f7fb;font-size:clamp(18px,2vw,25px);line-height:1.35}
+.gpp-editions-heading p{max-width:760px;margin:0;color:#aebfd2;font-size:12px;line-height:1.85}
+.gpp-editions-count{display:grid;place-items:center;flex-shrink:0;width:75px;height:75px;border:1px solid #d5b66a66;border-radius:18px;background:#d5b66a12}
+.gpp-editions-count strong{color:#f0d48d;font-size:28px;line-height:1}
+.gpp-editions-count small{color:#a9b9cb;font-size:8px;letter-spacing:1.5px}
+.gpp-edition-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.gpp-edition-card{position:relative;display:flex;min-width:0;flex-direction:column;padding:19px;border:1px solid #365273;border-radius:15px;background:linear-gradient(155deg,#122c49,#0a1b32 78%);transition:transform .2s ease,border-color .2s ease,box-shadow .2s ease}
+.gpp-edition-card:hover{transform:translateY(-3px);border-color:#b99b5d;box-shadow:0 14px 30px #02091666}
+.gpp-edition-icon{display:grid;place-items:center;width:43px;height:43px;margin-bottom:16px;border:1px solid #d9b65d55;border-radius:12px;background:#d9b65d14;color:#f1d48e;font-size:23px}
+.gpp-edition-kicker{color:#9bb0c8;font-size:8px;font-weight:800;letter-spacing:1.5px}
+.gpp-edition-card h4{margin:8px 0 9px;color:#f5f7fb;font-size:16px;line-height:1.4}
+.gpp-edition-card p{margin:0;color:#b2c2d4;font-size:11px;line-height:1.85}
+.gpp-edition-card ul{display:grid;gap:8px;margin:15px 0 18px;padding:0 0 0 16px;color:#d3deea;font-size:10px;line-height:1.65}
+.gpp-edition-card li::marker{color:#d9b65d}
+.gpp-edition-status{display:inline-flex;align-self:flex-start;margin-top:auto;padding:6px 9px;border:1px solid #58708b;border-radius:30px;color:#b9c9dc;font-size:8px;font-weight:800;letter-spacing:1px}
+.gpp-edition-portal{border-color:#9e895b;background:radial-gradient(ellipse at 100% 0%,#8a6c3033,transparent 52%),linear-gradient(155deg,#1b3550,#0a1b32 78%)}
+.gpp-edition-portal .gpp-edition-icon{border-color:#d9b65d88;background:#d9b65d20}
+.gpp-portal-launch{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 15px;padding:11px 13px;border:1px solid #e1c579;border-radius:9px;background:linear-gradient(100deg,#d9b65d,#f0d997);color:#17263a;text-decoration:none;font-size:11px;font-weight:800;transition:filter .2s ease,transform .2s ease}
+.gpp-portal-launch:hover{filter:brightness(1.08);transform:translateY(-1px)}
+.gpp-editions-foot{display:flex;align-items:flex-start;gap:11px;margin-top:17px;padding:13px 15px;border:1px solid #3d5875;border-radius:11px;background:#07172b99}
+.gpp-editions-foot>span{color:#e4c67c;font-size:17px}
+.gpp-editions-foot p{margin:0;color:#aebfd2;font-size:10px;line-height:1.8}
+.gpp-editions-foot strong{color:#e6d5ad}
+@media(max-width:900px){.gpp-edition-cards{grid-template-columns:1fr}.gpp-edition-card{padding:17px}.gpp-editions-hub{padding:17px}}
+@media(max-width:520px){.gpp-editions-heading{align-items:flex-start}.gpp-editions-count{width:58px;height:58px;border-radius:14px}.gpp-editions-count strong{font-size:22px}.gpp-editions-heading p{font-size:11px}}
