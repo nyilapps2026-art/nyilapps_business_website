@@ -12,7 +12,7 @@
     const rtl=['ps','fa','ar'].includes(lang);
     document.querySelectorAll('[data-showcase]').forEach(node=>{node.dir=rtl?'rtl':'ltr';});
     setText('gpPortalIntro',content.introduction,lang,'The public information hub for exploring the NYIL Global Platform, its modules, capabilities and guides.');
-    const hero=imageFor(content.nyil_media,'hero');
+    const hero=imageFor(content.nyil_media,'portal');
     const heroHost=document.getElementById('gpPortalHeroMedia');
     if(heroHost&&hero){heroHost.innerHTML='<img src="'+safe(hero.url)+'" alt="'+safe(hero.name||'NYIL Global Platform Portal')+'" style="width:100%;height:100%;min-height:300px;max-height:440px;object-fit:cover">';}
     setText('gpPortalImportance',content.importance,lang,'Connect teams, workflows and information in one coordinated environment.');
