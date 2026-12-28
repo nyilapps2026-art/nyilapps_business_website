@@ -15,6 +15,8 @@
     const hero=imageFor(content.nyil_media,'hero');
     const heroHost=document.getElementById('gpPortalHeroMedia');
     if(heroHost&&hero){heroHost.innerHTML='<img src="'+safe(hero.url)+'" alt="'+safe(hero.name||'NYIL Global Platform Portal')+'" style="width:100%;height:100%;min-height:300px;max-height:440px;object-fit:cover">';}
+    setText('gpPortalImportance',content.importance,lang,'Connect teams, workflows and information in one coordinated environment.');
+    setText('gpPortalGettingStarted',content.gettingStarted,lang,'Register your organization, configure its workspace and start using the enabled modules.');
     const modules=document.getElementById('gpPortalModules');
     if(modules){modules.innerHTML=keys.map((key,i)=>{const m=content.modules?.[i]||{};const title=localized(m.title,lang)||fallbackTitles[i];const summary=localized(m.summary,lang)||fallbackSummaries[i];const description=localized(m.description,lang)||summary;const media=imageFor(content.nyil_media,key);const url=media?.url||(typeof m.image_url==='string'&&/^https:\/\//i.test(m.image_url)?m.image_url:'');return '<article class="gp-module-card">'+(url?'<img src="'+safe(url)+'" alt="'+safe(media?.name||title)+'" loading="lazy">':'')+'<div class="gp-module-card-copy"><small>MODULE '+String(i+1).padStart(2,'0')+'</small><h3>'+safe(title)+'</h3><p>'+safe(summary)+'</p><p>'+safe(description)+'</p></div></article>';}).join('');}
     const gallery=document.getElementById('gpPortalGallery');const galleryImages=content.nyil_media?.overview?.images;
