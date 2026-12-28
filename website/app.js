@@ -338,7 +338,7 @@ async function sendInquiry(event) {
   }
 }
 function setActivePage(page,scroll=true){
-  const allowed=['about','products','global-platform-portal','app-development','website-development','contact'];
+  const allowed=['about','products','global-platform-portal','global-platform-web','global-platform-desktop','app-development','website-development','contact'];
   const next=allowed.includes(page)?page:'products';
   document.querySelectorAll('main > .page-section').forEach(section=>{
     const active=section.id===next;
@@ -351,7 +351,7 @@ function setActivePage(page,scroll=true){
     else link.removeAttribute('aria-current');
   });
   if(scroll){try{window.scrollTo({top:0,behavior:'auto'});}catch(error){console.warn('NYIL page scroll fallback:',error);}}
-  const titles={about:'About NYIL',products:'Products | NYIL','global-platform-portal':'NYIL Global Platform Portal','app-development':'App Development | NYIL','website-development':'Website Development | NYIL',contact:'Contact NYIL'};
+  const titles={about:'About NYIL',products:'Products | NYIL','global-platform-portal':'NYIL Global Platform Portal','app-development':'App Development | NYIL','website-development':'Website Development | NYIL',contact:'Contact NYIL','global-platform-web':'NYIL Global Platform Web','global-platform-desktop':'NYIL Global Platform Desktop'};
   if(!productSlugFromPath())document.title=titles[next]+' — Naseebullah Yaqini Invention Lab';
 }
 function syncPublicPage(){
