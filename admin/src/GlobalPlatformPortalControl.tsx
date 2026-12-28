@@ -14,11 +14,11 @@ const moduleLabels = ['Administration & governance','Commerce & sales','Finance 
 const localized = (value: unknown): Localized => typeof value === 'string' ? { en: value } : value && typeof value === 'object' ? value as Localized : {}
 
 const slots = [
-  { key: 'hero', title: 'Portal hero image', ps: 'د Portal د سر اصلي انځور', note: 'Main visual at the top of the public Global Platform Portal.' },
+  { key: 'hero', title: 'Global Platform main hero image', ps: 'د نړیوال پلاتفورم اصلي انځور', note: 'Main visual at the top of the NYIL Global Platform product section.' },
   { key: 'overview', title: 'Platform overview', ps: 'د پلاتفورم د پېژندنې انځور', note: 'Image gallery in the platform introduction section.' },
   { key: 'web', title: 'Web platform experience', ps: 'د وېب پلاتفورم تجربه', note: 'Screenshot or illustration for the NYIL Global Platform Web edition.' },
   { key: 'desktop', title: 'Windows desktop experience', ps: 'د وینډوز ډیسکتاپ تجربه', note: 'Screenshot or illustration for the NYIL Global Platform Desktop edition.' },
-  { key: 'portal', title: 'Public Portal experience', ps: 'د عامه پورټل انځور', note: 'Main visual for the NYIL Global Platform Portal edition card on the public page.' },
+  { key: 'portal', title: 'NYIL Global Platform Portal image', ps: 'د NYIL Global Platform Portal انځور', note: 'Main visual for the independent NYIL Global Platform Portal section on the public website.' },
   { key: 'administration', title: 'Administration & governance', ps: 'اداره او حاکمیت', note: 'Image for the Administration module card.' },
   { key: 'commerce', title: 'Commerce & sales', ps: 'سوداګري او پلور', note: 'Image for the Commerce and Sales module card.' },
   { key: 'finance', title: 'Finance & accounting', ps: 'مالي چارې او محاسبه', note: 'Image for the Finance module card.' },
