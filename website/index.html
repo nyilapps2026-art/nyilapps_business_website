@@ -33,7 +33,7 @@
   <header class="site-header" id="siteHeader">
     <a class="brand" href="#products" aria-label="NYIL home"><img class="brand-logo" src="/nyil-mark-white.png" alt="NYIL official logo"><span class="brand-name">NYIL<small>INVENTION LAB</small></span></a>
     <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mainNav"><span></span><span></span><span></span></button>
-    <nav id="mainNav" aria-label="Main navigation"><a href="#about"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6"/></svg><span data-i18n="navAbout">About</span></a><a href="#products"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 8-4 8 4-8 4-8-4ZM4 12l8 4 8-4M4 17l8 4 8-4"/></svg><span data-i18n="navProducts">Products</span></a><a href="#app-development"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg><span data-i18n="navAppDevelopment">App Development</span></a><a href="#website-development"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 8h10M7 12h6"/></svg><span data-i18n="navWebsiteDevelopment">Website Development</span></a><a class="global-platform-nav" href="/global-platform.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span data-i18n="navGlobalPlatform">NYIL Global Platform</span></a><a href="/knowledge-center.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 5v13M9 7h7M9 11h7M9 15h5"/></svg><span>Knowledge Center</span></a><a href="#contact"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h5"/></svg><span data-i18n="navContact">Contact</span></a></nav>
+    <nav id="mainNav" aria-label="Main navigation"><a href="#about"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5M5.5 9v11h13V9M9 20v-6h6v6"/></svg><span data-i18n="navAbout">About</span></a><a href="#products"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 8-4 8 4-8 4-8-4ZM4 12l8 4 8-4M4 17l8 4 8-4"/></svg><span data-i18n="navProducts">Products</span></a><a href="#app-development"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="2" width="12" height="20" rx="2"/><path d="M10 18h4"/></svg><span data-i18n="navAppDevelopment">App Development</span></a><a href="#website-development"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8m-4-4v4M7 8h10M7 12h6"/></svg><span data-i18n="navWebsiteDevelopment">Website Development</span></a><a class="global-platform-nav" href="#global-platform-portal"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"/></svg><span data-i18n="navGlobalPlatform">NYIL Global Platform Portal</span></a><a href="/knowledge-center.html"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H20v18H7.5A2.5 2.5 0 0 1 5 17.5z"/><path d="M5 5v13M9 7h7M9 11h7M9 15h5"/></svg><span>Knowledge Center</span></a><a href="#contact"><svg class="nav-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v12H8l-4 3V5Z"/><path d="M8 9h8M8 13h5"/></svg><span data-i18n="navContact">Contact</span></a></nav>
     <div class="header-actions">
       <button class="utility-button language-utility" id="languageButton" type="button" aria-haspopup="dialog" aria-controls="languageDialog" aria-expanded="false">
         <span class="utility-icon language-icon" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a15 15 0 0 1 0 18M12 3a15 15 0 0 0 0 18"></path></svg></span>
@@ -82,6 +82,25 @@
 <div class="featured-product" id="featuredProduct" aria-live="polite"></div>
       <div class="product-grid" id="productGrid"><div class="empty-card" role="status"><span data-i18n="loadingProducts">The product catalogue is being prepared. Please check back shortly.</span></div></div><p class="catalogue-note" id="catalogueNote" aria-live="polite"></p>
     </section>
+
+<section class="global-portal-home section-wrap page-section" id="global-platform-portal" hidden aria-labelledby="globalPortalHomeTitle">
+  <div class="global-portal-home-inner">
+    <div class="global-portal-home-copy">
+      <span class="global-portal-home-kicker">NYIL · PUBLIC DIGITAL SERVICE</span>
+      <h1 id="globalPortalHomeTitle">NYIL Global Platform Portal</h1>
+      <p>Explore the dedicated public portal for the NYIL Global Platform. This portal has its own information space, registration access and customer entry point, separate from NYIL’s commercial website and separate from the Global Platform product editions.</p>
+      <div class="global-portal-home-actions">
+        <a class="global-portal-home-primary" href="https://nyil-global-public-portal-87fb.onrender.com/" target="_blank" rel="noopener noreferrer">Open Public Portal <span aria-hidden="true">↗</span></a>
+        <a class="global-portal-home-secondary" href="https://nyil-global-public-portal-87fb.onrender.com/register" target="_blank" rel="noopener noreferrer">Web & Desktop registration</a>
+      </div>
+    </div>
+    <div class="global-portal-home-visual" aria-hidden="true">
+      <div class="global-portal-orbit orbit-a"></div><div class="global-portal-orbit orbit-b"></div>
+      <div class="global-portal-home-mark"><span>NYIL</span><b>GLOBAL</b><i>PORTAL</i></div>
+      <div class="global-portal-home-caption">INFORMATION · ACCESS · REGISTRATION</div>
+    </div>
+  </div>
+</section>
   
 <section class="appdev-section section-wrap page-section" id="app-development" hidden aria-labelledby="appdevTitle">
   <div class="appdev-hero"><div class="appdev-hero-copy"><span class="appdev-eyebrow" data-app-i18n="eyebrow">NYIL DIGITAL STUDIO · MOBILE & SOFTWARE</span><h2 id="appdevTitle" data-app-i18n="heroTitle">Your app idea deserves <em>a thoughtful build.</em></h2><p data-app-i18n="heroText">Define your app type, platforms, design direction, features and technical requirements in one detailed project brief.</p><a class="appdev-cta" href="#appOrderForm"><span data-app-i18n="cta">Start your app brief</span> ↘</a></div><div class="appdev-art" aria-hidden="true"><div class="appdev-phone"><div class="appdev-phone-camera"></div><div class="appdev-app-icon">N</div><b>YOUR<br>IDEA.</b><i></i><i></i><span></span></div><div class="appdev-float">✦ Designed around people</div></div></div>
