@@ -18,6 +18,7 @@ const slots = [
   { key: 'overview', title: 'Platform overview', ps: 'د پلاتفورم د پېژندنې انځور', note: 'Image gallery in the platform introduction section.' },
   { key: 'web', title: 'Web platform experience', ps: 'د وېب پلاتفورم تجربه', note: 'Screenshot or illustration for the NYIL Global Platform Web edition.' },
   { key: 'desktop', title: 'Windows desktop experience', ps: 'د وینډوز ډیسکتاپ تجربه', note: 'Screenshot or illustration for the NYIL Global Platform Desktop edition.' },
+  { key: 'portal', title: 'Public Portal experience', ps: 'د عامه پورټل انځور', note: 'Main visual for the NYIL Global Platform Portal edition card on the public page.' },
   { key: 'administration', title: 'Administration & governance', ps: 'اداره او حاکمیت', note: 'Image for the Administration module card.' },
   { key: 'commerce', title: 'Commerce & sales', ps: 'سوداګري او پلور', note: 'Image for the Commerce and Sales module card.' },
   { key: 'finance', title: 'Finance & accounting', ps: 'مالي چارې او محاسبه', note: 'Image for the Finance module card.' },
@@ -308,7 +309,7 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
           const asset = images[slot.key]
           return (
             <article className="gpp-image-card" key={slot.key}>
-              <div className="gpp-image-head"><div><strong>{slot.title}</strong><small>{slot.ps}</small></div><span>{slot.key === 'hero' ? 'HERO' : slot.key === 'overview' ? 'OVERVIEW' : 'MODULE'}</span></div>
+              <div className="gpp-image-head"><div><strong>{slot.title}</strong><small>{slot.ps}</small></div><span>{slot.key === 'hero' ? 'HERO' : slot.key === 'overview' ? 'OVERVIEW' : slot.key === 'portal' ? 'PORTAL' : 'MODULE'}</span></div>
               {slot.key === 'hero' ? (
                 <>
                   <div className="gpp-hero-gallery">
