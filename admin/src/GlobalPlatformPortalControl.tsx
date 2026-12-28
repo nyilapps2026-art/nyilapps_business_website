@@ -232,6 +232,35 @@ export default function GlobalPlatformPortalControl({ request, sitePages, onSave
       </div>
       <div className="gpp-control-note"><span aria-hidden="true">✦</span><span>All public descriptions are managed here. Select a language, edit the content, add matching images below, then use Save & publish all content. Unfilled language fields continue to use the website's built-in translations.</span></div>
 
+      <section className="gpp-editions-hub" aria-label="NYIL Global Platform editions">
+        <div className="gpp-editions-heading">
+          <div><span>THREE CONNECTED EXPERIENCES</span><h3>NYIL Global Platform — درې جلا، خو تړلې برخې</h3><p>هره برخه ځانګړی هدف لري: د ورځني کار وېب چاپېریال، د کمپیوټر ډیسکتاپ اپلېکېشن، او عامه پورټل چې خلک پلاتفورم پېژني او له NYIL سره اړیکه نیسي.</p></div>
+          <div className="gpp-editions-count"><strong>03</strong><small>EDITIONS</small></div>
+        </div>
+        <div className="gpp-edition-cards">
+          <article className="gpp-edition-card gpp-edition-web">
+            <div className="gpp-edition-icon" aria-hidden="true">⌘</div><span className="gpp-edition-kicker">01 · WORKSPACE</span>
+            <h4>NYIL Global Platform Web</h4><p>د براوزر له لارې د ادارې اصلي کاري چاپېریال. مجاز کاروونکي د شرکتونو، څانګو، ماډیولونو او معلوماتو سره د وېب له لارې کار کوي.</p>
+            <ul><li>له ملاتړ شوي براوزر څخه لاسرسی</li><li>د ادارې ماډیولونه او ګډ کاري بهیرونه</li><li>د انټرنېټ له لارې د معلوماتو همغږي</li></ul>
+            <span className="gpp-edition-status">WEB EDITION</span>
+          </article>
+          <article className="gpp-edition-card gpp-edition-desktop">
+            <div className="gpp-edition-icon" aria-hidden="true">▣</div><span className="gpp-edition-kicker">02 · WINDOWS APP</span>
+            <h4>NYIL Global Platform Desktop</h4><p>د وینډوز لپاره د نصبېدونکي اپلېکېشن تجربه؛ د کمپیوټر له ډیسکتاپ څخه د ورځني کار لپاره ځانګړی چاپېریال.</p>
+            <ul><li>په وینډوز کمپیوټر کې نصب</li><li>د ډیسکتاپ لپاره ځانګړی کاري انترفېس</li><li>همغږي او افلاین امکانات د رسمي خپرونې له مخې</li></ul>
+            <span className="gpp-edition-status">DESKTOP EDITION</span>
+          </article>
+          <article className="gpp-edition-card gpp-edition-portal">
+            <div className="gpp-edition-icon" aria-hidden="true">◎</div><span className="gpp-edition-kicker">03 · PUBLIC WEBSITE</span>
+            <h4>NYIL Global Platform Portal</h4><p>عامه پېژندنیز پورټل؛ لیدونکي پکې د پلاتفورم موخه، ټول ماډیولونه، د Web او Desktop نسخې، د استعمال لارښودونه، انځورونه او ویډیو ګوري او د علاقې یا ډیمو غوښتنه ثبتوي.</p>
+            <ul><li>عامه پېژندنه او بشپړ تشریحات</li><li>د Web او Desktop نسخو پرتله او لارښوونې</li><li>د علاقې ثبت، د ډیمو غوښتنه او اړیکه</li></ul>
+            <a className="gpp-portal-launch" href="https://nyil-business-website.pages.dev/global-platform.html" target="_blank" rel="noopener noreferrer"><span>عامه پورټل پرانیزئ</span><span aria-hidden="true">↗</span></a>
+            <span className="gpp-edition-status">PUBLIC · VISITOR ACCESS</span>
+          </article>
+        </div>
+        <div className="gpp-editions-foot"><span aria-hidden="true">✦</span><p><strong>د عامه پورټل د محتوا مدیریت:</strong> لاندې تشریحات، ژباړې، د ماډیولونو لارښودونه، انځورونه او ویډیو چې دلته یې اداره کوئ، د عامه پورټل په پاڼه کې خپرېږي. د بدلونونو له خپرولو وروسته پورټل پرانیزئ او پایله وګورئ.</p></div>
+      </section>
+
       <section className="gpp-content-editor">
         <div className="gpp-editor-heading"><div><strong>Platform explanations & user guides</strong><small>د پلاتفورم تشریحات او د استعمال لارښودونه</small></div><span>10 LANGUAGES</span></div>
         <div className="gpp-editor-toolbar">
