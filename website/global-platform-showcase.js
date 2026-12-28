@@ -6,7 +6,8 @@
   const fallbackSummaries=['Organization structures, departments, policies and central controls.','Products, services, customers, suppliers, orders and sales workflows.','Budgets, transactions, ledgers, statements and financial controls.','Bank accounts, payment channels, reconciliation and payment tracking.','Employee records, roles, attendance, leave and payroll.','Stock, warehouses, purchasing, suppliers and inventory movements.','Projects, tasks, approvals, milestones and delivery tracking.','Contracts, files, document records, approvals and controlled access.','Management dashboards, analytics, reports and organization-wide visibility.','Role-based access, approval controls, audit trails and security administration.'];
   const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const localized=(v,lang)=>typeof v==='string'?v:(v&&typeof v==='object'?(v[lang]||v.en||Object.values(v).find(x=>typeof x==='string'&&x.trim())||''):'');
-  const blockedImageNames=new Set(['1000213677.jpg','1000212577.jpg','1000213709.png','1000212579.png']);\n  const imageFor=(media,key)=>{const items=media?.[key]?.images;return Array.isArray(items)?items.find(x=>x&&typeof x.url==='string'&&/^https:\/\//i.test(x.url)&&!blockedImageNames.has(String(x.name||''))):null;};
+  const blockedImageNames=new Set(['1000213677.jpg','1000212577.jpg','1000213709.png','1000212579.png']);
+  const imageFor=(media,key)=>{const items=media?.[key]?.images;return Array.isArray(items)?items.find(x=>x&&typeof x.url==='string'&&/^https:\/\//i.test(x.url)&&!blockedImageNames.has(String(x.name||''))):null;};
   function setText(id,value,lang,fallback){const node=document.getElementById(id);if(node)node.textContent=localized(value,lang)||fallback||'';}
   function render(content,lang){
     const rtl=['ps','fa','ar'].includes(lang);
