@@ -27,8 +27,44 @@
   <script defer src="/website-orders-i18n.js?v=20261216-4"></script>
   <script defer src="/app-orders-i18n.js?v=20261216-4"></script>
   <script defer src="/app-orders.js?v=20261216-5"></script>
+
+  <style id="nyil-splash-styles">
+    #nyilSplash{position:fixed;inset:0;z-index:99999;display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#12366b 0%,#091d3c 38%,#030b1a 78%,#020711 100%);color:#f7fbff;opacity:1;visibility:visible;transition:opacity .7s ease,visibility .7s ease}
+    #nyilSplash::before,#nyilSplash::after{content:"";position:absolute;width:min(78vw,680px);aspect-ratio:1;border:1px solid rgba(54,169,255,.19);border-radius:50%;box-shadow:0 0 70px rgba(0,145,255,.1),inset 0 0 70px rgba(0,145,255,.08);animation:nyilSplashOrbit 12s linear infinite}
+    #nyilSplash::after{width:min(58vw,490px);border-color:rgba(104,191,255,.24);animation-direction:reverse;animation-duration:9s}
+    #nyilSplash .splash-stars{position:absolute;inset:0;opacity:.5;background-image:radial-gradient(2px 2px at 18% 24%,#bceaff 55%,transparent 100%),radial-gradient(2px 2px at 78% 18%,#6bc6ff 55%,transparent 100%),radial-gradient(1.5px 1.5px at 82% 76%,#d4f2ff 55%,transparent 100%),radial-gradient(2px 2px at 23% 80%,#52baff 55%,transparent 100%);background-size:310px 280px;animation:nyilSplashTwinkle 5s ease-in-out infinite alternate}
+    #nyilSplash .splash-content{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;padding:28px;animation:nyilSplashRise .9s cubic-bezier(.2,.8,.2,1) both}
+    #nyilSplash .splash-logo-wrap{width:clamp(118px,19vw,174px);height:clamp(118px,19vw,174px);display:grid;place-items:center;border:1px solid rgba(113,199,255,.65);border-radius:34px;background:linear-gradient(145deg,rgba(15,55,104,.86),rgba(3,16,37,.9));box-shadow:0 0 0 9px rgba(33,145,232,.055),0 0 58px rgba(0,157,255,.3),inset 0 0 35px rgba(80,177,255,.13);animation:nyilSplashPulse 3s ease-in-out infinite}
+    #nyilSplash .splash-logo{width:76%;height:76%;object-fit:contain;filter:drop-shadow(0 8px 22px rgba(0,155,255,.3))}
+    #nyilSplash .splash-name{margin:26px 0 7px;font:800 clamp(27px,5vw,39px)/1.1 Manrope,Arial,sans-serif;letter-spacing:.25em;text-indent:.25em;color:#f5fbff}
+    #nyilSplash .splash-subtitle{font:600 10px/1.5 Manrope,Arial,sans-serif;letter-spacing:.34em;text-indent:.34em;color:#72caff;text-transform:uppercase}
+    #nyilSplash .splash-tagline{margin:17px 0 0;color:#b7cce3;font:400 12px/1.7 Manrope,Arial,sans-serif;letter-spacing:.04em}
+    #nyilSplash .splash-progress{width:min(220px,58vw);height:3px;margin-top:34px;overflow:hidden;border-radius:10px;background:rgba(168,211,245,.18)}
+    #nyilSplash .splash-progress span{display:block;width:38%;height:100%;border-radius:10px;background:linear-gradient(90deg,#1768c7,#4dc5ff,#e4f7ff);box-shadow:0 0 15px #39b8ff;animation:nyilSplashLoad 1.65s ease-in-out infinite}
+    #nyilSplash .splash-foot{margin-top:13px;color:#7894b5;font:500 9px/1.5 Manrope,Arial,sans-serif;letter-spacing:.19em;text-transform:uppercase}
+    #nyilSplash.is-hidden{opacity:0;visibility:hidden;pointer-events:none}
+    @keyframes nyilSplashOrbit{to{transform:rotate(360deg) scale(1.035)}}
+    @keyframes nyilSplashTwinkle{to{opacity:.2;transform:scale(1.06)}}
+    @keyframes nyilSplashPulse{50%{box-shadow:0 0 0 15px rgba(33,145,232,.035),0 0 78px rgba(0,157,255,.43),inset 0 0 42px rgba(80,177,255,.2)}}
+    @keyframes nyilSplashRise{from{opacity:0;transform:translateY(16px) scale(.97)}to{opacity:1;transform:none}}
+    @keyframes nyilSplashLoad{0%{transform:translateX(-130%)}100%{transform:translateX(350%)}}
+    @media(prefers-reduced-motion:reduce){#nyilSplash *,#nyilSplash::before,#nyilSplash::after{animation:none!important}#nyilSplash .splash-progress span{width:100%}}
+  </style>
 </head>
 <body class="nyil-home-feed">
+
+  <div id="nyilSplash" role="status" aria-label="Loading NYIL Business Website">
+    <div class="splash-stars" aria-hidden="true"></div>
+    <div class="splash-content">
+      <div class="splash-logo-wrap"><img class="splash-logo" src="/nyil-mark-white.png" alt="NYIL official logo"></div>
+      <div class="splash-name">NYIL</div>
+      <div class="splash-subtitle">Naseebullah Yaqini Invention Lab</div>
+      <p class="splash-tagline">Ideas into meaningful technology.</p>
+      <div class="splash-progress" aria-hidden="true"><span></span></div>
+      <div class="splash-foot">Preparing your experience</div>
+    </div>
+  </div>
+
   <a class="skip-link" href="#main-content" data-i18n="skipContent">Skip to content</a>
 
   <header class="site-header" id="siteHeader">
@@ -257,5 +293,22 @@
   <div class="image-lightbox" id="imageLightbox" hidden role="dialog" aria-modal="true" aria-label="Full screen product image"><button id="lightboxClose" type="button" aria-label="Close">×</button><button id="lightboxPrev" type="button" aria-label="Previous image">‹</button><img id="lightboxImage" alt="Product image"><button id="lightboxNext" type="button" aria-label="Next image">›</button></div>
   <script defer src="/ads-widget.js?v=20261218-ad-landscape-clean6"></script>
   <script defer src="/daily-hadith.js?v=20261217-flow3"></script>
+
+  <script>
+    (() => {
+      const splash = document.getElementById('nyilSplash');
+      if (!splash) return;
+      let hidden = false;
+      const hideSplash = () => {
+        if (hidden) return;
+        hidden = true;
+        splash.classList.add('is-hidden');
+        window.setTimeout(() => splash.remove(), 800);
+      };
+      window.addEventListener('load', () => window.setTimeout(hideSplash, 550), { once: true });
+      window.setTimeout(hideSplash, 6500);
+    })();
+  </script>
+
 </body>
 </html>
