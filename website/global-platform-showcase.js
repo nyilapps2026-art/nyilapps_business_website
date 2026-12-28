@@ -12,11 +12,11 @@
   function render(content,lang){
     const rtl=['ps','fa','ar'].includes(lang);
     document.querySelectorAll('[data-showcase]').forEach(node=>{node.dir=rtl?'rtl':'ltr';});
-    setText('gpPortalIntro',content.portal?.introduction||content.portalIntroduction,lang,'The official public portal for discovering the platform, learning about its capabilities and requesting access for your organization.');
-    setText('gpPortalImportance',content.portal?.importance||content.portalImportance,lang,'Explore the platform’s capabilities, understand its modules and find the information your organization needs before getting started.');
-    setText('gpPortalGettingStarted',content.portal?.gettingStarted||content.portalGettingStarted,lang,'Submit an interest request. The NYIL team can review your needs and follow up about the next steps. Registration is a request, not automatic account activation.');
+    setText('gpPortalIntro',content.portal?.introduction||content.portalIntroduction,lang,'The official public portal for discovering NYIL Global Platform, exploring available information and submitting an organization access request.');
     setText('gpPlatformIntro',content.platform?.introduction||content.platformIntroduction||content.introduction,lang,'A unified digital business system designed to connect administration, commerce, finance, banking, human resources, inventory, projects, documents, reporting and security in one coordinated environment.');
-    const platformHero=imageFor(content.nyil_media,'platform')||imageFor(content.nyil_media,'hero');
+    setText('gpPlatformImportance',content.importance,lang,'Bring departments, business processes and shared information together. Each module supports a defined area of work while contributing to a coordinated view of the organization.');
+    setText('gpPlatformGettingStarted',content.gettingStarted,lang,'Submit an organization request, review your requirements with NYIL and plan the configuration of your workspace and enabled modules.');
+    const platformHero=imageFor(content.nyil_media,'hero');
     const platformHost=document.getElementById('gpPlatformMedia');
     if(platformHost&&platformHero)platformHost.innerHTML='<img src="'+safe(platformHero.url)+'" alt="'+safe(platformHero.name||'NYIL Global Platform')+'">';
     const hero=imageFor(content.nyil_media,'portal');
