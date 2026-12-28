@@ -362,7 +362,7 @@ function syncPublicPage(){
   }
   const hash = (location.hash || '').replace(/^#/, '');
   const pageAliases = { home: 'products', webdevBuilder: 'website-development' };
-  const page = ['about', 'products', 'global-platform-portal', 'app-development', 'website-development', 'contact'].includes(hash)
+  const page = ['about', 'products', 'global-platform-portal', 'global-platform-web', 'global-platform-desktop', 'app-development', 'website-development', 'contact'].includes(hash)
     ? hash
     : (pageAliases[hash] || (hash === '' ? 'products' : null));
   // Ignore in-page anchors such as #main-content instead of hiding the
