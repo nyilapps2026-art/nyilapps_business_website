@@ -16,7 +16,7 @@ const TEXT = {
 
 TEXT.ps = {
   skipContent:'منځپانګې ته لاړ شئ', announcement:'د تړلې نړۍ لپاره عملي ټکنالوژي جوړوو',
-  navHome:'کور', navAbout:'زموږ په اړه', navSolutions:'زموږ وړتیاوې', navProducts:'محصولات', navTechnology:'ټکنالوژي', navContact:'اړیکه', navAppDevelopment:'د اپلیکیشن جوړول', navWebsiteDevelopment:'د وېب‌پاڼو جوړول', navGlobalPlatform:'NYIL نړیوال سیسټم',
+  navHome:'کور', navAbout:'زموږ په اړه', navSolutions:'زموږ وړتیاوې', navProducts:'محصولات', navTechnology:'ټکنالوژي', navContact:'اړیکه', navAppDevelopment:'د اپلیکیشن جوړول', navWebsiteDevelopment:'د وېب‌پاڼو جوړول', navGlobalPlatform:'NYIL Global Platform Portal',
   navContactCta:'راسره خبرې وکړئ', languageKicker:'ستاسو خوښه', languageTitle:'خپله ژبه وټاکئ', languageDescription:'هغه ژبه وټاکئ چې غواړئ د NYIL وېبپاڼه پرې وګورئ.', languageNote:'ستاسې ټاکنه په همدې وسیله کې ساتل کېږي.',
   heroEyebrow:'خپلواک ټکنالوژیک نوښتګر مرکز', heroTitle:'نظرونه په اغېز بدلوو. ټکنالوژي پرمختګ رامنځته کوي.',
   heroText:'موږ داسې ګټور ډیجیټلي محصولات او باوري ټکنالوژي جوړوو چې د خلکو او کاروبارونو د پرمختګ مرسته کوي.',
@@ -362,7 +362,7 @@ function syncPublicPage(){
   }
   const hash = (location.hash || '').replace(/^#/, '');
   const pageAliases = { home: 'products', webdevBuilder: 'website-development' };
-  const page = ['about', 'products', 'app-development', 'website-development', 'contact'].includes(hash)
+  const page = ['about', 'products', 'global-platform-portal', 'app-development', 'website-development', 'contact'].includes(hash)
     ? hash
     : (pageAliases[hash] || (hash === '' ? 'products' : null));
   // Ignore in-page anchors such as #main-content instead of hiding the
