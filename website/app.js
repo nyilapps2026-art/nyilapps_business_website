@@ -144,7 +144,22 @@ const NAV_LABELS = {
  no:{navAbout:'Om oss',navProducts:'Produkter',navAppDevelopment:'Apputvikling',navWebsiteDevelopment:'Nettsideutvikling',navGlobalPlatformPortal:'NYIL Global Platform-portal',navGlobalPlatformMain:'NYIL Global Platform',navKnowledgeCenter:'Kunnskapssenter',navContact:'Kontakt'},
  da:{navAbout:'Om os',navProducts:'Produkter',navAppDevelopment:'Appudvikling',navWebsiteDevelopment:'Webudvikling',navGlobalPlatformPortal:'NYIL Global Platform-portal',navGlobalPlatformMain:'NYIL Global Platform',navKnowledgeCenter:'Videnscenter',navContact:'Kontakt'}
 };
-const t = key => NAV_LABELS[currentLanguage]?.[key] || TEXT[currentLanguage]?.[key] || TEXT.en[key] || key;
+const NAV_ACCESSIBILITY = {
+ en:{navMenuLabel:'Main navigation',navOpen:'Open navigation',navClose:'Close navigation'},
+ ps:{navMenuLabel:'اصلي مینیو',navOpen:'مینیو پرانیزئ',navClose:'مینیو وتړئ'},
+ fa:{navMenuLabel:'منوی اصلی',navOpen:'باز کردن منو',navClose:'بستن منو'},
+ ar:{navMenuLabel:'القائمة الرئيسية',navOpen:'فتح القائمة',navClose:'إغلاق القائمة'},
+ de:{navMenuLabel:'Hauptnavigation',navOpen:'Navigation öffnen',navClose:'Navigation schließen'},
+ fr:{navMenuLabel:'Navigation principale',navOpen:'Ouvrir la navigation',navClose:'Fermer la navigation'},
+ es:{navMenuLabel:'Navegación principal',navOpen:'Abrir navegación',navClose:'Cerrar navegación'},
+ it:{navMenuLabel:'Navigazione principale',navOpen:'Apri navigazione',navClose:'Chiudi navigazione'},
+ pt:{navMenuLabel:'Navegação principal',navOpen:'Abrir navegação',navClose:'Fechar navegação'},
+ nl:{navMenuLabel:'Hoofdnavigatie',navOpen:'Navigatie openen',navClose:'Navigatie sluiten'},
+ sv:{navMenuLabel:'Huvudmeny',navOpen:'Öppna menyn',navClose:'Stäng menyn'},
+ no:{navMenuLabel:'Hovedmeny',navOpen:'Åpne menyen',navClose:'Lukk menyen'},
+ da:{navMenuLabel:'Hovednavigation',navOpen:'Åbn navigation',navClose:'Luk navigation'}
+};
+const t = key => NAV_LABELS[currentLanguage]?.[key] || NAV_ACCESSIBILITY[currentLanguage]?.[key] || TEXT[currentLanguage]?.[key] || TEXT.en[key] || key;
 
 const GLOBAL_PLATFORM_PRODUCT_COPY = {
  en:{eyebrow:'NYIL GLOBAL PLATFORM · CONNECTED BUSINESS SYSTEM',title:'One global system for your entire organization.',text:'Explore an integrated platform vision for administration, finance, commerce, people, inventory, projects and international operations.',button:'Explore Global Platform'},
@@ -169,6 +184,10 @@ function applyLanguage(lang) {
   const nextLanguage = LANGS.includes(lang) ? lang : 'en';
   currentLanguage = nextLanguage;
   document.documentElement.setAttribute('lang', nextLanguage);
+  const nav = document.getElementById('mainNav');
+  const menuToggle = document.getElementById('menuToggle');
+  if (nav) nav.setAttribute('aria-label', t('navMenuLabel'));
+  if (menuToggle) menuToggle.setAttribute('aria-label', nav?.classList.contains('open') ? t('navClose') : t('navOpen'));
 
   // Keep the document root LTR: some mobile Chromium renderers fail to paint
   // the page when dir=rtl is set on <html>. Apply RTL only to page sections.
@@ -418,12 +437,12 @@ document.addEventListener('DOMContentLoaded', () => {
     const closeNavMenu = () => {
       mainNav.classList.remove('open');
       menuToggle.setAttribute('aria-expanded', 'false');
-      menuToggle.setAttribute('aria-label', 'Open navigation');
+      menuToggle.setAttribute('aria-label', t('navOpen'));
     };
     menuToggle.addEventListener('click', () => {
       const open = mainNav.classList.toggle('open');
       menuToggle.setAttribute('aria-expanded', String(open));
-      menuToggle.setAttribute('aria-label', open ? 'Close navigation' : 'Open navigation');
+      menuToggle.setAttribute('aria-label', open ? t('navClose') : t('navOpen'));
     });
     // Close the mobile menu as soon as a navigation destination is selected.
     mainNav.addEventListener('click', event => {
