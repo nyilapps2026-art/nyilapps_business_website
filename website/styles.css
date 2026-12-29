@@ -2053,3 +2053,20 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{
 :root[data-theme="light"] .language-dialog:not([hidden]){background:rgba(23,40,68,.38)!important}
 :root[data-theme="light"] .product-detail-modal{background:rgba(23,40,68,.48)!important}
 @media(prefers-reduced-motion:reduce){.site-header,.solution-card,.product-card,.contact-form,.utility-button,.brand-showcase-copy{transition:none!important;animation:none!important}}
+
+/* NYIL About story refinement */
+.about-story-content{margin-top:clamp(42px,6vw,82px)}
+.about-story-content .about-initiatives{padding-block:clamp(8px,2vw,20px)}
+.about-story-content .about-statement-gold{background:linear-gradient(145deg,#18365f,#0b2042)}
+:root[data-theme="light"] .about-story-content .about-statement-gold{background:linear-gradient(145deg,#f1f6ff,#e4edf9);border-color:#b8cce5}
+:root[data-theme="light"] .about-story-content .about-statement-gold h3{color:#173b68}
+:root[data-theme="light"] .about-story-content .about-statement-gold p{color:#4e6179}
+:root[data-theme="light"] .about-story-content .about-card{background:linear-gradient(150deg,#fff,#f2f6fc);border-color:#d4dfed}
+:root[data-theme="light"] .about-story-content .about-card h4{color:#172844}
+:root[data-theme="light"] .about-story-content .about-card p{color:#52647d}
+:root[data-theme="light"] .about-story-content .about-overline,:root[data-theme="light"] .about-story-content .section-kicker{color:#a66b00}
+:root[data-content-direction="rtl"] .about-story-content{direction:rtl;text-align:right}
+:root[data-content-direction="rtl"] .about-story-content .about-card-index{right:auto;left:18px}
+:root[data-content-direction="rtl"] .about-story-content .about-statement::after{right:auto;left:-70px}
+@media(max-width:900px){.about-story-content .about-duo{grid-template-columns:1fr}.about-story-content .about-card-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:560px){.about-story-content .about-card-grid{grid-template-columns:1fr}.about-story-content .about-card{min-height:0}.about-story-content .about-proposal{grid-template-columns:1fr}}
