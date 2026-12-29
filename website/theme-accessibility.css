@@ -126,3 +126,95 @@
     line-height: 1.85;
   }
 }
+
+
+/* Final contrast correction: cover inherited and dynamically-created text too. */
+:root[data-theme="light"] body {
+  color: #172844 !important;
+  -webkit-text-fill-color: currentColor;
+}
+:root[data-theme="light"] body :is(h1,h2,h3,h4,h5,h6,p,li,label,small,dt,dd,figcaption,blockquote,
+  .hero-lead,.intro-grid p,.section-heading p,.technology-copy p,.contact-copy p,
+  .values-grid p,.solution-card p,.product-info p,.catalogue-note,.hero-proof,
+  .footer-top p,.footer-bottom,.tech-points span,.contact-form label,
+  .detail-summary,.detail-description,.global-showcase-copy > p,.global-edition-copy > p,
+  .global-portal-home-copy p,.featured-copy p,.gp-module-card p,
+  .global-edition-card-copy p,.global-edition-guide p,.gp-portal-overview-grid p,
+  .corporate-card-copy p,.corporate-body,.corporate-person-responsibility) {
+  color: #35465d !important;
+  -webkit-text-fill-color: #35465d !important;
+}
+:root[data-theme="light"] body :is(h1,h2,h3,h4,h5,h6,.brand,.brand-name,
+  .global-showcase-copy h1,.global-edition-copy h1,.global-portal-home-copy h1,
+  .detail-copy h2,.detail-copy h3,.gp-module-card h4,.gp-portal-overview-grid h3,
+  .global-edition-card h3,.corporate-card-copy h3,.company-profile-card h3) {
+  color: #172844 !important;
+  -webkit-text-fill-color: #172844 !important;
+}
+:root[data-theme="light"] body a:not(.button):not(.global-showcase-primary):not(.global-portal-home-primary):not(.gp-promo-link) {
+  color: #175b9e;
+}
+:root[data-theme="light"] body :is(.section-kicker,.eyebrow,.product-category,
+  .brand-showcase-kicker,.brand-showcase-fullname,.brand-showcase-name,
+  .footer-column h2,.footer-location,.global-portal-home-kicker,.global-showcase-kicker) {
+  color: #79570e !important;
+  -webkit-text-fill-color: #79570e !important;
+}
+:root[data-theme="light"] .nyil-daily-hadith,
+:root[data-theme="light"] .nyil-daily-hadith * {
+  color: #172844 !important;
+  -webkit-text-fill-color: #172844 !important;
+  text-shadow: none !important;
+}
+:root[data-theme="light"] .nyil-daily-hadith {
+  background: #ffffff !important;
+  border-color: #d3deef !important;
+}
+:root[data-theme="light"] .nyil-daily-hadith .nyil-hadith-ticker {
+  display: flex !important;
+  align-items: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 7px 12px !important;
+  min-height: 0 !important;
+  overflow: visible !important;
+  white-space: normal !important;
+}
+:root[data-theme="light"] .nyil-daily-hadith .nyil-hadith-ticker-window {
+  flex: 1 1 100% !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  overflow: visible !important;
+  white-space: normal !important;
+  direction: auto !important;
+}
+:root[data-theme="light"] .nyil-daily-hadith .nyil-hadith-ticker-text {
+  display: block !important;
+  position: static !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  white-space: normal !important;
+  overflow-wrap: anywhere !important;
+  word-break: normal !important;
+  font-size: clamp(14px, 1.2vw, 17px) !important;
+  font-weight: 650 !important;
+  line-height: 1.95 !important;
+  transform: none !important;
+  animation: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+:root[data-theme="light"] .nyil-daily-hadith .nyil-hadith-ticker-label,
+:root[data-theme="light"] .nyil-daily-hadith .nyil-hadith-details strong {
+  color: #79570e !important;
+  -webkit-text-fill-color: #79570e !important;
+}
+:root[data-theme="light"] .nyil-daily-hadith .nyil-hadith-ticker-language,
+:root[data-theme="light"] .nyil-daily-hadith .nyil-hadith-details,
+:root[data-theme="light"] .nyil-daily-hadith .nyil-hadith-meta {
+  color: #46566c !important;
+  -webkit-text-fill-color: #46566c !important;
+}
+:root[data-theme="light"] .nyil-daily-hadith .nyil-hadith-source {
+  color: #175b9e !important;
+  -webkit-text-fill-color: #175b9e !important;
+}
