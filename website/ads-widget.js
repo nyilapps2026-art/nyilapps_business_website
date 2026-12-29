@@ -29,18 +29,26 @@ function initHeaderCalendar(){
  }
  function showCalendar(index){
   const code=lang(),calendar=calendarIds[index],options={weekday:'long',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kabul'};
-  let formatter;
+  let formatter=null;
   const candidates=index===1?['islamic-umalqura','islamic','islamic-civil']:index===2?['persian']:['gregory'];
   for(const candidate of candidates){
    try{
-    formatter=new Intl.DateTimeFormat(locales[code],{...options,calendar:candidate});
-    if(formatter.resolvedOptions().calendar===candidate)break;
-    formatter=null;
-   }catch(error){formatter=null;}
+    const locale=locales[code]+'-u-ca-'+candidate;
+    const candidateFormatter=new Intl.DateTimeFormat(locale,options);
+    if(candidateFormatter.resolvedOptions().calendar===candidate){formatter=candidateFormatter;break;}
+   }catch(error){}
   }
   if(!formatter){
-   try{formatter=new Intl.DateTimeFormat('en-u-ca-'+calendar,options);}
-   catch(error){formatter=new Intl.DateTimeFormat('en',{...options,calendar:'gregory'});}
+   for(const candidate of candidates){
+    try{
+     const candidateFormatter=new Intl.DateTimeFormat('en-u-ca-'+candidate,options);
+     if(candidateFormatter.resolvedOptions().calendar===candidate){formatter=candidateFormatter;break;}
+    }catch(error){}
+   }
+  }
+  if(!formatter){
+   console.warn('NYIL calendar is not supported by this browser:',calendar);
+   formatter=new Intl.DateTimeFormat('en',{...options,calendar:'gregory'});
   }
   const parts=formatter.formatToParts(new Date()),part=type=>parts.find(item=>item.type===type)?.value||'';
   const week=part('weekday'),day=part('day'),month=part('month'),year=part('year');
