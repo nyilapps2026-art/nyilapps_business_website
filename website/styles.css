@@ -2098,22 +2098,3 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{
 .global-showcase-section[dir="rtl"] .gp-portal-module-list span{direction:rtl}
 .global-showcase-hero-media img{display:block;width:100%;height:100%;min-height:300px;max-height:440px;object-fit:cover}
 @media(max-width:760px){.gp-portal-detail-grid{grid-template-columns:1fr}.gp-portal-module-list{grid-template-columns:1fr}.gp-portal-detail-card{min-height:0;padding:22px}}
-
-
-/* Compact three-calendar date display in the existing header */
-.header-date-stack{
-  display:flex;flex-direction:column;justify-content:center;gap:3px;
-  min-width:max-content;padding-inline:clamp(8px,1vw,14px);
-  border-inline-start:1px solid var(--line);border-inline-end:1px solid var(--line);
-  color:var(--cream);font-size:clamp(8px,.65vw,10px);line-height:1.35;
-  font-variant-numeric:tabular-nums;
-}
-.header-date-line{display:flex;align-items:baseline;gap:6px;white-space:nowrap}
-.header-date-label{color:var(--gold);font-size:.88em;font-weight:700;letter-spacing:.015em}
-.header-date-line time{color:var(--muted);direction:auto}
-@media(max-width:900px){.header-date-stack{gap:2px;padding-inline:7px;font-size:8px}}
-@media(max-width:700px){
-  .header-date-stack{gap:1px;padding-inline:5px;font-size:7px;line-height:1.25}
-  .header-date-label{font-size:.82em}
-  .header-date-line{gap:3px}
-}
