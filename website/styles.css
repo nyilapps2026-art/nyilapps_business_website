@@ -1896,20 +1896,20 @@ html[data-content-direction="rtl"] .about-closing{direction:rtl}
   --surface-lift:#e4ecf8;
   --line:#d3deef;
   --cream:#172844;
-  --muted:#60718b;
-  --gold:#987326;
-  --accent:#2878c8;
-  --accent-strong:#1766b5;
+  --muted:#52647d;
+  --gold:#a66b00;
+  --accent:#176fc1;
+  --accent-strong:#105da8;
   --header:rgba(248,250,255,.95);
-  --page-glow:rgba(40,120,200,.09);
+  --page-glow:rgba(23,111,193,.13);
   --card-shadow:0 18px 48px rgba(25,48,83,.11);
   --button-ink:#fff;
   --button-bg:linear-gradient(120deg,#1b65ae,#287fc8 58%,#4c9bda);
   --button-border:#2878c8;
   --card-top:rgba(255,255,255,.96);
-  --focus-ring:rgba(40,120,200,.32);
-  --section-rule:rgba(40,83,137,.15);
-  --soft-highlight:rgba(40,120,200,.055);
+  --focus-ring:rgba(23,111,193,.4);
+  --section-rule:rgba(23,83,145,.22);
+  --soft-highlight:rgba(23,111,193,.085);
   --field-bg:#f7f9fd;
   --field-text:#172844;
   --field-border:#cbd8e9;
@@ -2046,7 +2046,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{
 .image-lightbox{background:rgba(2,9,22,.97)!important}
 :root[data-theme="light"] .image-lightbox{background:rgba(20,34,55,.94)!important}
 :root[data-theme="light"] .brand-showcase-copy h1{color:#172844!important}
-:root[data-theme="light"] .brand-showcase-fullname,:root[data-theme="light"] .brand-showcase-name,:root[data-theme="light"] .brand-showcase-kicker{color:#987326!important}
+:root[data-theme="light"] .brand-showcase-fullname,:root[data-theme="light"] .brand-showcase-name,:root[data-theme="light"] .brand-showcase-kicker{color:#a66b00!important}
 :root[data-theme="light"] .brand-showcase-tagline{color:#60718b!important}
 :root[data-theme="light"] .corporate-reports-to{background:#eaf0fa!important;color:#60718b!important}
 :root[data-theme="light"] .contact-channel>svg,:root[data-theme="light"] .channel-symbol{background:#2878c8!important;color:#fff!important}
