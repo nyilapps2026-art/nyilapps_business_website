@@ -28,8 +28,20 @@ function initHeaderCalendar(){
   clock.textContent=new Intl.DateTimeFormat(locales[code],{hour:'2-digit',minute:'2-digit',second:'2-digit',hour12:false,timeZone:'Asia/Kabul'}).format(new Date())+' · KBL';
  }
  function showCalendar(index){
-  const code=lang(),calendar=calendarIds[index];
-  const formatter=new Intl.DateTimeFormat(locales[code]+'-u-ca-'+calendar,{weekday:'long',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kabul'});
+  const code=lang(),calendar=calendarIds[index],options={weekday:'long',day:'numeric',month:'short',year:'numeric',timeZone:'Asia/Kabul'};
+  let formatter;
+  const candidates=index===1?['islamic-umalqura','islamic','islamic-civil']:index===2?['persian']:['gregory'];
+  for(const candidate of candidates){
+   try{
+    formatter=new Intl.DateTimeFormat(locales[code],{...options,calendar:candidate});
+    if(formatter.resolvedOptions().calendar===candidate)break;
+    formatter=null;
+   }catch(error){formatter=null;}
+  }
+  if(!formatter){
+   try{formatter=new Intl.DateTimeFormat('en-u-ca-'+calendar,options);}
+   catch(error){formatter=new Intl.DateTimeFormat('en',{...options,calendar:'gregory'});}
+  }
   const parts=formatter.formatToParts(new Date()),part=type=>parts.find(item=>item.type===type)?.value||'';
   const week=part('weekday'),day=part('day'),month=part('month'),year=part('year');
   name.textContent=(calendarNames[code]||calendarNames.en)[index];
