@@ -129,7 +129,22 @@ function setupAboutReveals(){
 
 let currentLanguage = 'en';
 let cmsOverrides = {};
-const t = key => TEXT[currentLanguage]?.[key] || TEXT.en[key] || key;
+const NAV_LABELS = {
+ en:{navAbout:'About',navProducts:'Products',navAppDevelopment:'App Development',navWebsiteDevelopment:'Website Development',navGlobalPlatformPortal:'NYIL Global Platform Portal',navGlobalPlatformMain:'NYIL Global Platform',navKnowledgeCenter:'Knowledge Center',navContact:'Contact'},
+ ps:{navAbout:'زموږ په اړه',navProducts:'محصولات',navAppDevelopment:'د اپلیکیشن پراختیا',navWebsiteDevelopment:'د وېب‌سایټ پراختیا',navGlobalPlatformPortal:'د NYIL نړیوال پلاتفورم پورټل',navGlobalPlatformMain:'NYIL نړیوال پلاتفورم',navKnowledgeCenter:'د پوهې مرکز',navContact:'اړیکه'},
+ fa:{navAbout:'دربارهٔ ما',navProducts:'محصولات',navAppDevelopment:'توسعهٔ اپلیکیشن',navWebsiteDevelopment:'طراحی و توسعهٔ وب‌سایت',navGlobalPlatformPortal:'درگاه پلتفرم جهانی NYIL',navGlobalPlatformMain:'پلتفرم جهانی NYIL',navKnowledgeCenter:'مرکز دانش',navContact:'تماس با ما'},
+ ar:{navAbout:'من نحن',navProducts:'المنتجات',navAppDevelopment:'تطوير التطبيقات',navWebsiteDevelopment:'تطوير المواقع',navGlobalPlatformPortal:'بوابة منصة NYIL العالمية',navGlobalPlatformMain:'منصة NYIL العالمية',navKnowledgeCenter:'مركز المعرفة',navContact:'اتصل بنا'},
+ de:{navAbout:'Über uns',navProducts:'Produkte',navAppDevelopment:'App-Entwicklung',navWebsiteDevelopment:'Website-Entwicklung',navGlobalPlatformPortal:'NYIL Globalplattform-Portal',navGlobalPlatformMain:'NYIL Globalplattform',navKnowledgeCenter:'Wissenszentrum',navContact:'Kontakt'},
+ fr:{navAbout:'À propos',navProducts:'Produits',navAppDevelopment:'Développement d’applications',navWebsiteDevelopment:'Création de sites web',navGlobalPlatformPortal:'Portail de la plateforme mondiale NYIL',navGlobalPlatformMain:'Plateforme mondiale NYIL',navKnowledgeCenter:'Centre de connaissances',navContact:'Contact'},
+ es:{navAbout:'Sobre nosotros',navProducts:'Productos',navAppDevelopment:'Desarrollo de aplicaciones',navWebsiteDevelopment:'Desarrollo web',navGlobalPlatformPortal:'Portal de la Plataforma Global NYIL',navGlobalPlatformMain:'Plataforma Global NYIL',navKnowledgeCenter:'Centro de conocimiento',navContact:'Contacto'},
+ it:{navAbout:'Chi siamo',navProducts:'Prodotti',navAppDevelopment:'Sviluppo di app',navWebsiteDevelopment:'Sviluppo web',navGlobalPlatformPortal:'Portale della piattaforma globale NYIL',navGlobalPlatformMain:'Piattaforma globale NYIL',navKnowledgeCenter:'Centro di conoscenza',navContact:'Contatti'},
+ pt:{navAbout:'Sobre nós',navProducts:'Produtos',navAppDevelopment:'Desenvolvimento de aplicações',navWebsiteDevelopment:'Desenvolvimento web',navGlobalPlatformPortal:'Portal da Plataforma Global NYIL',navGlobalPlatformMain:'Plataforma Global NYIL',navKnowledgeCenter:'Centro de conhecimento',navContact:'Contacto'},
+ nl:{navAbout:'Over ons',navProducts:'Producten',navAppDevelopment:'Appontwikkeling',navWebsiteDevelopment:'Websiteontwikkeling',navGlobalPlatformPortal:'NYIL Global Platform-portaal',navGlobalPlatformMain:'NYIL Global Platform',navKnowledgeCenter:'Kenniscentrum',navContact:'Contact'},
+ sv:{navAbout:'Om oss',navProducts:'Produkter',navAppDevelopment:'Apputveckling',navWebsiteDevelopment:'Webbutveckling',navGlobalPlatformPortal:'NYIL:s globala plattformsportal',navGlobalPlatformMain:'NYIL Global Platform',navKnowledgeCenter:'Kunskapscenter',navContact:'Kontakt'},
+ no:{navAbout:'Om oss',navProducts:'Produkter',navAppDevelopment:'Apputvikling',navWebsiteDevelopment:'Nettsideutvikling',navGlobalPlatformPortal:'NYIL Global Platform-portal',navGlobalPlatformMain:'NYIL Global Platform',navKnowledgeCenter:'Kunnskapssenter',navContact:'Kontakt'},
+ da:{navAbout:'Om os',navProducts:'Produkter',navAppDevelopment:'Appudvikling',navWebsiteDevelopment:'Webudvikling',navGlobalPlatformPortal:'NYIL Global Platform-portal',navGlobalPlatformMain:'NYIL Global Platform',navKnowledgeCenter:'Videnscenter',navContact:'Kontakt'}
+};
+const t = key => NAV_LABELS[currentLanguage]?.[key] || TEXT[currentLanguage]?.[key] || TEXT.en[key] || key;
 
 const GLOBAL_PLATFORM_PRODUCT_COPY = {
  en:{eyebrow:'NYIL GLOBAL PLATFORM · CONNECTED BUSINESS SYSTEM',title:'One global system for your entire organization.',text:'Explore an integrated platform vision for administration, finance, commerce, people, inventory, projects and international operations.',button:'Explore Global Platform'},
