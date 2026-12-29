@@ -2094,7 +2094,7 @@ input:focus,textarea:focus,select:focus,button:focus-visible,a:focus-visible{
 :root[data-theme="light"] .gp-portal-modules{background:#f8faff;border-color:#d5dfec}
 :root[data-theme="light"] .gp-portal-module-list span{background:#fff;border-color:#d5dfec;color:#233956}
 :root[data-theme="light"] .gp-portal-closing{background:linear-gradient(135deg,#18365f,#0b2042)}
-:root[dir="rtl"] .gp-portal-detail-card,:root[dir="rtl"] .gp-portal-modules,:root[dir="rtl"] .gp-portal-closing{text-align:right}
-:root[dir="rtl"] .gp-portal-module-list span{direction:rtl}
+.global-showcase-section[dir="rtl"] .gp-portal-detail-card,.global-showcase-section[dir="rtl"] .gp-portal-modules,.global-showcase-section[dir="rtl"] .gp-portal-closing{text-align:right}
+.global-showcase-section[dir="rtl"] .gp-portal-module-list span{direction:rtl}
 .global-showcase-hero-media img{display:block;width:100%;height:100%;min-height:300px;max-height:440px;object-fit:cover}
 @media(max-width:760px){.gp-portal-detail-grid{grid-template-columns:1fr}.gp-portal-module-list{grid-template-columns:1fr}.gp-portal-detail-card{min-height:0;padding:22px}}
