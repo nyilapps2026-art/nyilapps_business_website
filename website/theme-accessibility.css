@@ -1,0 +1,128 @@
+/* NYIL accessible light-theme contrast and Daily Hadith readability.
+   Kept separate from the main stylesheet so future theme tuning stays isolated. */
+:root[data-theme="light"] {
+  --cream: #17212f;
+  --muted: #4b5868;
+  --gold: #795a16;
+  --bg: #f7f8fa;
+  --bg2: #edf1f5;
+  --panel: #ffffff;
+  --line: #d5dce5;
+  --surface: #ffffff;
+  --surface2: #f1f4f7;
+}
+
+:root[data-theme="light"] body {
+  color: #17212f;
+  background: var(--bg);
+}
+
+:root[data-theme="light"] body :is(h1, h2, h3, h4, h5, h6) {
+  color: #17212f;
+}
+
+:root[data-theme="light"] body :is(p, li, label, small, dt, dd, figcaption, blockquote) {
+  color: #465365;
+}
+
+:root[data-theme="light"] body :is(.hero-lead, .intro-grid p, .section-heading > p,
+  .technology-copy > p, .contact-copy > p, .values-grid p, .solution-card p,
+  .product-info p, .catalogue-note, .hero-proof, .footer-top > p,
+  .footer-bottom, .tech-points span, .contact-form label) {
+  color: #465365;
+}
+
+:root[data-theme="light"] .site-header nav a,
+:root[data-theme="light"] .header-actions a {
+  color: #465365;
+}
+
+:root[data-theme="light"] .solution-card,
+:root[data-theme="light"] .product-card,
+:root[data-theme="light"] .contact-form input,
+:root[data-theme="light"] .contact-form textarea {
+  color: #17212f;
+  border-color: #d5dce5;
+}
+
+:root[data-theme="light"] .solution-card p,
+:root[data-theme="light"] .product-info p,
+:root[data-theme="light"] .contact-form input::placeholder,
+:root[data-theme="light"] .contact-form textarea::placeholder {
+  color: #566273;
+}
+
+:root[data-theme="light"] .nyil-daily-hadith {
+  background: #ffffff;
+  color: #17212f;
+  border-bottom: 1px solid #d5dce5;
+  box-shadow: 0 5px 18px rgba(25, 39, 57, 0.07);
+}
+
+:root[data-theme="light"] .nyil-hadith-ticker {
+  align-items: flex-start;
+  white-space: normal;
+}
+
+:root[data-theme="light"] .nyil-hadith-ticker-label {
+  color: #76540e;
+}
+
+:root[data-theme="light"] .nyil-hadith-ticker-language {
+  color: #526071;
+}
+
+:root[data-theme="light"] .nyil-hadith-ticker-window {
+  min-width: 0;
+  overflow: visible;
+  white-space: normal;
+  direction: auto;
+}
+
+:root[data-theme="light"] .nyil-hadith-ticker-text {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  color: #17212f;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.9;
+  white-space: normal;
+  unicode-bidi: plaintext;
+  overflow-wrap: anywhere;
+  animation: none !important;
+  transform: none !important;
+}
+
+:root[data-theme="light"] .nyil-hadith-details {
+  color: #4b5868;
+  line-height: 1.8;
+}
+
+:root[data-theme="light"] .nyil-hadith-details strong {
+  color: #76540e;
+}
+
+:root[data-theme="light"] .nyil-hadith-source {
+  color: #263f61;
+}
+
+:root[data-theme="light"] .nyil-hadith-source:hover {
+  color: #76540e;
+}
+
+@media (max-width: 520px) {
+  :root[data-theme="light"] .nyil-hadith-ticker {
+    align-items: flex-start;
+    flex-wrap: wrap;
+  }
+
+  :root[data-theme="light"] .nyil-hadith-ticker-window {
+    flex: 1 1 100%;
+  }
+
+  :root[data-theme="light"] .nyil-hadith-ticker-text {
+    font-size: 13px;
+    line-height: 1.85;
+  }
+}
